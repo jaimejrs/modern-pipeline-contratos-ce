@@ -2,21 +2,21 @@
 # Não coloque e-mails pessoais neste arquivo (repositório público).
 
 # Engenharia de Dados (Jaime)
-/ingestion/                       @SUBSTITUIR_GITHUB_JAIME
-/airflow/                         @SUBSTITUIR_GITHUB_JAIME
-/.github/                         @SUBSTITUIR_GITHUB_JAIME
-/scripts/                         @SUBSTITUIR_GITHUB_JAIME
-/docker-compose.yml               @SUBSTITUIR_GITHUB_JAIME
-/requirements.txt                 @SUBSTITUIR_GITHUB_JAIME
-/vault/90\ Fontes/Originais/      @SUBSTITUIR_GITHUB_JAIME
+/ingestion/                       @jaimejrs
+/airflow/                         @jaimejrs
+/.github/                         @jaimejrs
+/scripts/                         @jaimejrs
+/docker-compose.yml               @jaimejrs
+/requirements.txt                 @jaimejrs
+/vault/90\ Fontes/Originais/      @jaimejrs
 
 # Análise de Dados (Renan)
-/transform/                       @SUBSTITUIR_GITHUB_RENAN
+/transform/                       @Renan-Uchoa
 
 # Análise de BI (Felipe)
-/bi/                              @SUBSTITUIR_GITHUB_FELIPE
+/bi/                              @FAlisson
 
 # Governança de IA e Vault compartilhado (revisão cruzada da equipe)
-/AGENTS.md                        @SUBSTITUIR_GITHUB_JAIME @SUBSTITUIR_GITHUB_RENAN @SUBSTITUIR_GITHUB_FELIPE
-/CLAUDE.md                        @SUBSTITUIR_GITHUB_JAIME @SUBSTITUIR_GITHUB_RENAN @SUBSTITUIR_GITHUB_FELIPE
-/vault/                           @SUBSTITUIR_GITHUB_JAIME @SUBSTITUIR_GITHUB_RENAN @SUBSTITUIR_GITHUB_FELIPE
+/AGENTS.md                        @jaimejrs @Renan-Uchoa @FAlisson
+/CLAUDE.md                        @jaimejrs @Renan-Uchoa @FAlisson
+/vault/                           @jaimejrs @Renan-Uchoa @FAlisson
