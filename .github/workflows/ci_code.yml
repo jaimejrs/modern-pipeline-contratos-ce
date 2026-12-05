@@ -1,0 +1,47 @@
+name: CI - Código e Transformações (Lint & dbt)
+
+on:
+  pull_request:
+    branches: [ main ]
+    paths:
+      - "ingestion/**"
+      - "airflow/**"
+      - "transform/**"
+      - "scripts/**"
+      - "requirements.txt"
+      - ".github/workflows/ci_code.yml"
+
+jobs:
+  validate-code:
+    name: Lint Python, SQL e compilação dbt
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar ferramentas de validação
+        run: |
+          pip install --upgrade pip
+          pip install ruff sqlfluff dbt-duckdb
+
+      - name: Lint Python (ingestion, airflow e scripts)
+        run: |
+          if find ingestion airflow scripts -name "*.py" | grep -q .; then
+            ruff check ingestion/ airflow/ scripts/
+          else
+            echo "Nenhum arquivo Python encontrado para validar."
+          fi
+
+      - name: Validar compilação e SQL do dbt
+        run: |
+          if [ -f "transform/dbt_project.yml" ]; then
+            cd transform
+            dbt parse --profiles-dir .
+            sqlfluff lint models/ --dialect duckdb
+          else
+            echo "Projeto dbt ainda não inicializado em transform/ (esperado antes da Sprint 2)."
+          fi

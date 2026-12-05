@@ -1,0 +1,44 @@
+---
+id: "US-07"
+tipo: "historia"
+estado: "planejado"
+resumo: "Implementar extração dlt da API e S3 gravando 1:1 na camada Raw (Parquet comprimido) com tratamento de erros/retries"
+tags:
+  - "projeto/conecta-bi"
+  - "tema/backlog"
+  - "area/engenharia"
+fontes:
+  - "[[product_backlog_building]]"
+aliases:
+  - "US-07"
+sprint: "[[Sprint 2 - Ingestão e modelagem]]"
+epico: "[[EP02 - Exploração e ingestão]]"
+responsaveis:
+  - "Engenharia de Dados"
+insumos_sugeridos:
+  - "[[US-02 - MinIO e Airflow]]"
+  - "[[US-04 - Exploração da API e do S3]]"
+evidencias: []
+---
+
+# US-07 - Extração para Raw
+
+## História do PBB
+
+Implementar extração `dlt` da API e S3 gravando 1:1 na camada Raw (Parquet comprimido) com tratamento de erros/retries
+
+## Critério de aceite principal
+
+Carga completa do período acordado no MinIO com metadados. ^aceite
+
+**Responsável no PBB** · Engenheiro. Origem em [[product_backlog_building|Product Backlog Building]], §3, Sprint 2, US-07.
+
+## Preparar a validação
+
+**Evidência sugerida** · Identificação do lote de cada fonte, período coberto, contagem e localização lógica da saída Raw.
+
+Contexto técnico ou de negócio · [[Fonte - Contratos do Ceará Transparente]] · [[Fonte - Cadastro de órgãos no S3]] · [[Camadas e metadados de carga]]
+
+Insumos sugeridos para o planejamento · [[US-02 - MinIO e Airflow]] · [[US-04 - Exploração da API e do S3]]. Confirme essas dependências no Jira.
+
+Registre a execução com [[Modelo - Evidência de validação]] e vincule a evidência nesta história. Confira a Definition of Done em [[Backlog e fluxo no Jira#Condições para Done]].

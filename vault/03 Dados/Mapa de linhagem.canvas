@@ -1,0 +1,21 @@
+{
+	"nodes":[
+		{"id":"api","type":"file","file":"03 Dados/Fonte - Contratos do Ceará Transparente.md","x":0,"y":0,"width":440,"height":228,"color":"5"},
+		{"id":"s3","type":"file","file":"03 Dados/Fonte - Cadastro de órgãos no S3.md","x":520,"y":0,"width":440,"height":228,"color":"5"},
+		{"id":"cam","type":"file","file":"03 Dados/Camadas e metadados de carga.md","x":250,"y":340,"width":440,"height":228,"color":"4"},
+		{"id":"regras","type":"file","file":"03 Dados/Regras de integração e histórico.md","x":800,"y":340,"width":440,"height":228,"color":"3"},
+		{"id":"modelo","type":"file","file":"03 Dados/Modelo dimensional e linhagem.md","x":250,"y":700,"width":440,"height":228,"color":"4"},
+		{"id":"cat","type":"file","file":"04 BI e qualidade/Catálogo das seis perguntas.md","x":0,"y":1070,"width":440,"height":228,"color":"6"},
+		{"id":"rec","type":"file","file":"04 BI e qualidade/Matriz de reconciliação.md","x":600,"y":1070,"width":440,"height":228,"color":"2"}
+	],
+	"edges":[
+		{"id":"lig1","fromNode":"api","fromSide":"bottom","toNode":"cam","toSide":"top","toEnd":"arrow","label":"contratos"},
+		{"id":"lig2","fromNode":"s3","fromSide":"bottom","toNode":"cam","toSide":"top","toEnd":"arrow","label":"cadastro"},
+		{"id":"lig3","fromNode":"cam","fromSide":"right","toNode":"regras","toSide":"left","toEnd":"arrow","label":"aplicar regras"},
+		{"id":"lig4","fromNode":"cam","fromSide":"bottom","toNode":"modelo","toSide":"top","toEnd":"arrow","label":"Silver → Gold"},
+		{"id":"lig5","fromNode":"regras","fromSide":"bottom","toNode":"modelo","toSide":"right","toEnd":"arrow","label":"grão e integridade"},
+		{"id":"lig6","fromNode":"modelo","fromSide":"bottom","toNode":"cat","toSide":"top","toEnd":"arrow","label":"medidas"},
+		{"id":"lig7","fromNode":"modelo","fromSide":"bottom","toNode":"rec","toSide":"top","toEnd":"arrow","label":"contagens e somas"},
+		{"id":"lig8","fromNode":"cat","fromSide":"right","toNode":"rec","toSide":"left","toEnd":"arrow","label":"validar com o DW"}
+	]
+}

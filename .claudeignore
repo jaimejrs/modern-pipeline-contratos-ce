@@ -1,0 +1,24 @@
+# Bloqueio de contexto sensível para Claude Code (Política de IA, F06 §3)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials/
+secrets/
+
+# Dados brutos e dumps locais
+*.parquet
+*.duckdb
+*.duckdb.wal
+*.csv
+*.log
+logs/
+lake/
+
+# Estado local do Obsidian e artefatos de build
+vault/.obsidian/workspace.json
+vault/.obsidian/workspace-mobile.json
+vault/.obsidian/graph.json
+transform/target/
+.venv/

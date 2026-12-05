@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "type": "file",
+      "path": "00 - Comece aqui.md",
+      "title": "Comece aqui",
+      "ctime": 1796338800000
+    },
+    {
+      "type": "file",
+      "path": "01 Projeto/Painel do projeto.base",
+      "title": "Painel do projeto",
+      "ctime": 1796338800001
+    },
+    {
+      "type": "file",
+      "path": "06 Contexto e IA/Contexto essencial.md",
+      "title": "Contexto essencial",
+      "ctime": 1796338800002
+    },
+    {
+      "type": "file",
+      "path": "90 Fontes/Fontes do projeto.md",
+      "title": "Fontes do projeto",
+      "ctime": 1796338800003
+    }
+  ]
+}

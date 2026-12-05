@@ -1,0 +1,15 @@
+# Normaliza fim de linha para LF entre Windows e Ubuntu Server
+* text=auto
+*.md text eol=lf
+*.py text eol=lf
+*.sql text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.base text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=crlf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.pbix binary

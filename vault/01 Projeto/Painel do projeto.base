@@ -1,0 +1,192 @@
+{
+  "filters": {
+    "and": [
+      "file.ext == \"md\"",
+      {
+        "not": [
+          "file.inFolder(\"07 Modelos\")"
+        ]
+      }
+    ]
+  },
+  "properties": {
+    "file.name": {
+      "displayName": "Nota"
+    },
+    "note.id": {
+      "displayName": "ID"
+    },
+    "note.responsaveis": {
+      "displayName": "Papéis"
+    },
+    "note.estado": {
+      "displayName": "Estado"
+    },
+    "note.sprint": {
+      "displayName": "Sprint"
+    },
+    "note.epico": {
+      "displayName": "Épico"
+    },
+    "note.pergunta": {
+      "displayName": "Pergunta"
+    },
+    "note.resumo": {
+      "displayName": "Resumo"
+    },
+    "note.inicio": {
+      "displayName": "Início"
+    },
+    "note.fim": {
+      "displayName": "Fim"
+    },
+    "note.criado_em": {
+      "displayName": "Registrado em"
+    },
+    "note.historias": {
+      "displayName": "Histórias"
+    },
+    "note.questao": {
+      "displayName": "Questão"
+    },
+    "note.evidencias": {
+      "displayName": "Evidências"
+    }
+  },
+  "views": [
+    {
+      "type": "table",
+      "name": "Histórias por sprint",
+      "filters": {
+        "and": [
+          "tipo == \"historia\""
+        ]
+      },
+      "order": [
+        "file.name",
+        "note.epico",
+        "note.responsaveis",
+        "note.estado",
+        "note.sprint"
+      ],
+      "sort": [
+        {
+          "property": "note.id",
+          "direction": "ASC"
+        }
+      ],
+      "groupBy": {
+        "property": "note.sprint",
+        "direction": "ASC"
+      }
+    },
+    {
+      "type": "table",
+      "name": "Indicadores",
+      "filters": {
+        "and": [
+          "tipo == \"indicador\""
+        ]
+      },
+      "order": [
+        "file.name",
+        "note.pergunta",
+        "note.sprint",
+        "note.estado"
+      ],
+      "sort": [
+        {
+          "property": "note.id",
+          "direction": "ASC"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "name": "Questões abertas",
+      "filters": {
+        "and": [
+          "tipo == \"questao\"",
+          "estado == \"aberto\""
+        ]
+      },
+      "order": [
+        "file.name",
+        "note.resumo",
+        "note.responsaveis",
+        "note.estado"
+      ],
+      "sort": [
+        {
+          "property": "note.id",
+          "direction": "ASC"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "name": "Sprints",
+      "filters": {
+        "and": [
+          "tipo == \"sprint\""
+        ]
+      },
+      "order": [
+        "file.name",
+        "note.inicio",
+        "note.fim",
+        "note.resumo"
+      ],
+      "sort": [
+        {
+          "property": "note.inicio",
+          "direction": "ASC"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "name": "Decisões",
+      "filters": {
+        "and": [
+          "tipo == \"decisao\""
+        ]
+      },
+      "order": [
+        "file.name",
+        "note.estado",
+        "note.questao",
+        "note.criado_em",
+        "note.evidencias"
+      ],
+      "sort": [
+        {
+          "property": "note.id",
+          "direction": "ASC"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "name": "Evidências",
+      "filters": {
+        "and": [
+          "tipo == \"evidencia\""
+        ]
+      },
+      "order": [
+        "file.name",
+        "note.historias",
+        "note.responsaveis",
+        "note.estado",
+        "note.criado_em"
+      ],
+      "sort": [
+        {
+          "property": "note.id",
+          "direction": "ASC"
+        }
+      ]
+    }
+  ]
+}
