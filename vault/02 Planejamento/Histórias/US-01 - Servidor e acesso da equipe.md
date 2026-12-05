@@ -17,9 +17,17 @@ responsaveis:
   - "Engenharia de Dados"
 insumos_sugeridos: []
 evidencias: []
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-05"
+ultimo_resumo: "Vinculou tutorial de Tailscale, SSH e VS Code para a equipe."
+apoio_ia: "ChatGPT"
 ---
 
 # US-01 - Servidor e acesso da equipe
+
+## Guia de acesso
+
+[Tutorial de Tailscale, SSH e VS Code](../../../docs/acesso-servidor-tailscale-vscode.md) para Jaime, Renan e Felipe. O acesso de Renan e Felipe ainda depende das chaves públicas e do compartilhamento da máquina no Tailscale; não há evidência dos três logins concluídos.
 
 ## História do PBB
 
