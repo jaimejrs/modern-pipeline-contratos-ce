@@ -14,15 +14,17 @@ on:
 
 jobs:
   validate-vault:
-    name: Validar integridade do /vault e regras de LLMs
+    name: Validar integridade, assinatura do /vault e regras de LLMs
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Configurar Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Executar validador do vault
-        run: python scripts/validate_vault.py
+      - name: Executar validador do vault (exigindo assinatura nas notas alteradas)
+        run: python scripts/validate_vault.py --base-ref "origin/${{ github.base_ref }}"

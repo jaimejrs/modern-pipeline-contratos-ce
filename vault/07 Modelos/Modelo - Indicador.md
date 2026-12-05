@@ -3,6 +3,10 @@ id: ""
 tipo: "indicador"
 estado: "rascunho"
 criado_em: "{{date:YYYY-MM-DD}}"
+atualizado_por: ""
+atualizado_em: "{{date:YYYY-MM-DD}}"
+ultimo_resumo: ""
+apoio_ia: "Nenhum"
 resumo: ""
 tags:
   - "projeto/conecta-bi"
@@ -27,3 +31,9 @@ Identifique campos físicos, regra temporal, versão, nulos e filtros cruzados. 
 ## Conciliação
 
 Indique consulta de referência, resultado esperado, recorte e evidência no Power BI. Liste questões em aberto e vínculos à história e ao catálogo. [[Catálogo das seis perguntas]] · [[Matriz de reconciliação]]
+
+## Histórico de alterações
+
+| Data | Papel / Autor | Apoio IA | O que mudou |
+| --- | --- | --- | --- |
+| {{date:YYYY-MM-DD}} | DE / DA / BI | Nenhum | Criação inicial |

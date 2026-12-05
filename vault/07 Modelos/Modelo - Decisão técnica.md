@@ -3,6 +3,10 @@ id: ""
 tipo: "decisao"
 estado: "proposto"
 criado_em: "{{date:YYYY-MM-DD}}"
+atualizado_por: ""
+atualizado_em: "{{date:YYYY-MM-DD}}"
+ultimo_resumo: ""
+apoio_ia: "Nenhum"
 resumo: ""
 tags:
   - "projeto/conecta-bi"
@@ -33,3 +37,9 @@ Descreva a opção escolhida, o motivo e os efeitos. Registre participantes, dat
 ## Notas afetadas
 
 Liste a fonte, a questão e as fichas a atualizar. Veja [[Registro de decisões e evidências]].
+
+## Histórico de alterações
+
+| Data | Papel / Autor | Apoio IA | O que mudou |
+| --- | --- | --- | --- |
+| {{date:YYYY-MM-DD}} | DE / DA / BI | Nenhum | Criação inicial |

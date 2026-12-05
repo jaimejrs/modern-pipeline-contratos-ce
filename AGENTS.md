@@ -55,9 +55,15 @@ Sempre que uma sessão produzir decisão, evidência, perfil de dados, mudança 
 ### 4.2. Integridade, taxonomia e evidências
 1. **Use os modelos de `vault/07 Modelos/`** ao criar novas notas (`Modelo - Decisão técnica.md`, `Modelo - Evidência de validação.md`, `Modelo - Sessão e passagem de contexto.md`, etc.).
 2. **Preserve o frontmatter YAML obrigatório:** `id`, `tipo`, `estado`, `resumo`, `tags` e `fontes`. **Nunca altere nem remova o `id`** ao renomear uma nota.
-3. **Controle de maturidade (`estado`):** toda nota nova criada por LLM deve nascer com `estado: "rascunho"` ou `estado: "proposto"`. **Nunca promova** uma nota para `"aprovado"`, `"resolvido"` ou `"verificado"` sem confirmação humana explícita com nome/papel e data registrados na nota.
-4. **Cite a procedência** de cada regra ou afirmação (ex.: “Caso da mentoria, p. 3, §6”, “PBB, Sprint 2, US-10”, “EV-API-01”). Separe claramente: *o que está documentado/observado*, *o que segue aberto* e *qual teste resolve a dúvida*.
-5. **Atualize os vínculos:** ao registrar uma evidência ou decisão, vincule-a na história (`US-XX`), na questão (`Q-XX`) ou em `vault/05 Decisões e evidências/Registro de decisões e evidências.md`.
+3. **Assinatura obrigatória em toda nota criada ou editada:** sempre preencha/atualize no frontmatter:
+   - `atualizado_por`: papel e nome do integrante responsável pela sessão (`"DE - Jaime"`, `"DA - Renan"` ou `"BI - Felipe"`). Se não souber quem está conduzindo a sessão, **pergunte antes de salvar**.
+   - `atualizado_em`: data atual em `YYYY-MM-DD`.
+   - `ultimo_resumo`: frase objetiva (1 linha) descrevendo o que mudou nesta atualização.
+   - `apoio_ia`: ferramenta usada (`"Claude"`, `"ChatGPT"`, `"Nenhum"`, etc.).
+   - Em notas vivas com seção `## Histórico de alterações`, acrescente 1 linha na tabela com data, papel/autor, apoio de IA e resumo.
+4. **Controle de maturidade (`estado`):** toda nota nova criada por LLM deve nascer com `estado: "rascunho"` ou `estado: "proposto"`. **Nunca promova** uma nota para `"aprovado"`, `"resolvido"` ou `"verificado"` sem confirmação humana explícita com nome/papel e data registrados na nota.
+5. **Cite a procedência** de cada regra ou afirmação (ex.: “Caso da mentoria, p. 3, §6”, “PBB, Sprint 2, US-10”, “EV-API-01”). Separe claramente: *o que está documentado/observado*, *o que segue aberto* e *qual teste resolve a dúvida*.
+6. **Atualize os vínculos:** ao registrar uma evidência ou decisão, vincule-a na história (`US-XX`), na questão (`Q-XX`) ou em `vault/05 Decisões e evidências/Registro de decisões e evidências.md`.
 
 ---
 

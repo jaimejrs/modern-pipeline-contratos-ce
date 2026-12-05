@@ -2,6 +2,10 @@
 id: "AG"
 tipo: "instrucao"
 estado: "orientacao"
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-04"
+ultimo_resumo: "Adicionou regra obrigatória de assinatura de alterações no vault"
+apoio_ia: "Antigravity"
 resumo: "Instruções de navegação, escrita e uso de evidências para assistentes que leem e editam o vault."
 tags:
   - "projeto/conecta-bi"
@@ -39,8 +43,8 @@ Para uma ferramenta que abre arquivos pelo caminho, comece por `06 Contexto e IA
 
 1. **Nunca altere** `90 Fontes/Originais/**` (bytes originais com SHA-256 em [[Fontes do projeto]]).
 2. **Crie novas notas** usando os modelos em `07 Modelos/` e salve decisões, evidências e sessões como arquivos individuais em `05 Decisões e evidências/` para evitar conflitos de merge.
-3. **Preserve o frontmatter** (`id`, `tipo`, `estado`, `resumo`, `tags`, `fontes`). Todo registro novo criado por IA deve iniciar em `estado: "rascunho"` ou `"proposto"`; somente revisão humana explícita com nome e data promove para `"aprovado"`, `"resolvido"` ou `"verificado"`.
-4. **Atualize os vínculos** na história (`US-XX`), questão (`Q-XX`) ou [[Registro de decisões e evidências]] e rode `python scripts/validate_vault.py` na raiz do monorepo antes de commitar.
+3. **Preserve o frontmatter e assine toda alteração:** mantenha `id`, `tipo`, `estado`, `resumo`, `tags`, `fontes` e atualize obrigatoriamente `atualizado_por` (`"DE - Jaime"`, `"DA - Renan"` ou `"BI - Felipe"`), `atualizado_em` (`YYYY-MM-DD`), `ultimo_resumo` (1 linha do que mudou) e `apoio_ia` (`"Claude"`, `"ChatGPT"`, `"Nenhum"`, etc.). Todo registro novo criado por IA deve iniciar em `estado: "rascunho"` ou `"proposto"`; somente revisão humana explícita com nome e data promove para `"aprovado"`, `"resolvido"` ou `"verificado"`.
+4. **Atualize os vínculos** na história (`US-XX`), questão (`Q-XX`) ou [[Registro de decisões e evidências]] e rode `python scripts/validate_vault.py` na raiz do monorepo antes de commitar. Confira as últimas edições na aba **Últimas atualizações** de [[Painel do projeto.base|Painel do projeto]].
 5. **Fluxo Git:** crie branch própria (`docs/<papel>-<assunto>` ou `feat/<papel>-<assunto>`) e faça commits semânticos locais; **nunca** commite direto na `main` nem execute `git push --force`.
 
 Se um leitor de Markdown exibir uma transclusão como texto, abra o arquivo e a seção apontados. A resolução de links e a ingestão dos anexos variam conforme a ferramenta. Para encerrar uma sessão, grave decisões, evidências e questões novas nos registros apropriados. [[Registro de decisões e evidências]] · [[Modelo - Sessão e passagem de contexto]] · [[polotica_e_guia_de_uso_de_ia|Política de uso de IA]]

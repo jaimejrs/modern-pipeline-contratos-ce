@@ -1,12 +1,18 @@
-"""Validador determinístico de governança e integridade do /vault e arquivos de LLM.
+"""Validador determinístico de governança, assinatura e integridade do /vault.
 
 Usa apenas a biblioteca padrão do Python para rodar rapidamente em CI e localmente.
+Exemplos:
+  python scripts/validate_vault.py
+  python scripts/validate_vault.py --base-ref origin/main
+  python scripts/validate_vault.py --check-working-tree
 """
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -44,6 +50,8 @@ FORBIDDEN_OBSIDIAN_FILES = {
 FORBIDDEN_VAULT_SUFFIXES = {".parquet", ".duckdb", ".csv", ".log", ".pem", ".key"}
 
 CPF_PATTERN = re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b")
+AUTHOR_PATTERN = re.compile(r"^(DE|DA|BI)\s*-\s*\S.+$")
+ISO_DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SHA256_ROW_PATTERN = re.compile(r"^\|\s*(F\d+)\s*\|\s*`([0-9a-f]{64})`\s*\|$")
 SOURCE_LINK_PATTERN = re.compile(r"^\|\s*(F\d+)\s*\|\s*\[\[([^|\]]+)")
 
@@ -169,8 +177,73 @@ def check_original_sources_integrity(vault_root: Path) -> list[str]:
     return errors
 
 
-def check_vault_notes(vault_root: Path) -> list[str]:
-    """Valida frontmatter obrigatório, unicidade de ID e ausência de CPF exposto."""
+def validate_signature_fields(
+    frontmatter: dict[str, str],
+    rel_display: str,
+    require_signature: bool,
+) -> list[str]:
+    """Valida assinatura de autoria (atualizado_por, atualizado_em, ultimo_resumo)."""
+    errors: list[str] = []
+    author = frontmatter.get("atualizado_por", "")
+    updated_at = frontmatter.get("atualizado_em", "")
+    last_summary = frontmatter.get("ultimo_resumo", "")
+
+    has_any_signature = any(k in frontmatter for k in ("atualizado_por", "atualizado_em", "ultimo_resumo"))
+    if not require_signature and not has_any_signature:
+        return errors
+
+    if not AUTHOR_PATTERN.match(author):
+        errors.append(
+            f"Assinatura 'atualizado_por' ausente ou inválida em {rel_display} "
+            "(use 'DE - Jaime', 'DA - Renan' ou 'BI - Felipe')."
+        )
+    if not ISO_DATE_PATTERN.match(updated_at):
+        errors.append(
+            f"Campo 'atualizado_em' ausente ou inválido em {rel_display} (use YYYY-MM-DD)."
+        )
+    if len(last_summary.strip()) < 5:
+        errors.append(
+            f"Campo 'ultimo_resumo' ausente ou curto demais em {rel_display}."
+        )
+    return errors
+
+
+def get_changed_vault_markdowns(
+    repo_root: Path,
+    base_ref: str | None,
+    check_working_tree: bool,
+) -> set[str]:
+    """Retorna caminhos relativos (POSIX) das notas .md adicionadas ou alteradas no Git."""
+    changed: set[str] = set()
+    commands: list[list[str]] = []
+
+    if base_ref:
+        commands.append(["git", "-c", "core.quotepath=false", "diff", "--name-only", "--diff-filter=AM", f"{base_ref}...HEAD"])
+    if check_working_tree:
+        commands.append(["git", "-c", "core.quotepath=false", "diff", "--name-only", "--diff-filter=AM", "HEAD"])
+        commands.append(["git", "-c", "core.quotepath=false", "ls-files", "--others", "--exclude-standard"])
+
+    for cmd in commands:
+        result = subprocess.run(
+            cmd,
+            cwd=repo_root,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        if result.returncode != 0:
+            continue
+        for raw_line in result.stdout.splitlines():
+            rel = raw_line.strip().strip('"').replace("\\", "/")
+            if rel.startswith("vault/") and rel.endswith(".md"):
+                changed.add(rel)
+
+    return changed
+
+
+def check_vault_notes(vault_root: Path, signed_required_paths: set[str]) -> list[str]:
+    """Valida frontmatter obrigatório, unicidade de ID, assinatura e ausência de CPF exposto."""
     errors: list[str] = []
     seen_ids: dict[str, str] = {}
 
@@ -206,10 +279,29 @@ def check_vault_notes(vault_root: Path) -> list[str]:
         if state != "exemplo-sintetico" and CPF_PATTERN.search(content):
             errors.append(f"Possível CPF formatado não mascarado detectado em {rel_display}")
 
+        require_sig = rel_display in signed_required_paths
+        errors.extend(validate_signature_fields(frontmatter, rel_display, require_sig))
+
     return errors
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Valida governança e assinatura do /vault.")
+    parser.add_argument(
+        "--base-ref",
+        default=None,
+        help="Referência Git base para exigir assinatura nas notas alteradas (ex.: origin/main).",
+    )
+    parser.add_argument(
+        "--check-working-tree",
+        action="store_true",
+        help="Exige assinatura também em notas modificadas/novas ainda não commitadas.",
+    )
+    return parser.parse_args()
+
+
 def main() -> int:
+    args = parse_args()
     repo_root = Path(__file__).resolve().parent.parent
     vault_root = repo_root / "vault"
 
@@ -217,11 +309,17 @@ def main() -> int:
         print("ERRO: diretório vault/ não encontrado na raiz do repositório.", file=sys.stderr)
         return 1
 
+    signed_required = get_changed_vault_markdowns(
+        repo_root,
+        base_ref=args.base_ref,
+        check_working_tree=args.check_working_tree,
+    )
+
     errors: list[str] = []
     errors.extend(check_governance_files(repo_root))
     errors.extend(check_forbidden_files(vault_root))
     errors.extend(check_original_sources_integrity(vault_root))
-    errors.extend(check_vault_notes(vault_root))
+    errors.extend(check_vault_notes(vault_root, signed_required))
 
     if errors:
         print(f"Falha na validação do vault ({len(errors)} erro(s)):", file=sys.stderr)
@@ -229,7 +327,8 @@ def main() -> int:
             print(f" - {item}", file=sys.stderr)
         return 1
 
-    print("OK: governança de LLMs, integridade dos originais e notas do /vault validados.")
+    checked_msg = f" ({len(signed_required)} nota(s) alterada(s) com assinatura verificada)" if signed_required else ""
+    print(f"OK: governança de LLMs, integridade dos originais e notas do /vault validados{checked_msg}.")
     return 0
 
 

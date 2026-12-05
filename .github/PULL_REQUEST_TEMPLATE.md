@@ -10,4 +10,4 @@
 - [ ] **Clean Code (`ponytail`):** Código/texto legível, com responsabilidade única, e validadores locais executados (`ruff` / `sqlfluff` / `validate_vault.py`).
 - [ ] **Segurança (Repositório Público):** Nenhuma credencial, token, `.env`, URL assinada, CPF não mascarado ou dump bruto foi enviado em prompts ou inserido no PR.
 - [ ] **Qualidade e Reconciliação:** Testes automatizados (`dbt build` / `dbt test` / conciliação ou validação do `/vault`) passaram localmente quando aplicável.
-- [ ] **Atualização do `/vault`:** Decisões, evidências ou vínculos afetados foram registrados em `/vault` (em `rascunho`/`proposto` até aprovação).
+- [ ] **Atualização e assinatura do `/vault`:** Decisões, evidências ou notas alteradas no `/vault` foram assinadas no frontmatter (`atualizado_por`, `atualizado_em`, `ultimo_resumo`, `apoio_ia`) e validadas com `python scripts/validate_vault.py`.

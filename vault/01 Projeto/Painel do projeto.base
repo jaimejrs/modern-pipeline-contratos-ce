@@ -51,6 +51,18 @@
     },
     "note.evidencias": {
       "displayName": "Evidências"
+    },
+    "note.atualizado_por": {
+      "displayName": "Atualizado por"
+    },
+    "note.atualizado_em": {
+      "displayName": "Atualizado em"
+    },
+    "note.ultimo_resumo": {
+      "displayName": "Última alteração"
+    },
+    "note.apoio_ia": {
+      "displayName": "Apoio IA"
     }
   },
   "views": [
@@ -185,6 +197,30 @@
         {
           "property": "note.id",
           "direction": "ASC"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "name": "Últimas atualizações",
+      "filters": {
+        "and": [
+          "atualizado_por != null",
+          "atualizado_por != \"\""
+        ]
+      },
+      "order": [
+        "file.name",
+        "note.atualizado_por",
+        "note.atualizado_em",
+        "note.ultimo_resumo",
+        "note.apoio_ia",
+        "note.estado"
+      ],
+      "sort": [
+        {
+          "property": "note.atualizado_em",
+          "direction": "DESC"
         }
       ]
     }

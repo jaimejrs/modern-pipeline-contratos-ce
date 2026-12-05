@@ -3,6 +3,10 @@ id: ""
 tipo: "fonte-dados"
 estado: "rascunho"
 criado_em: "{{date:YYYY-MM-DD}}"
+atualizado_por: ""
+atualizado_em: "{{date:YYYY-MM-DD}}"
+ultimo_resumo: ""
+apoio_ia: "Nenhum"
 resumo: ""
 tags:
   - "projeto/conecta-bi"
@@ -30,3 +34,9 @@ Registre chave candidata, paginação ou particionamento, comportamento em atual
 ## Destinos e validação
 
 Vincule as transformações e consumidores. Indique quem conferiu o esquema e em qual data. [[Dicionário e mapeamento origem-destino]]
+
+## Histórico de alterações
+
+| Data | Papel / Autor | Apoio IA | O que mudou |
+| --- | --- | --- | --- |
+| {{date:YYYY-MM-DD}} | DE / DA / BI | Nenhum | Criação inicial |
