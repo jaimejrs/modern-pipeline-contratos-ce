@@ -252,7 +252,7 @@ def check_vault_notes(vault_root: Path, signed_required_paths: set[str]) -> list
         if rel_inside.startswith(("90 Fontes/Originais/", "07 Modelos/")):
             continue
 
-        content = md_path.read_text(encoding="utf-8")
+        content = md_path.read_text(encoding="utf-8-sig")
         frontmatter = parse_frontmatter(content)
         rel_display = md_path.relative_to(vault_root.parent).as_posix()
 
