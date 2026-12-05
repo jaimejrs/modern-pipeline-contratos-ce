@@ -17,7 +17,12 @@ responsaveis:
   - "Engenharia de Dados"
 insumos_sugeridos:
   - "[[US-01 - Servidor e acesso da equipe]]"
-evidencias: []
+evidencias:
+  - "[[EV-INFRA-01 - MinIO no servidor]]"
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-05"
+ultimo_resumo: "Vinculou evidência parcial da instalação do MinIO; Airflow ainda pendente."
+apoio_ia: "ChatGPT"
 ---
 
 # US-02 - MinIO e Airflow
