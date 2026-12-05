@@ -5,9 +5,9 @@ estado: "rascunho"
 criado_em: "2026-12-05"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-05"
-ultimo_resumo: "Registrou inicialização do MinIO e criação dos buckets; Airflow ainda pendente."
+ultimo_resumo: "Registrou Airflow ativo e acesso à UI por Tailscale informado por Jaime."
 apoio_ia: "ChatGPT"
-resumo: "Evidência parcial da US-02 no servidor Ubuntu acessível via Tailscale."
+resumo: "Evidência de MinIO, buckets e Airflow no servidor Ubuntu acessível via Tailscale."
 tags:
   - "projeto/conecta-bi"
   - "tema/evidencia"
@@ -29,15 +29,15 @@ Em 2026-12-05, Jaime informou a construção local da imagem `conecta-bi/minio:2
 
 ## Recorte e método
 
-Critério da [[US-02 - MinIO e Airflow]]: console MinIO e UI Airflow acessíveis por Tailscale e buckets `lake-dev` e `lake-prod`. A captura comprova acesso ao console MinIO e presença dos dois buckets. Foi solicitado um comando para ativar e consultar o versionamento de `lake-prod`; a saída da consulta ainda não foi anexada. O Compose de Airflow está em preparação e ainda não foi executado no servidor.
+Critério da [[US-02 - MinIO e Airflow]]: console MinIO e UI Airflow acessíveis por Tailscale e buckets `lake-dev` e `lake-prod`. A captura comprova acesso ao console MinIO e presença dos dois buckets. A saída de `docker compose up airflow-init` terminou com código 0 após a migração do banco. A saída de `docker compose ps` mostrou `airflow-api-server`, `airflow-scheduler` e `airflow-dag-processor` como `Up`, PostgreSQL e MinIO como `healthy`, e a porta 8080 do Airflow vinculada apenas ao Tailscale. Jaime informou que conseguiu entrar na interface do Airflow pelo Windows. Foi solicitado um comando para ativar e consultar o versionamento de `lake-prod`; a saída da consulta ainda não foi anexada.
 
 | Cenário | Esperado | Observado | Interpretação |
 | --- | --- | --- | --- |
 | MinIO | Contêiner saudável | `Up (healthy)` informado | Evidência parcial de execução |
 | Buckets | `lake-dev`, `lake-prod` | Ambos aparecem na interface | Nomes confirmados visualmente |
 | Acesso privado | Sem acesso anônimo | `lake-dev`: `PRIVATE` | Confirmar também em `lake-prod` |
-| Airflow | UI por Tailscale | Pendente | Aceite da US-02 ainda não concluído |
+| Airflow | UI por Tailscale | Inicialização concluída, serviços `Up`, acesso confirmado por Jaime | Critério principal observado |
 
 ## Conclusão
 
-Registro parcial, aguardando teste do Airflow, confirmação de privacidade de `lake-prod` e saída `Status: Enabled` do versionamento. Revisão humana do aceite pendente.
+O critério principal da US-02 foi observado. Ainda faltam a confirmação de privacidade de `lake-prod` e a saída `Status: Enabled` do versionamento para registrar essas opções adicionais. Revisão humana formal do aceite pendente.

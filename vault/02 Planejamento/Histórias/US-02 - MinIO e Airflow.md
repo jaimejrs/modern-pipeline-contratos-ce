@@ -21,7 +21,7 @@ evidencias:
   - "[[EV-INFRA-01 - MinIO no servidor]]"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-05"
-ultimo_resumo: "Vinculou evidência parcial da instalação do MinIO; Airflow ainda pendente."
+ultimo_resumo: "Registrou evidência de acesso às interfaces MinIO e Airflow pelo Tailscale."
 apoio_ia: "ChatGPT"
 ---
 
