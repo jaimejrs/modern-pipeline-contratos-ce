@@ -1,22 +1,5 @@
-# Substitua os placeholders pelos @usernames reais do GitHub após Renan e Felipe aceitarem o convite.
-# Não coloque e-mails pessoais neste arquivo (repositório público).
+# Regra de governança: somente o Engenheiro de Dados (@jaimejrs, Admin) é Code Owner
+# obrigatório para aprovação de merges na main. Renan e Felipe ficam vinculados à
+# aprovação do @jaimejrs; como Admin, @jaimejrs mantém bypass nos próprios PRs.
 
-# Engenharia de Dados (Jaime)
-/ingestion/                       @jaimejrs
-/airflow/                         @jaimejrs
-/.github/                         @jaimejrs
-/scripts/                         @jaimejrs
-/docker-compose.yml               @jaimejrs
-/requirements.txt                 @jaimejrs
-/vault/90\ Fontes/Originais/      @jaimejrs
-
-# Análise de Dados (Renan)
-/transform/                       @Renan-Uchoa
-
-# Análise de BI (Felipe)
-/bi/                              @FAlisson
-
-# Governança de IA e Vault compartilhado (revisão cruzada da equipe)
-/AGENTS.md                        @jaimejrs @Renan-Uchoa @FAlisson
-/CLAUDE.md                        @jaimejrs @Renan-Uchoa @FAlisson
-/vault/                           @jaimejrs @Renan-Uchoa @FAlisson
+*                                 @jaimejrs
