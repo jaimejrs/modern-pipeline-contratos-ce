@@ -4,8 +4,8 @@ tipo: "evidencia"
 estado: "rascunho"
 criado_em: "2026-12-05"
 atualizado_por: "DE - Jaime"
-atualizado_em: "2026-12-05"
-ultimo_resumo: "Registrou Airflow ativo e acesso à UI por Tailscale informado por Jaime."
+atualizado_em: "2026-12-06"
+ultimo_resumo: "Registrou ambos os buckets privados e versionamento habilitado em lake-prod."
 apoio_ia: "ChatGPT"
 resumo: "Evidência de MinIO, buckets e Airflow no servidor Ubuntu acessível via Tailscale."
 tags:
@@ -29,15 +29,16 @@ Em 2026-12-05, Jaime informou a construção local da imagem `conecta-bi/minio:2
 
 ## Recorte e método
 
-Critério da [[US-02 - MinIO e Airflow]]: console MinIO e UI Airflow acessíveis por Tailscale e buckets `lake-dev` e `lake-prod`. A captura comprova acesso ao console MinIO e presença dos dois buckets. A saída de `docker compose up airflow-init` terminou com código 0 após a migração do banco. A saída de `docker compose ps` mostrou `airflow-api-server`, `airflow-scheduler` e `airflow-dag-processor` como `Up`, PostgreSQL e MinIO como `healthy`, e a porta 8080 do Airflow vinculada apenas ao Tailscale. Jaime informou que conseguiu entrar na interface do Airflow pelo Windows. Foi solicitado um comando para ativar e consultar o versionamento de `lake-prod`; a saída da consulta ainda não foi anexada.
+Critério da [[US-02 - MinIO e Airflow]]: console MinIO e UI Airflow acessíveis por Tailscale e buckets `lake-dev` e `lake-prod`. A captura comprova acesso ao console MinIO e presença dos dois buckets. A saída de `docker compose up airflow-init` terminou com código 0 após a migração do banco. A saída de `docker compose ps` mostrou `airflow-api-server`, `airflow-scheduler` e `airflow-dag-processor` como `Up`, PostgreSQL e MinIO como `healthy`, e a porta 8080 do Airflow vinculada apenas ao Tailscale. Jaime informou que conseguiu entrar na interface do Airflow pelo Windows. Em 06/12/2026, Jaime informou que ambos os buckets apareciam como `PRIVATE` no console. A consulta `mc version info conecta/lake-prod` retornou `versioning is enabled`; nenhuma credencial foi registrada nesta nota.
 
 | Cenário | Esperado | Observado | Interpretação |
 | --- | --- | --- | --- |
 | MinIO | Contêiner saudável | `Up (healthy)` informado | Evidência parcial de execução |
 | Buckets | `lake-dev`, `lake-prod` | Ambos aparecem na interface | Nomes confirmados visualmente |
-| Acesso privado | Sem acesso anônimo | `lake-dev`: `PRIVATE` | Confirmar também em `lake-prod` |
+| Acesso privado | Sem acesso anônimo | `lake-dev` e `lake-prod`: `PRIVATE` (relato de Jaime) | Confirmar por revisão humana do console |
+| Versionamento de `lake-prod` | Ativado | `mc version info`: `enabled` (saída informada por Jaime) | Estado consultado via API S3 |
 | Airflow | UI por Tailscale | Inicialização concluída, serviços `Up`, acesso confirmado por Jaime | Critério principal observado |
 
 ## Conclusão
 
-O critério principal da US-02 foi observado. Ainda faltam a confirmação de privacidade de `lake-prod` e a saída `Status: Enabled` do versionamento para registrar essas opções adicionais. Revisão humana formal do aceite pendente.
+O critério principal da US-02 foi observado; Jaime também informou que ambos os buckets estão privados e mostrou a resposta de versionamento habilitado de `lake-prod`. Revisão humana formal do aceite ainda pendente.
