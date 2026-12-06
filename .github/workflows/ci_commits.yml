@@ -1,0 +1,31 @@
+name: CI - Convenção de commits e PRs
+
+on:
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-messages:
+    name: Validar mensagens de commits e título do PR
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Testar o validador
+        run: python -m unittest discover -s scripts/tests -p 'test_validate_commit_messages.py'
+
+      - name: Validar commits novos e título do PR
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          git fetch --no-tags origin main
+          python scripts/validate_commit_messages.py --base origin/main
