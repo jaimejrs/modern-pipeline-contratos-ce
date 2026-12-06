@@ -62,6 +62,8 @@ O Git registra autor e data automaticamente. Não inclua senhas, tokens, dados p
 
 O workflow `.github/workflows/ci_commits.yml` roda em **todo PR para `main`**, sem filtro de caminhos. Ele inspeciona o título do PR e a primeira linha de **todos os commits não merge exclusivos do PR**. Falha se o tipo, escopo, separador `): `, descrição não vazia ou limite de 100 caracteres estiverem fora do padrão. O check não examina commits antigos que já estavam na `main`, e ignora commits de merge gerados pelo Git. Um PR com vários commits deve manter cada mensagem válida; corrigir só o título do PR não corrige um commit inválido.
 
+O workflow produz um status no PR. Para que uma falha **bloqueie o botão de merge**, o administrador deve adicionar o check `Validar mensagens de commits e título do PR` aos status checks obrigatórios da proteção da `main`. A existência do workflow por si só não garante esse bloqueio.
+
 O CI verifica a **forma** da mensagem. Ele não consegue julgar se o verbo descreve fielmente o código, se o escopo é o ID correto, se o commit tem responsabilidade única ou se o corpo relata testes reais. Isso é responsabilidade da revisão humana. Se o projeto usar *squash merge*, mantenha o título do PR no padrão, pois ele pode ser usado como mensagem final.
 
 ## Passos antes de abrir PR
