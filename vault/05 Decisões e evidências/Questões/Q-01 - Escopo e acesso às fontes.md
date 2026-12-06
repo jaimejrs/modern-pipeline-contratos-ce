@@ -2,6 +2,10 @@
 id: "Q-01"
 tipo: "questao"
 estado: "aberto"
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-06"
+ultimo_resumo: "Registrou o objeto S3 acessível e as pendências de política de atualização da Fonte 2."
+apoio_ia: "ChatGPT"
 resumo: "Quais endpoint, bucket/caminho, formatos, período de análise e frequência de atualização serão utilizados?"
 tags:
   - "projeto/conecta-bi"
@@ -26,6 +30,10 @@ Quais endpoint, bucket/caminho, formatos, período de análise e frequência de 
 ## O que os documentos estabelecem
 
 O caso indica a API de contratos e o cadastro de órgãos no Amazon S3. Solicita acordo com o mentor antes da implementação. O PBB prevê o documento docs/escopo_fontes.md.
+
+## Evidência observada
+
+Em 06/12/2026, o objeto `s3://mentoria-datasets/unidade_gestora_202612050722.csv` respondeu HTTP 200 sem autenticação e continha 5.023 linhas dos anos 2022–2026. O hash, esquema e limites da amostra estão em [[EV-S3-01 - Perfil do cadastro de unidades gestoras]]. Acesso ao objeto não confirma listagem do bucket nem descoberta de futuros arquivos. A mentoria ainda precisa informar política de publicação, frequência, recorte temporal e se o nome do arquivo será estável.
 
 ## Como fechar a questão
 
