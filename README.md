@@ -38,6 +38,7 @@ modern-pipeline-contratos-ce/
 ## Fluxo Colaborativo e Uso de IA (Claude e ChatGPT)
 
 - **Branch `main` protegida:** toda mudança entra via Pull Request com **1 aprovação humana** e checks de CI verdes.
+- **Mensagens de commits e títulos de PR:** siga o [Padrão de commits e PRs](<vault/01 Projeto/Padrão de commits e PRs.md>); o CI verifica o formato nos PRs para `main`.
 - **Padrão de branches:** `feat/eng-...`, `feat/dados-...`, `feat/bi-...` (código) e `docs/<papel>-...` (documentação/vault).
 - **Governança de LLMs:** agentes com acesso ao repositório (Claude Code, Codex) seguem `CLAUDE.md` / `AGENTS.md`, podem criar branches e commits locais e devem manter `/vault` atualizado em `estado: "rascunho"` ou `"proposto"` para revisão humana no PR. No ChatGPT Web, use os blocos **Para enviar à IA** em `vault/06 Contexto e IA/`.
 
