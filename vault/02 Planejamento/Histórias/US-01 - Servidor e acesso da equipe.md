@@ -16,10 +16,11 @@ epico: "[[EP01 - Infraestrutura e DataOps]]"
 responsaveis:
   - "Engenharia de Dados"
 insumos_sugeridos: []
-evidencias: []
+evidencias:
+  - "[[EV-SSH-01 - Acesso inicial da equipe]]"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-06"
-ultimo_resumo: "Simplificou o tutorial da equipe e separou o guia técnico do administrador."
+ultimo_resumo: "Registrou acesso de Jaime por chave SSH e VS Code; demais integrantes pendentes."
 apoio_ia: "ChatGPT"
 ---
 
@@ -27,7 +28,7 @@ apoio_ia: "ChatGPT"
 
 ## Guia de acesso
 
-[Guia rápido de Tailscale, SSH e VS Code](../../../docs/acesso-servidor-tailscale-vscode.md) para Renan e Felipe; [guia técnico do administrador](../../../docs/acesso-servidor-guia-tecnico-jaime.md) para Jaime. Os convites de compartilhamento da máquina foram enviados, mas ainda faltam aceite, cadastro das chaves públicas e teste do login individual dos dois integrantes. Não há evidência dos três logins concluídos.
+[Guia rápido de Tailscale, SSH e VS Code](../../../docs/acesso-servidor-tailscale-vscode.md) para Renan e Felipe; [guia técnico do administrador](../../../docs/acesso-servidor-guia-tecnico-jaime.md) para Jaime. Jaime confirmou acesso por chave SSH e VS Code; os convites de compartilhamento da máquina para Renan e Felipe foram enviados, mas ainda faltam aceite, cadastro das chaves públicas e teste do login individual dos dois integrantes. [[EV-SSH-01 - Acesso inicial da equipe]]
 
 ## História do PBB
 
