@@ -95,9 +95,8 @@ def check_governance_files(repo_root: Path) -> list[str]:
             errors.append("CLAUDE.md deve referenciar @AGENTS.md e @vault/AGENTS.md.")
 
     vault_agents = repo_root / "vault" / "AGENTS.md"
-    if vault_agents.is_file():
-        if "../AGENTS.md" not in vault_agents.read_text(encoding="utf-8"):
-            errors.append("vault/AGENTS.md deve referenciar ../AGENTS.md.")
+    if vault_agents.is_file() and "../AGENTS.md" not in vault_agents.read_text(encoding="utf-8"):
+        errors.append("vault/AGENTS.md deve referenciar ../AGENTS.md.")
 
     return errors
 

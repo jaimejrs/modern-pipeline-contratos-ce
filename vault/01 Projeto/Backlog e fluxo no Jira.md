@@ -2,6 +2,10 @@
 id: "BACK"
 tipo: "mapa"
 estado: "documentado"
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-06"
+ultimo_resumo: "Vinculou a convenção proposta de commits e títulos de PR ao fluxo de trabalho."
+apoio_ia: "ChatGPT"
 resumo: "Índice de cinco épicos, 24 histórias e cinco sprints com o fluxo de aceite."
 tags:
   - "projeto/conecta-bi"
@@ -14,7 +18,7 @@ fontes:
 
 # Backlog e fluxo no Jira
 
-O PBB é a referência de escopo e aceite. Para consultar por sprint, papel ou épico, abra [[Painel do projeto.base|Painel do projeto]]. O quadro operacional previsto é o Jira.
+O PBB é a referência de escopo e aceite. Para consultar por sprint, papel ou épico, abra [[Painel do projeto.base|Painel do projeto]]. O quadro operacional previsto é o Jira. Antes de commitar ou abrir PR, consulte [[Padrão de commits e PRs]].
 
 ## Épicos
 

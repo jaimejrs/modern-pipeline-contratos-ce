@@ -2,6 +2,10 @@
 id: "US-03"
 tipo: "historia"
 estado: "planejado"
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-06"
+ultimo_resumo: "Vinculou o guia proposto e o check de mensagens de commits e PRs."
+apoio_ia: "ChatGPT"
 resumo: "Estruturar monorepo no GitHub, .env.example, proteção da main e CI inicial (ruff, sqlfluff, gitleaks)"
 tags:
   - "projeto/conecta-bi"
@@ -41,3 +45,7 @@ Contexto técnico ou de negócio · [[Operação colaborativa e DataOps]] · [[A
 Insumos sugeridos para o planejamento · [[US-01 - Servidor e acesso da equipe]]. Confirme essas dependências no Jira.
 
 Registre a execução com [[Modelo - Evidência de validação]] e vincule a evidência nesta história. Confira a Definition of Done em [[Backlog e fluxo no Jira#Condições para Done]].
+
+## Convenção de commits
+
+O guia [[Padrão de commits e PRs]] propõe o formato `tipo(escopo): descrição`. O workflow `ci_commits.yml` verifica mensagens de commits novos e título em PRs para `main`. A criação e a execução do check não encerram o aceite principal desta história, que ainda pede ensaio de bloqueio de lint e de segredos com evidência própria.
