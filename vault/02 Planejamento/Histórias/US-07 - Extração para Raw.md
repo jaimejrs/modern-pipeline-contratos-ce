@@ -4,7 +4,7 @@ tipo: "historia"
 estado: "planejado"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-07"
-ultimo_resumo: "Vinculou proposta de contrato Raw e testes pendentes para API e S3."
+ultimo_resumo: "Vinculou evidência dos dois lotes do piloto Raw em lake-dev, sem alterar o aceite da história."
 apoio_ia: "ChatGPT"
 resumo: "Implementar extração dlt da API e S3 gravando 1:1 na camada Raw (Parquet comprimido) com tratamento de erros/retries"
 tags:
@@ -24,6 +24,7 @@ insumos_sugeridos:
   - "[[US-04 - Exploração da API e do S3]]"
 evidencias:
   - "[[DEC-US07-RAW-01 - Proposta de ingestão para Raw]]"
+  - "[[EV-RAW-01 - Execução do piloto de ingestão Raw]]"
 ---
 
 # US-07 - Extração para Raw
@@ -51,3 +52,7 @@ Registre a execução com [[Modelo - Evidência de validação]] e vincule a evi
 ## Desenho proposto em revisão
 
 [[DEC-US07-RAW-01 - Proposta de ingestão para Raw]] define leitura paginada da API, captura do CSV externo, lotes imutáveis, manifesto, retomada e ensaios de falha. O período, a frequência e o caminho físico dependem da US-04, Q-01 e Q-06. Esta proposta não comprova execução nem altera o estado planejado desta história.
+
+## Piloto executado em desenvolvimento
+
+Em 07/12/2026, Jaime executou no `lake-dev` a janela de novembro de 2026 da API (2.721 linhas, 28 páginas) e o CSV público de unidades gestoras (5.023 linhas). Ambos os manifestos foram confirmados como `complete`, com contagens iguais nos arquivos Parquet. Evidência: [[EV-RAW-01 - Execução do piloto de ingestão Raw]]. O período oficial e os ensaios pendentes permanecem necessários para o critério de aceite principal.
