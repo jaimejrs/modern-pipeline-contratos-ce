@@ -1,11 +1,11 @@
 ---
 id: "DEC-US07-RAW-01"
 tipo: "decisao"
-estado: "proposto"
+estado: "aprovado"
 criado_em: "2026-12-07"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-07"
-ultimo_resumo: "Propôs contrato de ingestão Raw para API e CSV S3, retomada, validações e evidência de aceite."
+ultimo_resumo: "Registrou aprovação de Jaime para o desenho Raw da US-07, mantendo pendências de escopo e testes."
 apoio_ia: "ChatGPT"
 resumo: "Proposta verificável da US-07 para extração fiel das duas fontes em Raw no MinIO."
 tags:
@@ -40,7 +40,7 @@ A US-07 (PBB, Sprint 2) pede extração `dlt` da API e do S3 para Raw em Parquet
 | Ler janelas fechadas de assinatura com revarredura planejada e registrar cobertura | Permite limitar memória e repetir janelas; exige política explícita de revisita para correções retroativas. | Comparar lotes da mesma janela em dias diferentes. |
 | Juntar ou deduplicar as fontes na Raw | Perde a cópia fiel e esconde divergências de códigos. | EV-S3-01: 54 de 200 pares não coincidiram. |
 
-**Proposta para revisão:** segunda alternativa, sem junção nem deduplicação na Raw. A Bronze e a Silver tratam identidade, versões e associação, conforme US-08 e US-10.
+**Decisão aprovada:** segunda alternativa, sem junção nem deduplicação na Raw. Jaime (Engenharia de Dados) aprovou esta sugestão nesta conversa em 07/12/2026. A Bronze e a Silver tratam identidade, versões e associação, conforme US-08 e US-10. A aprovação do desenho não comprova carga executada, aceite da US-07 nem resolve os parâmetros pendentes.
 
 ## Contrato proposto de extração
 
@@ -77,3 +77,4 @@ A evidência de aceite deve trazer somente agregados, hashes, janela/objeto, lot
 | Data | Papel / Autor | Apoio IA | O que mudou |
 | --- | --- | --- | --- |
 | 2026-12-07 | DE - Jaime | ChatGPT | Criou proposta de contrato Raw e ensaios da US-07. |
+| 2026-12-07 | DE - Jaime | ChatGPT | Aprovou a sugestão no chat; parâmetros e execução permanecem pendentes. |
