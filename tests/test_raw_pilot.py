@@ -47,9 +47,11 @@ class RawPilotTests(unittest.TestCase):
         self.assertEqual(stats, {"rows": 2, "pages": 2})
 
     def test_http_200_text_does_not_create_a_batch(self):
-        with patch.object(raw, "request", return_value=Response(b"erro", "text/plain")):
-            with self.assertRaisesRegex(raw.SourceError, "não é JSON"):
-                raw.api_page("https://example.test", 1)
+        with (
+            patch.object(raw, "request", return_value=Response(b"erro", "text/plain")),
+            self.assertRaisesRegex(raw.SourceError, "não é JSON"),
+        ):
+            raw.api_page("https://example.test", 1)
 
     def test_changed_total_and_duplicate_abort_window(self):
         cases = [
@@ -57,11 +59,13 @@ class RawPilotTests(unittest.TestCase):
             [page(1, 2, 2, [{"id": 1}]), page(2, 2, 2, [{"id": 1}])],
         ]
         for responses in cases:
-            with self.subTest(responses=responses):
-                with patch.object(raw, "request", side_effect=responses):
-                    with self.assertRaises(raw.SourceError):
-                        list(raw.api_rows("https://example.test",
-                                          {"rows": 0, "pages": 0}, max_pages=2))
+            with (
+                self.subTest(responses=responses),
+                patch.object(raw, "request", side_effect=responses),
+                self.assertRaises(raw.SourceError),
+            ):
+                list(raw.api_rows("https://example.test",
+                                  {"rows": 0, "pages": 0}, max_pages=2))
 
     def test_page_limit_stops_before_second_request(self):
         with patch.object(raw, "request", return_value=page(1, 28, 2713, [{"id": 1}])) as mocked:
@@ -72,9 +76,11 @@ class RawPilotTests(unittest.TestCase):
 
     def test_429_retry_after(self):
         error = HTTPError("https://example.test", 429, "limit", {"Retry-After": "0"}, None)
-        with patch.object(raw, "urlopen", side_effect=[error, Response(b"ok")]) as opened:
-            with patch.object(raw.time, "sleep") as sleep:
-                self.assertEqual(raw.request("https://example.test").read(), b"ok")
+        with (
+            patch.object(raw, "urlopen", side_effect=[error, Response(b"ok")]) as opened,
+            patch.object(raw.time, "sleep") as sleep,
+        ):
+            self.assertEqual(raw.request("https://example.test").read(), b"ok")
         self.assertEqual(opened.call_count, 2)
         sleep.assert_called_once_with(0.0)
 
