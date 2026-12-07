@@ -2,6 +2,10 @@
 id: "US-07"
 tipo: "historia"
 estado: "planejado"
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-07"
+ultimo_resumo: "Vinculou proposta de contrato Raw e testes pendentes para API e S3."
+apoio_ia: "ChatGPT"
 resumo: "Implementar extração dlt da API e S3 gravando 1:1 na camada Raw (Parquet comprimido) com tratamento de erros/retries"
 tags:
   - "projeto/conecta-bi"
@@ -18,7 +22,8 @@ responsaveis:
 insumos_sugeridos:
   - "[[US-02 - MinIO e Airflow]]"
   - "[[US-04 - Exploração da API e do S3]]"
-evidencias: []
+evidencias:
+  - "[[DEC-US07-RAW-01 - Proposta de ingestão para Raw]]"
 ---
 
 # US-07 - Extração para Raw
@@ -42,3 +47,7 @@ Contexto técnico ou de negócio · [[Fonte - Contratos do Ceará Transparente]]
 Insumos sugeridos para o planejamento · [[US-02 - MinIO e Airflow]] · [[US-04 - Exploração da API e do S3]]. Confirme essas dependências no Jira.
 
 Registre a execução com [[Modelo - Evidência de validação]] e vincule a evidência nesta história. Confira a Definition of Done em [[Backlog e fluxo no Jira#Condições para Done]].
+
+## Desenho proposto em revisão
+
+[[DEC-US07-RAW-01 - Proposta de ingestão para Raw]] define leitura paginada da API, captura do CSV externo, lotes imutáveis, manifesto, retomada e ensaios de falha. O período, a frequência e o caminho físico dependem da US-04, Q-01 e Q-06. Esta proposta não comprova execução nem altera o estado planejado desta história.
