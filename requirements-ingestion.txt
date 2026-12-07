@@ -1,0 +1,5 @@
+# Instaladas apenas no ambiente de ingestão; executar primeiro em lake-dev.
+dlt[filesystem]>=1.0,<2
+boto3>=1.35,<2
+pyarrow>=18,<30
+
