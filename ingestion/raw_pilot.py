@@ -14,7 +14,7 @@ import os
 import tempfile
 import time
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
@@ -189,7 +189,8 @@ def run(source: str, *, max_pages: int = 40) -> dict:
     from botocore.config import Config
     from dlt.destinations import filesystem
 
-    if os.getenv("APP_ENV", "dev") != "dev" or required("MINIO_BUCKET_DEV") != "lake-dev":
+    bucket = required("MINIO_BUCKET_DEV")
+    if os.getenv("APP_ENV", "dev") != "dev" or bucket != "lake-dev":
         raise ValueError("Piloto restrito a APP_ENV=dev e lake-dev")
     if max_pages < 1 or max_pages > 40:
         raise ValueError("max_pages deve estar entre 1 e 40")
@@ -200,7 +201,7 @@ def run(source: str, *, max_pages: int = 40) -> dict:
         region_name="us-east-1", config=Config(s3={"addressing_style": "path"}),
     )
     batch_id = uuid.uuid4().hex
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     prefix = (
         f"raw/year={now:%Y}/month={now:%m}/day={now:%d}/"
         f"source={source}/batch={batch_id}/"
@@ -244,7 +245,7 @@ def run(source: str, *, max_pages: int = 40) -> dict:
             raise SourceError("Contagem dos Parquet difere da extração")
         manifest = {
             "status": "complete", "batch_id": batch_id, "source": source,
-            "started_at_utc": started, "completed_at_utc": datetime.now(timezone.utc).isoformat(),
+            "started_at_utc": started, "completed_at_utc": datetime.now(UTC).isoformat(),
             "provenance": origin, "extracted_rows": stats["rows"],
             "pages": stats["pages"] if source == "contratos" else None,
             "files": files, "format": "parquet", "payload_column": "payload_json",
