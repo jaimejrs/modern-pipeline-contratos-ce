@@ -3,13 +3,6 @@ name: CI - Código e Transformações (Lint & dbt)
 on:
   pull_request:
     branches: [ main ]
-    paths:
-      - "ingestion/**"
-      - "airflow/**"
-      - "transform/**"
-      - "scripts/**"
-      - "requirements.txt"
-      - ".github/workflows/ci_code.yml"
 
 jobs:
   validate-code:

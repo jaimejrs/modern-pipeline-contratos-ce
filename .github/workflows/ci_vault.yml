@@ -3,14 +3,6 @@ name: CI - Vault e Governança de LLMs
 on:
   pull_request:
     branches: [ main ]
-    paths:
-      - "vault/**"
-      - "AGENTS.md"
-      - "CLAUDE.md"
-      - ".aiignore"
-      - ".claudeignore"
-      - "scripts/validate_vault.py"
-      - ".github/workflows/ci_vault.yml"
 
 jobs:
   validate-vault:
