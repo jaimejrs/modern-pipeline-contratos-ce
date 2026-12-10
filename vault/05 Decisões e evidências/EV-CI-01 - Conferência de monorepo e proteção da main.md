@@ -5,7 +5,7 @@ estado: "rascunho"
 criado_em: "2026-12-10"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-10"
-ultimo_resumo: "Conferiu quatro checks obrigatórios e registrou ensaios negativos de lint e Gitleaks, sem merge."
+ultimo_resumo: "Distinguiu Ruff executado de SQLFluff e dbt ainda condicionais na SCRUM-105."
 apoio_ia: "ChatGPT"
 resumo: "Conferência de monorepo e proteção da main para SCRUM-102, com preparação dos ensaios de lint e segredo."
 tags:
@@ -91,3 +91,19 @@ Os arquivos deliberadamente defeituosos permanecem apenas nos commits dos branch
 | Data | Papel / Autor | Apoio IA | O que mudou |
 | --- | --- | --- | --- |
 | 2026-12-10 | DE - Jaime | ChatGPT | Acrescentou os quatro checks obrigatórios e os resultados dos ensaios controlados SCRUM-103 e SCRUM-104. |
+
+## Complemento: escopo real das validações da SCRUM-105
+
+Em 2026-12-10, no [job do PR #14](https://github.com/jaimejrs/modern-pipeline-contratos-ce/actions/runs/48565189710/job/149217913103) (head `d2b2d44ab13ce470b33b59bb433cd9a4a90d2b85`), o workflow `.github/workflows/ci_code.yml` instalou Ruff, SQLFluff e dbt-duckdb. A etapa Python executou `ruff check ingestion/ airflow/ scripts/` e registrou `All checks passed!`. O ensaio anterior [PR #12](https://github.com/jaimejrs/modern-pipeline-contratos-ce/pull/12) confirmou também que uma violação F401 reprova o job.
+
+| Validação | Condição no workflow | Resultado observado | Interpretação |
+| --- | --- | --- | --- |
+| Ruff | Arquivos Python em ingestion, airflow e scripts | Executado e aprovado no PR #14; falha F401 no PR #12 | Cobertura inicial comprovada para as pastas listadas |
+| dbt parse | Existir `transform/dbt_project.yml` | Condição falsa; o script apenas imprimiu mensagem de projeto não inicializado | Compilação de modelos ainda não comprovada |
+| SQLFluff | Mesma condição acima, após dbt parse | Comando não executado | Lint de SQL ainda não comprovado |
+
+Na main examinada, `transform/` contém `models/.gitkeep` e não contém `dbt_project.yml`. O rótulo verde do job inclui a etapa condicional, mas não implica que dbt e SQLFluff rodaram. Para concluir a validação integral quando o projeto dbt for criado, observar no log `dbt parse --profiles-dir .` e `sqlfluff lint models/ --dialect duckdb` efetivamente executados, com modelos SQL existentes e resultados sem erros. Isso depende da implementação posterior do projeto dbt; não é necessário criá-lo apenas para alterar a aparência do check da Sprint 1.
+
+| Data | Papel / Autor | Apoio IA | O que mudou |
+| --- | --- | --- | --- |
+| 2026-12-10 | DE - Jaime | ChatGPT | Registrou execução real do Ruff e o caráter condicional de dbt e SQLFluff na SCRUM-105. |
