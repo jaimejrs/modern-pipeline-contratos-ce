@@ -5,7 +5,7 @@ estado: "rascunho"
 criado_em: "2026-12-05"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-06"
-ultimo_resumo: "Registrou ambos os buckets privados e versionamento habilitado em lake-prod."
+ultimo_resumo: "Registrou validação de acesso às interfaces por papel para SCRUM-99."
 apoio_ia: "ChatGPT"
 resumo: "Evidência de MinIO, buckets e Airflow no servidor Ubuntu acessível via Tailscale."
 tags:
@@ -42,3 +42,21 @@ Critério da [[US-02 - MinIO e Airflow]]: console MinIO e UI Airflow acessíveis
 ## Conclusão
 
 O critério principal da US-02 foi observado; Jaime também informou que ambos os buckets estão privados e mostrou a resposta de versionamento habilitado de `lake-prod`. Revisão humana formal do aceite ainda pendente.
+
+## Complemento de aceite por papel — SCRUM-99 (2026-12-10)
+
+DE - Jaime informou acesso pessoal ao MinIO e ao Airflow pelo Tailscale. Após pergunta específica, confirmou que DA - Renan entrou pessoalmente no console MinIO com seu usuário pelo Tailscale e visualizou o bucket permitido. A mera criação do usuário e bucket não foi tomada como prova de login. BI - Felipe atuará apenas na camada de consumo e não requer acesso às interfaces MinIO ou Airflow para esta atividade. O acesso de Renan ao Airflow será avaliado quando houver tarefa operacional de execução/acompanhamento de DAGs; não é requisito do recorte atual.
+
+| Papel | MinIO | Airflow | Evidência e escopo |
+| --- | --- | --- | --- |
+| DE - Jaime | Acesso informado | Acesso informado | Relato do responsável sobre as duas interfaces pela rede privada |
+| DA - Renan | Login próprio e bucket permitido confirmados | Fora do escopo atual | Confirmação de Jaime após consulta específica; não há teste independente do conteúdo do bucket |
+| BI - Felipe | Não requerido | Não requerido | Definição de atuação somente na camada de consumo; acesso ao produto de consumo deve ser validado em sua entrega |
+
+Fonte do recorte: relato explícito de DE - Jaime nesta sessão, além do critério da [[US-02 - MinIO e Airflow]] de manter as duas interfaces acessíveis pelo Tailscale. A evidência é baseada no relato do responsável; não inclui captura saneada de cada sessão nem testes de permissão negativa por usuário. Nenhuma credencial ou endereço privado foi registrada.
+
+## Histórico de alterações
+
+| Data | Papel / Autor | Apoio IA | O que mudou |
+| --- | --- | --- | --- |
+| 2026-12-10 | DE - Jaime | ChatGPT | Registrou os acessos necessários por papel e o login confirmado de Renan no MinIO. |
