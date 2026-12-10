@@ -2,7 +2,7 @@
 id: "REG"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-10"
-ultimo_resumo: "Vinculou proposta de revogação, manutenção e backup com testes de recuperação relatados."
+ultimo_resumo: "Vinculou conferência de monorepo e lacuna de checks obrigatórios na main."
 apoio_ia: "ChatGPT"
 tipo: "registro"
 estado: "documentado"
@@ -25,6 +25,10 @@ fontes:
 ## Operação do servidor
 
 [[DEC-OPS-01 - Revogação manutenção e backup do servidor]] reúne os procedimentos propostos da Sprint 1, resultados relatados dos testes manuais de recuperação em 2026-12-10 e pendências de aprovação, autorização OAuth e automação. Não comprova agendamento ativo.
+
+## Monorepo e integração contínua
+
+[[EV-CI-01 - Conferência de monorepo e proteção da main]] registra a inspeção da SCRUM-102, a lista vazia de checks obrigatórios e a preparação dos ensaios SCRUM-103 e SCRUM-104. A configuração efetiva de bloqueio ainda precisa ser concluída e testada.
 
 ## Questões a levar ao time
 
