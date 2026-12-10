@@ -1,5 +1,9 @@
 ---
 id: "REG"
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-10"
+ultimo_resumo: "Vinculou proposta de revogação, manutenção e backup com testes de recuperação relatados."
+apoio_ia: "ChatGPT"
 tipo: "registro"
 estado: "documentado"
 resumo: "Questões abertas, decisões técnicas e registro dos resultados observados."
@@ -17,6 +21,10 @@ fontes:
 ---
 
 # Registro de decisões e evidências
+
+## Operação do servidor
+
+[[DEC-OPS-01 - Revogação manutenção e backup do servidor]] reúne os procedimentos propostos da Sprint 1, resultados relatados dos testes manuais de recuperação em 2026-12-10 e pendências de aprovação, autorização OAuth e automação. Não comprova agendamento ativo.
 
 ## Questões a levar ao time
 
