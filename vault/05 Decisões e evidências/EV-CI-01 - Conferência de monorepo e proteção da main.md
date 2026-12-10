@@ -5,7 +5,7 @@ estado: "rascunho"
 criado_em: "2026-12-10"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-10"
-ultimo_resumo: "Registrou conferência da main e ausência de checks obrigatórios; propôs execução dos checks essenciais em todos os PRs."
+ultimo_resumo: "Conferiu quatro checks obrigatórios e registrou ensaios negativos de lint e Gitleaks, sem merge."
 apoio_ia: "ChatGPT"
 resumo: "Conferência de monorepo e proteção da main para SCRUM-102, com preparação dos ensaios de lint e segredo."
 tags:
@@ -69,3 +69,25 @@ Revisão humana desta evidência e do procedimento de ensaio pendente. Não houv
 | Data | Papel / Autor | Apoio IA | O que mudou |
 | --- | --- | --- | --- |
 | 2026-12-10 | DE - Jaime | ChatGPT | Registrou conferência, lacuna na proteção e correção proposta dos gatilhos do CI. |
+
+## Complemento: validação dos checks em 2026-12-10
+
+O PR [#11](https://github.com/jaimejrs/modern-pipeline-contratos-ce/pull/11) foi mesclado na main (commit `428a432d91f4b47fb4e9ba169aa801956aed7e33`). A API de leitura da branch confirmou `protected: true` e quatro `required_status_checks.contexts` associados ao GitHub Actions:
+
+- `Lint Python, SQL e compilação dbt`.
+- `Verificar vazamento de credenciais`.
+- `Validar mensagens de commits e título do PR`.
+- `Validar integridade, assinatura do /vault e regras de LLMs`.
+
+A proteção indica `enforcement_level: non_admins`: os colaboradores estão sujeitos a esses checks; o proprietário mantém a possibilidade de bypass administrativo. O endpoint detalhado da proteção retornou 403 ao conector, portanto esta conferência dos nomes e da obrigatoriedade usa a leitura pública da branch. A exigência de PR, uma aprovação e Code Owner foi verificada na interface antes da alteração; a confirmação atual após salvar os checks foi informada por Jaime. Não foi realizado merge com falha para testar bloqueio.
+
+| Task | Ensaio e resultado | Limite da evidência |
+| --- | --- | --- |
+| SCRUM-103 | [PR #12](https://github.com/jaimejrs/modern-pipeline-contratos-ce/pull/12): Ruff `F401`, importação não utilizada no arquivo de ensaio; [job de lint](https://github.com/jaimejrs/modern-pipeline-contratos-ce/actions/runs/48564689915/job/149216121521) falhou; outros três checks passaram. PR encerrado sem merge. | Falha observada e check obrigatório configurado para não administradores; não se tentou o botão de merge como colaborador. |
+| SCRUM-104 | [PR #13](https://github.com/jaimejrs/modern-pipeline-contratos-ce/pull/13): marcador AWS sintético sem credencial real, [job Gitleaks](https://github.com/jaimejrs/modern-pipeline-contratos-ce/actions/runs/48564951162/job/149217059344) detectou uma ocorrência pela regra `aws-access-token` e falhou. PR encerrado sem merge. | O log oculta o valor; não foi testada tentativa de merge por colaborador. |
+
+Os arquivos deliberadamente defeituosos permanecem apenas nos commits dos branches de ensaio e não entraram na main. O GitHub pode exibir opção de bypass ao proprietário; essa exceção foi preservada conforme a política já registrada em CODEOWNERS. A falha do lint no primeiro ensaio faz a etapa dbt ficar `skipped` naquele job; a disponibilidade de SQLFluff e dbt é assunto separado da SCRUM-105.
+
+| Data | Papel / Autor | Apoio IA | O que mudou |
+| --- | --- | --- | --- |
+| 2026-12-10 | DE - Jaime | ChatGPT | Acrescentou os quatro checks obrigatórios e os resultados dos ensaios controlados SCRUM-103 e SCRUM-104. |
