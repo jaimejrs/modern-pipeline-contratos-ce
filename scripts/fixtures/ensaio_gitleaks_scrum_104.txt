@@ -1,0 +1,2 @@
+# SCRUM-104: marcador sintético sem credencial real; ensaio negativo de CI.
+AWS_ACCESS_KEY_ID=AKIAQWERTYUIOPASDFGH
