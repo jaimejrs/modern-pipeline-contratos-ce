@@ -1,5 +1,0 @@
-# Regra de governança: somente o Engenheiro de Dados (@jaimejrs, Admin) é Code Owner
-# obrigatório para aprovação de merges na main. Renan e Felipe ficam vinculados à
-# aprovação do @jaimejrs; como Admin, @jaimejrs mantém bypass nos próprios PRs.
-
-*                                 @jaimejrs

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Política de privacidade — Conecta-BI Backup</title>
+<style>body{font:18px/1.65 system-ui,sans-serif;max-width:760px;margin:64px auto;padding:0 24px;color:#183047;background:#f7f9fc}a{color:#0759a6}h1,h2{line-height:1.25}h2{font-size:1.25em;margin-top:32px}</style>
+<main>
+<p><a href="index.html">Conecta-BI Backup</a></p>
+<h1>Política de privacidade</h1>
+<p>Atualizada em 10 de dezembro de 2026. Esta política descreve a integração privada do Conecta-BI Backup com o Google Drive, operada pela administração do Projeto Conecta-BI.</p>
+<h2>Finalidade e dados acessados</h2>
+<p>A integração utiliza o Google Drive exclusivamente para criar, listar, verificar, baixar e, conforme a retenção configurada, excluir arquivos de backup do projeto. O escopo OAuth solicitado é <code>drive.file</code>: arquivos criados ou autorizados para este aplicativo. A integração não solicita acesso ao Gmail, contatos ou calendário.</p>
+<p>Os backups podem conter bancos de dados, objetos do armazenamento do projeto, código e configurações operacionais, inclusive segredos necessários à recuperação. Seu conteúdo é criptografado pelo rclone crypt antes do envio ao Google Drive. As cópias locais e credenciais são mantidas em diretórios de acesso restrito; as chaves de recuperação devem ser guardadas separadamente pelo responsável.</p>
+<h2>Credenciais e uso das informações</h2>
+<p>Tokens OAuth permitem ao rclone realizar operações autorizadas sem solicitar a senha Google ao aplicativo. Esses tokens ficam na configuração privada do servidor e não são publicados neste site ou no repositório. Os dados não são usados pelo aplicativo para publicidade, venda, criação de perfis ou treinamento de modelos de inteligência artificial.</p>
+<h2>Armazenamento e terceiros</h2>
+<p>O Google armazena os arquivos criptografados no Drive da conta autorizada e processa informações operacionais da API segundo suas próprias políticas. O rclone executa no servidor do projeto. O acesso às configurações e chaves de recuperação é reservado aos responsáveis autorizados. A integração não compartilha voluntariamente os backups com terceiros para outras finalidades.</p>
+<h2>Retenção e exclusão</h2>
+<p>A política operacional aprovada prevê sete cópias diárias e quatro semanais externas e duas execuções locais completas. A aplicação automática dessa retenção está em implantação; até sua ativação, as cópias permanecem até exclusão manual pelo responsável. Excluir uma cópia no Drive não remove automaticamente cópias locais ou arquivos já recuperados.</p>
+<h2>Revogação</h2>
+<p>O titular pode revogar o acesso do Conecta-BI Backup nas conexões de terceiros de sua Conta Google. A revogação impede futuras operações com essa autorização, mas não exclui arquivos existentes. A exclusão das cópias deve ser feita separadamente pelo responsável.</p>
+<h2>Este site</h2>
+<p>Estas páginas são estáticas e não incluem formulários, cookies próprios ou scripts de análise. Quando publicadas no GitHub Pages, a infraestrutura de hospedagem poderá processar dados técnicos de acesso conforme a política de privacidade do GitHub.</p>
+<h2>Contato e alterações</h2>
+<p>Dúvidas, solicitações de exclusão e questões sobre acesso: <a href="mailto:jaimetjribeiro@gmail.com">jaimetjribeiro@gmail.com</a>. Alterações desta política serão publicadas nesta página com atualização da data.</p>
+</main>
+</html>

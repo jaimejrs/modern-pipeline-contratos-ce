@@ -1,2 +1,0 @@
-"""Ingestão para Raw."""
-

@@ -1,4 +1,0 @@
-# Dependências de qualidade e validação inicial (US-03)
-# Bibliotecas de ingestão/transformação (dlt, deltalake, duckdb, dbt-duckdb) serão fixadas na Sprint 2.
-ruff>=0.6.0
-sqlfluff>=3.1.0
