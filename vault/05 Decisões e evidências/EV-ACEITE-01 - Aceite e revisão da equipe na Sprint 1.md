@@ -39,13 +39,13 @@ Consolidação em 2026-12-11, por ChatGPT em apoio a DE - Jaime, a partir do Jir
 | DE - Jaime | Operar servidor e acessar MinIO/Airflow pela rede privada | Acesso pessoal às duas interfaces informado pelo responsável; [[EV-INFRA-01 - MinIO no servidor]]; SCRUM-94, 95 e 99 concluídas no Jira | Não inclui nova captura individual de sessão |
 | DA - Renan | Conta individual e MinIO conforme função | Jaime confirmou login do próprio Renan no console MinIO e visualização do bucket permitido; [[EV-INFRA-01 - MinIO no servidor]]; SCRUM-99 concluída | Airflow só se houver futura necessidade de operar ou acompanhar DAGs; declaração transmitida por Jaime |
 | BI - Felipe | Participar da equipe e consumir dados aprovados | Jaime definiu atuação apenas na camada de consumo, sem necessidade de MinIO/Airflow; SCRUM-99 concluída | Validação da camada de consumo depende das entregas próprias de BI |
-| Revisão coletiva | Aceite da equipe por papel | Jaime relatou reuniões via Meet com Renan e, depois, entre Renan e Felipe | Escopo exato, datas e registro direto do aceite verbal devem ser confirmados; a existência da reunião não comprova por si só aprovação de cada entrega |
+| Revisão coletiva | Aceite da equipe por papel | Jaime relatou reuniões via Meet com Renan e, depois, entre Renan e Felipe | Jaime confirmou que Renan e Felipe aprovaram verbalmente a infraestrutura e os acessos de que precisam na Sprint 1; datas ainda pendentes e sem ata ou revisão formal de PR |
 
 As SCRUM-94, SCRUM-95, SCRUM-99, SCRUM-100 e SCRUM-102 aparecem como concluídas no Jira na conferência de 2026-12-11. O [PR #16](https://github.com/jaimejrs/modern-pipeline-contratos-ce/pull/16) integrou a evidência de acesso por papel. A revisão formal dos PRs #10, #11, #14, #15 e #16 não apresenta submissões de review no conector consultado; isto não invalida as reuniões relatadas, mas deve permanecer distinguível delas.
 
 ## Conclusão e próximos registros
 
-Há evidência técnica e relato de reuniões, mas a aprovação específica de cada integrante para o recorte da Sprint 1 ainda depende de confirmação do conteúdo e data das conversas. Registrar essa confirmação no Jira ou nesta nota antes de declarar aceite formal da equipe. A presente evidência permanece em rascunho, sem promover outras notas ou histórias a estado verificado.
+Há evidência técnica e relato de reuniões, mas Jaime confirmou o aceite verbal de Renan e Felipe para infraestrutura e acessos da Sprint 1. Ainda faltam as datas aproximadas para completar o registro; não há ata nem aprovação formal de PR. Registrar as datas quando fornecidas e manter distinto o aceite verbal do aceite de entregas futuras. A presente evidência permanece em rascunho, sem promover outras notas ou histórias a estado verificado.
 
 ## Histórico de alterações
 
