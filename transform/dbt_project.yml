@@ -1,0 +1,40 @@
+name: conecta_bi_gold_mock
+version: '1.0.0'
+config-version: 2
+profile: conecta_bi_gold_mock
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+seeds:
+  conecta_bi_gold_mock:
+    +schema: gold_mock
+    mock_dim_orgao:
+      +column_types:
+        sk_orgao: integer
+        codigo_gestora: varchar
+        codigo_orgao: varchar
+    mock_dim_fornecedor:
+      +column_types:
+        sk_fornecedor: integer
+        codigo_fornecedor: varchar
+    mock_dim_tempo:
+      +column_types:
+        sk_tempo: integer
+        data: date
+        ano: integer
+        mes: integer
+    mock_fct_contratos:
+      +column_types:
+        sk_contrato: integer
+        isn_sic: varchar
+        sk_orgao: integer
+        sk_fornecedor: integer
+        sk_tempo: integer
+        cod_gestora: varchar
+        cod_orgao: varchar
+        data_assinatura: date
+        data_fim_vigencia: date
+        valor_contratado: decimal(18,2)
