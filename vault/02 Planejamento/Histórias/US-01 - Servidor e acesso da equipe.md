@@ -51,4 +51,4 @@ Registre a execução com [[Modelo - Evidência de validação]] e vincule a evi
 
 ## Atualização de acompanhamento (2026-12-11)
 
-[[EV-ACEITE-01 - Aceite e revisão da equipe na Sprint 1]] reúne os resultados técnicos registrados no Jira e o aceite verbal de infraestrutura e acessos de Renan e Felipe, conforme confirmação de DE - Jaime. As datas aproximadas das reuniões ainda precisam ser incluídas; esse relato não substitui o teste individual documentado de SSH de cada integrante nem a validação de entregas futuras.
+[[EV-ACEITE-01 - Aceite e revisão da equipe na Sprint 1]] reúne os resultados técnicos registrados no Jira e o aceite verbal de infraestrutura e acessos de Renan e Felipe, conforme confirmação de DE - Jaime. As reuniões foram relatadas por Jaime nas datas de 08/12 e 10/12 (Jaime–Renan) e 09/12 (Renan–Felipe), em 2026; esse relato não substitui o teste individual documentado de SSH de cada integrante nem a validação de entregas futuras.
