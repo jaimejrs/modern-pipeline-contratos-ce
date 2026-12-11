@@ -32,7 +32,7 @@ fontes:
 
 ## Aceite da equipe na Sprint 1
 
-[[EV-ACEITE-01 - Aceite e revisão da equipe na Sprint 1]] reúne evidências técnicas e o aceite verbal informado por DE - Jaime para Renan e Felipe, com datas das reuniões ainda pendentes de registro.
+[[EV-ACEITE-01 - Aceite e revisão da equipe na Sprint 1]] reúne evidências técnicas e o aceite verbal informado por DE - Jaime para Renan e Felipe, com datas das reuniões informadas por Jaime.
 
 ## Questões a levar ao time
 
