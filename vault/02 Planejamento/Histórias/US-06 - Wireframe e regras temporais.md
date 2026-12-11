@@ -2,6 +2,10 @@
 id: "US-06"
 tipo: "historia"
 estado: "planejado"
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-11"
+ultimo_resumo: "Vinculou seeds da Gold sintética para prototipagem; wireframe e PBIP seguem pendentes."
+apoio_ia: "ChatGPT"
 resumo: "Mapear as 6 perguntas de negócio, definir regras de data (evolução e vigência) e criar wireframe + Gold mockada (dbt seed)"
 tags:
   - "projeto/conecta-bi"
@@ -20,7 +24,8 @@ responsaveis:
 insumos_sugeridos:
   - "[[US-04 - Exploração da API e do S3]]"
   - "[[US-05 - Grão e modelo dimensional]]"
-evidencias: []
+evidencias:
+  - "[[DEC-US06-MOCK-01 - Contrato da Gold sintética]]"
 ---
 
 # US-06 - Wireframe e regras temporais
@@ -44,3 +49,7 @@ Contexto técnico ou de negócio · [[Catálogo das seis perguntas]] · [[Q-04 -
 Insumos sugeridos para o planejamento · [[US-04 - Exploração da API e do S3]] · [[US-05 - Grão e modelo dimensional]]. Confirme essas dependências no Jira.
 
 Registre a execução com [[Modelo - Evidência de validação]] e vincule a evidência nesta história. Confira a Definition of Done em [[Backlog e fluxo no Jira#Condições para Done]].
+
+## Insumo de Engenharia para o protótipo
+
+As quatro seeds fictícias e os resultados esperados estão descritos em [transform/README.md](../../../transform/README.md) e [[DEC-US06-MOCK-01 - Contrato da Gold sintética]]. O wireframe e o PBIP dependem do trabalho de BI; esta entrega isolada não encerra a US-06. As regras definitivas seguem Q-02 a Q-05.
