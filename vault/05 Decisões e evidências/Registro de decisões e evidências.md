@@ -1,8 +1,8 @@
 ---
 id: "REG"
 atualizado_por: "DE - Jaime"
-atualizado_em: "2026-12-10"
-ultimo_resumo: "Vinculou a matriz saneada de aceite da equipe da Sprint 1."
+atualizado_em: "2026-12-11"
+ultimo_resumo: "Vinculou o escopo das fontes e o recorte operacional proposto da US-04."
 apoio_ia: "ChatGPT"
 tipo: "registro"
 estado: "documentado"
@@ -21,6 +21,10 @@ fontes:
 ---
 
 # Registro de decisões e evidências
+
+## Fontes e escopo operacional
+
+[[DEC-FONTES-01 - Escopo operacional das fontes]] registra o recorte proposto para a API e o CSV. O detalhamento de endpoint, filtros, paginação, erros, limites, objeto, esquema, SHA, período e revarredura está em [docs/escopo_fontes.md](../../docs/escopo_fontes.md). A política depende de revisão interna e Q-01 permanece aberta; a carga integral ainda não foi executada.
 
 ## Operação do servidor
 
