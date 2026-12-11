@@ -1,0 +1,49 @@
+version: 2
+
+seeds:
+  - name: mock_dim_orgao
+    description: Dimensão fictícia com categoria sentinela para órfãos.
+    columns:
+      - name: sk_orgao
+        data_tests: [not_null, unique]
+      - name: codigo_gestora
+        data_tests: [not_null]
+  - name: mock_dim_fornecedor
+    description: Fornecedores inventados para prototipagem.
+    columns:
+      - name: sk_fornecedor
+        data_tests: [not_null, unique]
+  - name: mock_dim_tempo
+    description: Datas fictícias de assinatura; uma linha por dia representado na fato.
+    columns:
+      - name: sk_tempo
+        data_tests: [not_null, unique]
+      - name: data
+        data_tests: [not_null, unique]
+  - name: mock_fct_contratos
+    description: Uma linha e uma versão corrente fictícia por isn_sic; não representa o grão aprovado da Gold real.
+    columns:
+      - name: sk_contrato
+        data_tests: [not_null, unique]
+      - name: isn_sic
+        data_tests: [not_null, unique]
+      - name: sk_orgao
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('mock_dim_orgao')
+              field: sk_orgao
+      - name: sk_fornecedor
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('mock_dim_fornecedor')
+              field: sk_fornecedor
+      - name: sk_tempo
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('mock_dim_tempo')
+              field: sk_tempo
+      - name: valor_contratado
+        data_tests: [not_null]
