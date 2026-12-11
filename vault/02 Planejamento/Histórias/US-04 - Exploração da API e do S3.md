@@ -3,8 +3,8 @@ id: "US-04"
 tipo: "historia"
 estado: "planejado"
 atualizado_por: "DE - Jaime"
-atualizado_em: "2026-12-06"
-ultimo_resumo: "Vinculou perfil do cadastro no S3 e registrou divergência de 54 pares na amostra."
+atualizado_em: "2026-12-11"
+ultimo_resumo: "Vinculou o escopo das fontes e a decisão operacional proposta; modelagem permanece em aberto."
 apoio_ia: "ChatGPT"
 resumo: "Explorar API do Ceará Transparente (paginação, filtros, limites) e bucket S3 (estrutura de órgãos)"
 tags:
@@ -25,6 +25,7 @@ insumos_sugeridos: []
 evidencias:
   - "[[EV-API-01]]"
   - "[[EV-S3-01 - Perfil do cadastro de unidades gestoras]]"
+  - "[[DEC-FONTES-01 - Escopo operacional das fontes]]"
 ---
 
 # US-04 - Exploração da API e do S3
@@ -51,9 +52,9 @@ Registre a execução com [[Modelo - Evidência de validação]] e vincule a evi
 
 **Observado na amostra.** Em 04/12/2026, 15 consultas de dados cobriram três janelas multipágina. A análise de 600 registros está em [[EV-API-01]]. O resumo de ingestão está em [[Fonte - Contratos do Ceará Transparente]].
 
-**Em aberto.** A US-04 permanece planejada. O acesso ao objeto público e a estrutura do CSV foram observados em [[EV-S3-01 - Perfil do cadastro de unidades gestoras]]. A regra de associação ainda precisa explicar 54 pares divergentes em 200 contratos da amostra. Faltam a decisão de período, frequência e limitações com a mentoria e o documento de aceite.
+**Em aberto.** O acesso ao objeto público e a estrutura do CSV foram observados em [[EV-S3-01 - Perfil do cadastro de unidades gestoras]]. A regra de associação ainda precisa explicar 54 pares divergentes em 200 contratos da amostra. O recorte operacional consta em [[DEC-FONTES-01 - Escopo operacional das fontes]] e no [documento de escopo](../../../docs/escopo_fontes.md), pendente de revisão interna da equipe. A cadência do provedor permanece desconhecida.
 
-**Teste ou decisão.** Confrontar os códigos candidatos com o cadastro, registrar cobertura e duplicatas e levar o recorte à mentoria. Entregar `docs/escopo_fontes.md` com os dois acessos e a decisão registrada. [[Fonte - Cadastro de órgãos no S3]] · [[Q-01 - Escopo e acesso às fontes]] · [[EV-API-01#Conclusão]]
+**Teste ou decisão.** Confrontar códigos candidatos com o cadastro, registrar cobertura e duplicatas e revisar internamente o recorte proposto. A execução integral do período e a regra definitiva de associação ainda dependem de testes e decisões específicas. [[Fonte - Cadastro de órgãos no S3]] · [[Q-01 - Escopo e acesso às fontes]] · [[EV-API-01#Conclusão]]
 
 ## Evidência da Fonte 2
 
