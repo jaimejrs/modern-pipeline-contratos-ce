@@ -1,0 +1,7 @@
+conecta_bi_gold_mock:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: target/gold_mock.duckdb
+      threads: 1
