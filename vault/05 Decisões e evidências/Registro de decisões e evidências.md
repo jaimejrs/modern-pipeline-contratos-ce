@@ -2,7 +2,7 @@
 id: "REG"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-10"
-ultimo_resumo: "Vinculou conferência de monorepo e lacuna de checks obrigatórios na main."
+ultimo_resumo: "Vinculou a matriz saneada de aceite da equipe da Sprint 1."
 apoio_ia: "ChatGPT"
 tipo: "registro"
 estado: "documentado"
@@ -29,6 +29,10 @@ fontes:
 ## Monorepo e integração contínua
 
 [[EV-CI-01 - Conferência de monorepo e proteção da main]] registra a inspeção da SCRUM-102, a lista vazia de checks obrigatórios e a preparação dos ensaios SCRUM-103 e SCRUM-104. A configuração efetiva de bloqueio ainda precisa ser concluída e testada.
+
+## Aceite da equipe na Sprint 1
+
+[[EV-ACEITE-01 - Aceite e revisão da equipe na Sprint 1]] reúne evidências técnicas e o aceite verbal informado por DE - Jaime para Renan e Felipe, com datas das reuniões informadas por Jaime.
 
 ## Questões a levar ao time
 

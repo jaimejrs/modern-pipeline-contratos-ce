@@ -18,9 +18,10 @@ responsaveis:
 insumos_sugeridos: []
 evidencias:
   - "[[EV-SSH-01 - Acesso inicial da equipe]]"
+  - "[[EV-ACEITE-01 - Aceite e revisão da equipe na Sprint 1]]"
 atualizado_por: "DE - Jaime"
-atualizado_em: "2026-12-06"
-ultimo_resumo: "Registrou acesso de Jaime por chave SSH e VS Code; demais integrantes pendentes."
+atualizado_em: "2026-12-11"
+ultimo_resumo: "Vinculou consolidação saneada de acessos e aceite verbal da equipe na Sprint 1."
 apoio_ia: "ChatGPT"
 ---
 
@@ -47,3 +48,7 @@ Os 3 integrantes conectam via SSH com usuários isolados. ^aceite
 Contexto técnico ou de negócio · [[Operação colaborativa e DataOps]] · [[CTX-01 - Engenharia e operação]]
 
 Registre a execução com [[Modelo - Evidência de validação]] e vincule a evidência nesta história. Confira a Definition of Done em [[Backlog e fluxo no Jira#Condições para Done]].
+
+## Atualização de acompanhamento (2026-12-11)
+
+[[EV-ACEITE-01 - Aceite e revisão da equipe na Sprint 1]] reúne os resultados técnicos registrados no Jira e o aceite verbal de infraestrutura e acessos de Renan e Felipe, conforme confirmação de DE - Jaime. As reuniões foram relatadas por Jaime nas datas de 08/12 e 10/12 (Jaime–Renan) e 09/12 (Renan–Felipe), em 2026; esse relato não substitui o teste individual documentado de SSH de cada integrante nem a validação de entregas futuras.
