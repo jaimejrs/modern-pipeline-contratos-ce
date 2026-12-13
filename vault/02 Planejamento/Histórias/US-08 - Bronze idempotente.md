@@ -8,6 +8,7 @@ tags:
   - "tema/backlog"
   - "area/engenharia"
 fontes:
+  - "[[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]"
   - "[[product_backlog_building]]"
 aliases:
   - "US-08"
@@ -19,6 +20,10 @@ insumos_sugeridos:
   - "[[US-05 - Grão e modelo dimensional]]"
   - "[[US-07 - Extração para Raw]]"
 evidencias: []
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-13"
+ultimo_resumo: "Detalhou a validação da US-08 para a arquitetura Delta."
+apoio_ia: "ChatGPT"
 ---
 
 # US-08 - Bronze idempotente
@@ -34,6 +39,8 @@ Reexecução da carga não duplica registros na Bronze. ^aceite
 **Responsável no PBB** · Engenheiro. Origem em [[product_backlog_building|Product Backlog Building]], §3, Sprint 2, US-08.
 
 ## Preparar a validação
+
+Consumir somente manifestos Raw completos. Registrar as versões Delta antes e depois do MERGE, conferir idempotência e garantir que o lote possa ser retomado pela Silver. [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]
 
 **Evidência sugerida** · Mesmo lote representado antes e depois da reexecução, com contagens e totais comparáveis.
 

@@ -9,6 +9,7 @@ tags:
   - "area/bi"
   - "area/engenharia"
 fontes:
+  - "[[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]"
   - "[[product_backlog_building]]"
 aliases:
   - "US-14"
@@ -21,6 +22,10 @@ insumos_sugeridos:
   - "[[US-11 - Histórico e camada Gold]]"
   - "[[US-13 - Entrega contínua em produção]]"
 evidencias: []
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-13"
+ultimo_resumo: "Detalhou a validação da US-14 para a arquitetura Delta."
+apoio_ia: "ChatGPT"
 ---
 
 # US-14 - Conexão oficial do Power BI
@@ -36,6 +41,8 @@ Atualização dos dados no Power BI sem intervenção manual em arquivos. ^aceit
 **Responsável no PBB** · Analista de BI + Engenheiro. Origem em [[product_backlog_building|Product Backlog Building]], §3, Sprint 3, US-14.
 
 ## Preparar a validação
+
+Demonstrar um refresh com um único identificador de publicação. Usar acesso SQL compatível com Delta ou extração automatizada da mesma publicação. Descartar leitura por curinga dos arquivos internos de cada tabela. [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]
 
 **Evidência sugerida** · Registro de atualização a partir da Gold oficial e identificação da versão de dados consultada.
 

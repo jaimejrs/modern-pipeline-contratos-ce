@@ -9,6 +9,7 @@ tags:
   - "area/engenharia"
   - "area/dados"
 fontes:
+  - "[[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]"
   - "[[product_backlog_building]]"
 aliases:
   - "US-20"
@@ -22,6 +23,10 @@ insumos_sugeridos:
   - "[[US-11 - Histórico e camada Gold]]"
   - "[[US-12 - Testes de qualidade dbt]]"
 evidencias: []
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-13"
+ultimo_resumo: "Detalhou a validação da US-20 para a arquitetura Delta."
+apoio_ia: "ChatGPT"
 ---
 
 # US-20 - Teste de reexecução e alteração
@@ -37,6 +42,8 @@ Evidências salvas (logs Airflow + queries antes/depois) comprovando ausência d
 **Responsável no PBB** · Engenheiro + Dados. Origem em [[product_backlog_building|Product Backlog Building]], §3, Sprint 4, US-20.
 
 ## Preparar a validação
+
+Simular uma falha entre o snapshot e a Silver Delta e outra entre dimensões e fato. Confirmar recuperação sem versões extras, sem alteração no painel durante a falha e com o efeito correto após a retomada. [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]
 
 **Evidência sugerida** · Lotes e resultados antes/depois dos dois cenários, com logs saneados e consultas reproduzíveis.
 

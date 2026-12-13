@@ -1,8 +1,8 @@
 ---
 id: "REG"
 atualizado_por: "DE - Jaime"
-atualizado_em: "2026-12-11"
-ultimo_resumo: "Vinculou o escopo das fontes e o recorte operacional proposto da US-04."
+atualizado_em: "2026-12-13"
+ultimo_resumo: "Indexou a decisão Delta, o contrato dimensional e a evidência amostral."
 apoio_ia: "ChatGPT"
 tipo: "registro"
 estado: "documentado"
@@ -13,6 +13,7 @@ tags:
   - "tema/decisao"
   - "tema/evidencia"
 fontes:
+  - "[[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]"
   - "[[Projeto-01---Inteligncia-sobre-Contratos-Publicos.pdf]]"
   - "[[arquitetura_e_stack_tecnologica]]"
   - "[[infraestrutura_colaborativa_e_dataops]]"
@@ -21,6 +22,12 @@ fontes:
 ---
 
 # Registro de decisões e evidências
+
+## Modelagem e publicação
+
+- [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]] registra a escolha de Parquet na Raw e Delta nas demais camadas, além dos ensaios pendentes no MinIO e no Power BI.
+- [[DEC-MOD-01 - Modelo Silver e Gold]] detalha as entidades Silver, o SCD2 e a estrela proposta para a US-05. Q-02 a Q-05 aguardam validação das regras de negócio.
+- [[EV-MOD-01 - Ensaio de associação e totais]] compara as junções na amostra de 600 registros da API e 5.023 linhas do cadastro. O ensaio correto preservou 362 instrumentos elegíveis e R$ 140.251.922,33.
 
 ## Fontes e escopo operacional
 

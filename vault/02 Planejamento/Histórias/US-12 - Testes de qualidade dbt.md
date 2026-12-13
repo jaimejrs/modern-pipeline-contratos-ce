@@ -8,6 +8,7 @@ tags:
   - "tema/backlog"
   - "area/dados"
 fontes:
+  - "[[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]"
   - "[[product_backlog_building]]"
 aliases:
   - "US-12"
@@ -19,6 +20,10 @@ insumos_sugeridos:
   - "[[US-10 - Silver e cadastro de órgãos]]"
   - "[[US-11 - Histórico e camada Gold]]"
 evidencias: []
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-13"
+ultimo_resumo: "Detalhou a validação da US-12 para a arquitetura Delta."
+apoio_ia: "ChatGPT"
 ---
 
 # US-12 - Testes de qualidade dbt
@@ -34,6 +39,8 @@ Configurar `dbt tests` (`unique`, `not_null`, `relationships`) e teste `warn` pa
 **Responsável no PBB** · Analista de Dados. Origem em [[product_backlog_building|Product Backlog Building]], §3, Sprint 2, US-12.
 
 ## Preparar a validação
+
+Executar os testes também sobre as versões Delta candidatas. Conferir unicidade, intervalos históricos, sentinelas, chaves e somas. Falha crítica impede a troca da publicação ativa. [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]
 
 **Evidência sugerida** · Resultado do dbt build com testes críticos e monitor de órfãos identificados separadamente.
 

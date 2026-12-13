@@ -2,6 +2,10 @@
 id: "US-05"
 tipo: "historia"
 estado: "planejado"
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-13"
+ultimo_resumo: "Vinculou a proposta de modelagem e o ensaio de cardinalidade para revisão."
+apoio_ia: "ChatGPT"
 resumo: "Desenhar modelo dimensional (Star Schema), granularidade da Fato e regras de associação (zeros à esquerda, órfãos, SCD2)"
 tags:
   - "projeto/conecta-bi"
@@ -17,7 +21,8 @@ responsaveis:
   - "Análise de Dados"
 insumos_sugeridos:
   - "[[US-04 - Exploração da API e do S3]]"
-evidencias: []
+evidencias:
+  - "[[EV-MOD-01 - Ensaio de associação e totais]]"
 ---
 
 # US-05 - Grão e modelo dimensional
@@ -33,6 +38,8 @@ Diagrama e contrato de dados aprovados pela equipe. ^aceite
 **Responsável no PBB** · Analista de Dados. Origem em [[product_backlog_building|Product Backlog Building]], §3, Sprint 1, US-05.
 
 ## Preparar a validação
+
+O diagrama, os campos e as regras propostas estão em [[DEC-MOD-01 - Modelo Silver e Gold]]. A comparação entre as junções e o teste dos totais estão em [[EV-MOD-01 - Ensaio de associação e totais]]. O aceite da equipe segue pendente.
 
 **Evidência sugerida** · Diagrama, frase do grão, contrato de dados e registro da validação pela equipe.
 

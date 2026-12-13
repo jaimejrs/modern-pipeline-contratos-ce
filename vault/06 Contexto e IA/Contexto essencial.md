@@ -8,19 +8,26 @@ tags:
   - "area/ia"
   - "tema/contexto"
 fontes:
+  - "[[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]"
   - "[[Projeto-01---Inteligncia-sobre-Contratos-Publicos.pdf]]"
   - "[[arquitetura_e_stack_tecnologica]]"
   - "[[infraestrutura_colaborativa_e_dataops]]"
   - "[[product_backlog_building]]"
   - "[[cronograma_do_projeto]]"
   - "[[polotica_e_guia_de_uso_de_ia]]"
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-13"
+ultimo_resumo: "Atualizou o contexto portátil para a arquitetura Delta."
+apoio_ia: "ChatGPT"
 ---
 
 # Contexto essencial
 
+Consulte [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]] para distinguir o desenho adotado dos testes pendentes.
+
 ## Para enviar à IA
 
-> O Projeto Conecta BI integra contratos do Ceará Transparente com o cadastro de órgãos do Amazon S3 para responder a seis perguntas no Power BI. O desenho documentado usa dlt e Airflow, MinIO, Raw Parquet, Bronze Delta com MERGE, Silver com dbt/DuckDB e histórico SCD2, e Gold dimensional. O servidor previsto tem 8 GB de RAM. Preserve zeros nos códigos, deduplique o cadastro antes da junção, retenha órfãos com sk_orgao = -1 e aplique uma versão elegível por contrato e recorte. O indicador mede contratação. Para informar valores pagos, o caso exige dados de pagamento. A Sprint 3 prevê quatro perguntas no MVP de 22/01/2027. Vigências e órfãos chegam ao painel na Sprint 4. Consulte a fonte de cada regra, indique parâmetros pendentes e peça evidência para afirmar que uma entrega foi executada.
+> O Projeto Conecta BI integra contratos do Ceará Transparente com o cadastro de órgãos do Amazon S3 para responder a seis perguntas no Power BI. O desenho documentado usa dlt e Airflow, MinIO, Raw em Parquet imutável e tabelas Delta na Bronze, Silver e Gold. O dbt com DuckDB transforma, o delta-rs persiste e a Silver preserva o SCD2. O BI consome uma publicação validada da estrela. A integração ainda exige prova de conceito. O servidor previsto tem 8 GB de RAM. Preserve zeros nos códigos, deduplique o cadastro antes da junção, retenha órfãos com sk_orgao = -1 e aplique uma versão elegível por contrato e recorte. O indicador mede contratação. Para informar valores pagos, o caso exige dados de pagamento. A Sprint 3 prevê quatro perguntas no MVP de 22/01/2027. Vigências e órfãos chegam ao painel na Sprint 4. Consulte a fonte de cada regra, indique parâmetros pendentes e peça evidência para afirmar que uma entrega foi executada.
 
 ## Escolha o menor conjunto que responda à tarefa
 

@@ -9,6 +9,7 @@ tags:
   - "tema/dataops"
   - "tema/decisao"
 fontes:
+  - "[[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]"
   - "[[arquitetura_e_stack_tecnologica]]"
   - "[[infraestrutura_colaborativa_e_dataops]]"
   - "[[product_backlog_building]]"
@@ -16,6 +17,10 @@ aliases:
   - "Q-06"
 responsaveis:
   - "Engenharia de Dados"
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-13"
+ultimo_resumo: "Registrou a restrição de persistência Delta e o teste ainda pendente."
+apoio_ia: "ChatGPT"
 ---
 
 # Q-06 - Buckets e prefixos por ambiente
@@ -27,6 +32,10 @@ Como endereçar fisicamente cada camada em desenvolvimento e produção?
 ## O que os documentos estabelecem
 
 A arquitetura ilustra s3://raw/, s3://bronze/, s3://silver/ e s3://gold/. O guia de infraestrutura prevê lake-dev e lake-prod e prefixos individuais em desenvolvimento.
+
+## Efeito da escolha de Delta
+
+Cada tabela persistida de Bronze, Silver e Gold requer uma raiz Delta própria. Separar as raízes de tabelas, os lotes Raw e os manifestos de publicação. Testar isolamento entre ambientes, acesso ao log e arquivos ativos. Os prefixos definitivos seguem em aberto. [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]
 
 ## Como fechar a questão
 

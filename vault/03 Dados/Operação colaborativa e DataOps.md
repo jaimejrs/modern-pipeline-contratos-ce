@@ -8,9 +8,14 @@ tags:
   - "area/engenharia"
   - "tema/dataops"
 fontes:
+  - "[[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]"
   - "[[infraestrutura_colaborativa_e_dataops]]"
   - "[[product_backlog_building]]"
   - "[[polotica_e_guia_de_uso_de_ia]]"
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-13"
+ultimo_resumo: "Incluiu publicação consistente, recuperação e limpeza das tabelas Delta."
+apoio_ia: "ChatGPT"
 ---
 
 # Operação colaborativa e DataOps
@@ -35,3 +40,9 @@ O guia contém procedimentos de configuração e exemplos. A equipe deve guardar
 4. Ao demonstrar o controle de qualidade, registre a execução, o resultado dos testes e a versão efetivamente disponível ao BI. O PBB exige atualização do painel sem manipulação manual de arquivos. [[US-13 - Entrega contínua em produção]] · [[US-14 - Conexão oficial do Power BI]]
 
 A arquitetura prevê credenciais por variáveis de ambiente e apenas `.env.example` no repositório. O onboarding completo e os exemplos de CI e CD estão no original. [[arquitetura_e_stack_tecnologica|Arquitetura e stack]] · [[infraestrutura_colaborativa_e_dataops|Infraestrutura e DataOps]]
+
+## Publicação e recuperação
+
+Coordenar o trabalho do dbt e do escritor Delta no Airflow. Registrar a versão de cada tabela após gravar e testar o conjunto antes de atualizar o BI. Um resultado positivo do dbt isoladamente não prova que a versão gravada no MinIO passou pela conciliação. [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]
+
+Proteger o manifesto e os dados, logs e checkpoints necessários à restauração. Preservar o estado dos snapshots e os mapas de chaves. Ensaiar a recuperação em prefixo isolado e reconciliar as quatro tabelas antes de alterar retenção ou limpeza. [[US-24 - Release e backup da Gold]]

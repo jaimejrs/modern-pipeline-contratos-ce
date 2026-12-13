@@ -8,9 +8,14 @@ tags:
   - "area/gestao"
   - "area/ia"
 fontes:
+  - "[[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]"
   - "[[Projeto-01---Inteligncia-sobre-Contratos-Publicos.pdf]]"
   - "[[product_backlog_building]]"
   - "[[cronograma_do_projeto]]"
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-13"
+ultimo_resumo: "Incluiu a trilha de persistência e publicação da Gold."
+apoio_ia: "ChatGPT"
 ---
 
 # 00 - Comece aqui
@@ -25,6 +30,7 @@ O projeto reúne contratos do Ceará Transparente e o cadastro de órgãos do Am
 | Encontrar meu papel, minha sprint e meus critérios de aceite | [[Papéis e entregas]] e [[Backlog e fluxo no Jira]] |
 | Filtrar histórias, indicadores ou questões em aberto | [[Painel do projeto.base\|Painel do projeto]] |
 | Acompanhar um contrato da API até o painel | [[Mapa de linhagem.canvas\|Mapa de linhagem]], [[Arquitetura e stack]] e [[Matriz de reconciliação]] |
+| Ver como a Silver preserva versões e como a Gold chega ao painel | [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]] e [[DEC-MOD-01 - Modelo Silver e Gold]] |
 | Identificar as seis perguntas de negócio | [[Catálogo das seis perguntas]] |
 | Preparar contexto para ChatGPT, Codex ou outro assistente | [[Contexto essencial]] e [[AGENTS]] |
 | Registrar uma decisão, um teste ou uma review | [[Registro de decisões e evidências]] |

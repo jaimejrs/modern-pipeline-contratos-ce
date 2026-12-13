@@ -8,6 +8,7 @@ tags:
   - "tema/backlog"
   - "area/engenharia"
 fontes:
+  - "[[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]"
   - "[[product_backlog_building]]"
 aliases:
   - "US-13"
@@ -20,6 +21,10 @@ insumos_sugeridos:
   - "[[US-09 - Orquestração no Airflow]]"
   - "[[US-12 - Testes de qualidade dbt]]"
 evidencias: []
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-13"
+ultimo_resumo: "Detalhou a validação da US-13 para a arquitetura Delta."
+apoio_ia: "ChatGPT"
 ---
 
 # US-13 - Entrega contínua em produção
@@ -35,6 +40,8 @@ Merge na `main` atualiza produção e roda `dbt build --target prod`. ^aceite
 **Responsável no PBB** · Engenheiro. Origem em [[product_backlog_building|Product Backlog Building]], §3, Sprint 3, US-13.
 
 ## Preparar a validação
+
+Separar o sucesso do build da liberação dos dados. Demonstrar que o manifesto ativo só muda quando a escrita Delta e a conciliação das versões candidatas terminam com sucesso. [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]
 
 **Evidência sugerida** · Registro do merge, versão implantada e resultado do build de produção no runner.
 

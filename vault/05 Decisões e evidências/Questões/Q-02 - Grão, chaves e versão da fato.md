@@ -17,6 +17,10 @@ aliases:
   - "Q-02"
 responsaveis:
   - "Análise de Dados, Engenharia e BI"
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-13"
+ultimo_resumo: "Relacionou o ensaio de 13/12 à proposta da US-05."
+apoio_ia: "ChatGPT"
 ---
 
 # Q-02 - Grão, chaves e versão da fato
@@ -28,6 +32,10 @@ O que representa uma linha da fato, que chave identifica unicamente o contrato e
 ## O que os documentos estabelecem
 
 O enunciado exige definir e documentar o grão. A arquitetura prevê SCD2 e menciona fato_contratos como exemplo. O PBB usa fct_contratos. Ambos descrevem uma fato de contratos.
+
+## Proposta em revisão
+
+A proposta usa uma versão corrente por ISN, com contratos e rateios. Os 600 ISNs distintos de EV-MOD-01 sustentam o ensaio, mas a estabilidade entre dois lotes ainda precisa ser verificada. [[DEC-MOD-01 - Modelo Silver e Gold]] · [[EV-MOD-01 - Ensaio de associação e totais]]
 
 ## Como fechar a questão
 

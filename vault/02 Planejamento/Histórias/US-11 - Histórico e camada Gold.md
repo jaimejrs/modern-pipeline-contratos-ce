@@ -8,6 +8,7 @@ tags:
   - "tema/backlog"
   - "area/dados"
 fontes:
+  - "[[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]"
   - "[[product_backlog_building]]"
 aliases:
   - "US-11"
@@ -19,6 +20,10 @@ insumos_sugeridos:
   - "[[US-05 - Grão e modelo dimensional]]"
   - "[[US-10 - Silver e cadastro de órgãos]]"
 evidencias: []
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-13"
+ultimo_resumo: "Detalhou a validação da US-11 para a arquitetura Delta."
+apoio_ia: "ChatGPT"
 ---
 
 # US-11 - Histórico e camada Gold
@@ -34,6 +39,8 @@ Contratos órfãos mapeados para `sk_orgao = -1` (`"Órgão Não Encontrado"`). 
 **Responsável no PBB** · Analista de Dados. Origem em [[product_backlog_building|Product Backlog Building]], §3, Sprint 2, US-11.
 
 ## Preparar a validação
+
+Validar a transferência do snapshot dbt para o histórico Delta. Provar fechamento e abertura de versões, retomada idempotente e construção da estrela com suas quatro versões identificadas. Conferir a retirada de instrumentos reclassificados sem perder o histórico. [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]
 
 **Evidência sugerida** · Exemplo de alteração legítima, versão elegível e linha órfã ligada à dimensão de chave -1.
 
