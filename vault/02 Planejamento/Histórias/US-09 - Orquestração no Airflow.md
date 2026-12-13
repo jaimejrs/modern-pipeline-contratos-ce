@@ -8,6 +8,7 @@ tags:
   - "tema/backlog"
   - "area/engenharia"
 fontes:
+  - "[[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]"
   - "[[product_backlog_building]]"
 aliases:
   - "US-09"
@@ -19,6 +20,10 @@ insumos_sugeridos:
   - "[[US-07 - Extração para Raw]]"
   - "[[US-08 - Bronze idempotente]]"
 evidencias: []
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-13"
+ultimo_resumo: "Detalhou a validação da US-09 para a arquitetura Delta."
+apoio_ia: "ChatGPT"
 ---
 
 # US-09 - Orquestração no Airflow
@@ -34,6 +39,8 @@ Pipeline executável ponta a ponta via Airflow. ^aceite
 **Responsável no PBB** · Engenheiro. Origem em [[product_backlog_building|Product Backlog Building]], §3, Sprint 2, US-09.
 
 ## Preparar a validação
+
+Ordenar o MERGE da Bronze, o snapshot, a publicação da Silver e a construção da Gold. Simular uma falha entre etapas e confirmar a retomada do lote antes da próxima atualização das mesmas chaves. [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]
 
 **Evidência sugerida** · Referência a uma execução da DAG, etapas, métricas e erros saneados.
 

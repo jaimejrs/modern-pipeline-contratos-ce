@@ -3,8 +3,8 @@ id: "S3"
 tipo: "fonte-dados"
 estado: "documentado"
 atualizado_por: "DE - Jaime"
-atualizado_em: "2026-12-06"
-ultimo_resumo: "Documentou objeto CSV observado, esquema, cardinalidade e cobertura amostral das chaves."
+atualizado_em: "2026-12-13"
+ultimo_resumo: "Vinculou o confronto entre exercícios e os nove códigos ausentes."
 apoio_ia: "ChatGPT"
 resumo: "Origem externa dos códigos e descrições de órgãos usados para enriquecer contratos."
 tags:
@@ -35,4 +35,8 @@ A Silver prepara uma correspondência por código elegível antes da junção. O
 
 [[EV-S3-01 - Perfil do cadastro de unidades gestoras]] registra o hash do objeto, o cabeçalho de 16 colunas, a distribuição das 5.023 linhas por ano (2022–2026) e o teste de associação com 200 contratos da API. `codigo` tem seis caracteres, é único em `(ano,codigo)` na amostra completa do CSV e preserva zeros iniciais. `codigoorgao` tem oito caracteres e se repete: a chave `(ano,codigoorgao)` acumula 4.353 linhas além da primeira por grupo. As contagens não demonstram erro cadastral por si só; há várias unidades gestoras por órgão.
 
-Na amostra da API, a gestora foi encontrada em 200/200 contratos no recorte 2026, mas o par gestora–órgão só em 146/200. O teste de outros anos e a análise dos 54 casos restantes estão pendentes. Não interpretar `ano` automaticamente como vigência, nem trocar o órgão da API pelo do cadastro antes de decisão de Dados. [[Q-01 - Escopo e acesso às fontes]] · [[Q-03 - Códigos e desempate do cadastro]]
+Na amostra da API, a gestora foi encontrada em 200/200 contratos no recorte 2026, mas o par gestora–órgão só em 146/200. A verificação entre exercícios foi repetida na nova consulta de 13/12, descrita abaixo. Não interpretar `ano` automaticamente como vigência, nem trocar o órgão da API pelo do cadastro antes de decisão de Dados. [[Q-01 - Escopo e acesso às fontes]] · [[Q-03 - Códigos e desempate do cadastro]]
+
+## Nova consulta de 13/12/2026
+
+[[EV-MOD-01 - Ensaio de associação e totais]] encontrou 54 contratos sem órgão em novembro, distribuídos por nove códigos ausentes nos cinco exercícios do CSV. A população pode ter mudado desde a primeira extração. Separar a correspondência de unidade da de órgão conforme [[DEC-MOD-01 - Modelo Silver e Gold]]. A interpretação institucional desses códigos continua pendente.

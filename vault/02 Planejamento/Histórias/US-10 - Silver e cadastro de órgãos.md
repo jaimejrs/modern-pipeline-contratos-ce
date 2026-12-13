@@ -8,6 +8,7 @@ tags:
   - "tema/backlog"
   - "area/dados"
 fontes:
+  - "[[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]"
   - "[[product_backlog_building]]"
 aliases:
   - "US-10"
@@ -19,6 +20,10 @@ insumos_sugeridos:
   - "[[US-04 - Exploração da API e do S3]]"
   - "[[US-08 - Bronze idempotente]]"
 evidencias: []
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-13"
+ultimo_resumo: "Detalhou a validação da US-10 para a arquitetura Delta."
+apoio_ia: "ChatGPT"
 ---
 
 # US-10 - Silver e cadastro de órgãos
@@ -34,6 +39,8 @@ Zero multiplicação de contratos no join com órgãos. ^aceite
 **Responsável no PBB** · Analista de Dados. Origem em [[product_backlog_building|Product Backlog Building]], §3, Sprint 2, US-10.
 
 ## Preparar a validação
+
+Ler a Bronze por versão e validar a saída Silver Delta. Testar os dois vínculos anuais de [[DEC-MOD-01 - Modelo Silver e Gold]] com linhas, ISNs e soma antes e depois. Confrontar com [[EV-MOD-01 - Ensaio de associação e totais]]. [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]
 
 **Evidência sugerida** · Tabela comparativa antes/depois da junção, duplicatas tratadas e motivos das rejeições.
 

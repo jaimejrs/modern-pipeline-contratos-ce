@@ -16,6 +16,10 @@ aliases:
   - "Q-04"
 responsaveis:
   - "Análise de BI e Análise de Dados"
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-13"
+ultimo_resumo: "Relacionou o ensaio de 13/12 à proposta da US-05."
+apoio_ia: "ChatGPT"
 ---
 
 # Q-04 - Data da evolução temporal
@@ -27,6 +31,10 @@ Qual campo representa a contratação e qual periodicidade orienta a série?
 ## O que os documentos estabelecem
 
 O caso exige documentar a data. A história US-06 pede regras de data. Os documentos não fixam um campo físico.
+
+## Proposta em revisão
+
+Usar o mês de assinatura é a proposta para o MVP. Em três de 362 instrumentos elegíveis, o mês de início diferiu do mês de assinatura. Validar a interpretação e os totais mensais com BI. [[DEC-MOD-01 - Modelo Silver e Gold]] · [[EV-MOD-01 - Ensaio de associação e totais]]
 
 ## Como fechar a questão
 

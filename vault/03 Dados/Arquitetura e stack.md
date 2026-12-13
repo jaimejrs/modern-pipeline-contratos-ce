@@ -9,10 +9,15 @@ tags:
   - "area/dados"
   - "tema/medalhao"
 fontes:
+  - "[[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]"
   - "[[Projeto-01---Inteligncia-sobre-Contratos-Publicos.pdf]]"
   - "[[arquitetura_e_stack_tecnologica]]"
   - "[[infraestrutura_colaborativa_e_dataops]]"
   - "[[product_backlog_building]]"
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-13"
+ultimo_resumo: "Atualizou o fluxo até o BI e os papéis de dbt, DuckDB e delta-rs."
+apoio_ia: "ChatGPT"
 ---
 
 # Arquitetura e stack
@@ -21,14 +26,14 @@ Abra [[Mapa de linhagem.canvas|Mapa de linhagem]] para seguir visualmente as dua
 
 ## Trajeto de uma carga
 
-O Airflow orquestra a ingestão das duas fontes. O dlt extrai os registros. O MinIO guarda as camadas. A Bronze consolida chaves via Delta Lake. O dbt com DuckDB transforma os dados em Silver e Gold. O Power BI consome o modelo dimensional. [[arquitetura_e_stack_tecnologica|Arquitetura e stack]] · [[Camadas e metadados de carga]]
+O Airflow orquestra a ingestão das duas fontes. O dlt extrai os registros. O MinIO guarda as camadas. A Raw guarda Parquet imutável. Bronze, Silver e Gold persistem tabelas Delta. O dbt com DuckDB transforma e testa os dados. O Power BI consome uma publicação validada da estrela. [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]] detalha a decisão de 13/12/2026 e os testes pendentes. [[arquitetura_e_stack_tecnologica|Arquitetura e stack]] · [[Camadas e metadados de carga]]
 
 | Componente | Responsabilidade no desenho |
 | --- | --- |
-| API do Ceará Transparente / Amazon S3 | Contratos / cadastro externo de órgãos. O MinIO é o armazenamento interno do projeto. [[Fonte - Contratos do Ceará Transparente]] · [[Fonte - Cadastro de órgãos no S3]] |
+| API do Ceará Transparente / Amazon S3 | Contratos / cadastro anual de unidades gestoras com códigos de órgão. O MinIO é o armazenamento interno do projeto. [[Fonte - Contratos do Ceará Transparente]] · [[Fonte - Cadastro de órgãos no S3]] |
 | dlt + Airflow | Paginar e registrar estado de ingestão, orquestrar dependências, retentativas e logs de execução. |
 | MinIO + Parquet | Preservar as extrações Raw por data e desacoplar armazenamento e processamento. |
-| Delta Lake (`delta-rs`) | Controlar esquema e histórico transacional da Bronze, com `MERGE` por chave. |
+| Delta Lake (`delta-rs`) | Gravar tabelas transacionais na Bronze, na Silver e na Gold. Validar em desenvolvimento o escritor, a leitura por versão e a retomada após falhas. |
 | DuckDB + dbt-duckdb | Ler dados via extensões previstas `httpfs` e `delta`, tipar, modelar, testar e documentar transformações. |
 | dbt Docs / Power BI | Publicar linhagem e dicionário / responder às seis perguntas sobre a Gold. |
 

@@ -8,6 +8,7 @@ tags:
   - "tema/backlog"
   - "area/engenharia"
 fontes:
+  - "[[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]"
   - "[[product_backlog_building]]"
 aliases:
   - "US-24"
@@ -20,6 +21,10 @@ insumos_sugeridos:
   - "[[US-20 - Teste de reexecução e alteração]]"
   - "[[US-23 - README e reprodutibilidade]]"
 evidencias: []
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-13"
+ultimo_resumo: "Detalhou a validação da US-24 para a arquitetura Delta."
+apoio_ia: "ChatGPT"
 ---
 
 # US-24 - Release e backup da Gold
@@ -35,6 +40,8 @@ Tag `v1.0` publicada na `main` com CI/CD verde. ^aceite
 **Responsável no PBB** · Engenheiro. Origem em [[product_backlog_building|Product Backlog Building]], §3, Sprint 5, US-24.
 
 ## Preparar a validação
+
+Preservar o manifesto ativo, os logs, checkpoints e arquivos de dados necessários às versões protegidas. Restaurar em prefixo isolado, ler com o protocolo Delta e comparar chaves e valores das quatro tabelas antes de registrar o resultado. [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]
 
 **Evidência sugerida** · Tag da release, referência de backup sem segredos e resultados finais de CI/CD e auditoria de credenciais.
 

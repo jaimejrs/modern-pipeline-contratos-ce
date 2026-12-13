@@ -9,6 +9,7 @@ tags:
   - "area/dados"
   - "area/bi"
 fontes:
+  - "[[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]"
   - "[[product_backlog_building]]"
 aliases:
   - "US-16"
@@ -22,6 +23,10 @@ insumos_sugeridos:
   - "[[US-14 - Conexão oficial do Power BI]]"
   - "[[US-15 - Medidas e painel do MVP]]"
 evidencias: []
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-13"
+ultimo_resumo: "Detalhou a validação da US-16 para a arquitetura Delta."
+apoio_ia: "ChatGPT"
 ---
 
 # US-16 - Primeira conciliação
@@ -37,6 +42,8 @@ Contagens e somas batem 100% entre SQL no DW e cartões no BI. ^aceite
 **Responsável no PBB** · Analista de Dados + BI. Origem em [[product_backlog_building|Product Backlog Building]], §3, Sprint 3, US-16.
 
 ## Preparar a validação
+
+Registrar o ID da publicação, as versões Delta usadas na consulta SQL e a atualização correspondente do Power BI. Comparar conjuntos de ISNs e centavos, inclusive para órfãos. [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]
 
 **Evidência sugerida** · Consultas e cartões do mesmo recorte com contagem e soma coincidentes.
 

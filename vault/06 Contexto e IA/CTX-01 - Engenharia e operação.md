@@ -9,18 +9,25 @@ tags:
   - "area/engenharia"
   - "tema/contexto"
 fontes:
+  - "[[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]"
   - "[[Projeto-01---Inteligncia-sobre-Contratos-Publicos.pdf]]"
   - "[[arquitetura_e_stack_tecnologica]]"
   - "[[infraestrutura_colaborativa_e_dataops]]"
   - "[[product_backlog_building]]"
   - "[[polotica_e_guia_de_uso_de_ia]]"
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-13"
+ultimo_resumo: "Atualizou o contexto portátil para a arquitetura Delta."
+apoio_ia: "ChatGPT"
 ---
 
 # CTX-01 - Engenharia e operação
 
+Consulte [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]] para distinguir o desenho adotado dos testes pendentes.
+
 ## Para enviar à IA
 
-> Tarefa de Engenharia do Conecta BI. A API paginada fornece contratos e o S3 externo fornece o cadastro de órgãos. O dlt grava a Raw por extração. A Bronze Delta usa MERGE e metadados de origem, lote, instante e hash. O Airflow gerencia dependências, retentativas e logs. O desenho prevê MinIO por ambiente num servidor Ubuntu de 8 GB. Leia o aceite da história. Se a dúvida envolver bucket, prefixo ou limite da API, indique o que carece de confirmação. Entregue uma proposta verificável, o comportamento em reexecução e a evidência saneada a coletar.
+> Tarefa de Engenharia do Conecta BI. A API paginada fornece contratos e o S3 externo fornece o cadastro de órgãos. O dlt grava a Raw por extração. A Bronze Delta usa MERGE e metadados de origem, lote, instante e hash. As tabelas Silver e Gold também usam Delta no desenho escolhido. O dbt e o DuckDB transformam os dados. Validar a escrita via delta-rs e a retomada de cada lote no Airflow. O desenho prevê MinIO por ambiente num servidor Ubuntu de 8 GB. Leia o aceite da história. Se a dúvida envolver bucket, prefixo ou limite da API, indique o que carece de confirmação. Entregue uma proposta verificável, o comportamento em reexecução e a evidência saneada a coletar.
 
 | Quando a tarefa envolver | Seleção mínima |
 | --- | --- |
