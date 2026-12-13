@@ -1,0 +1,5285 @@
+cultureInfo pt-BR
+
+	linguisticMetadata =
+			{
+			  "Version": "4.1.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "fornecedor": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fornecedor"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "fornecedor": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "fornecedor.sk_fornecedor": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fornecedor",
+			          "ConceptualProperty": "sk_fornecedor"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "sk fornecedor": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "sk_fornecedor": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "fornecedor.codigo_fornecedor": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fornecedor",
+			          "ConceptualProperty": "codigo_fornecedor"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "codigo fornecedor": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "codigo_fornecedor": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "fornecedor.nome_fornecedor": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fornecedor",
+			          "ConceptualProperty": "nome_fornecedor"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nome fornecedor": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "nome_fornecedor": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "orgao": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Orgao"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "orgao": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "orgao.sk_orgao": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Orgao",
+			          "ConceptualProperty": "sk_orgao"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "sk orgao": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "sk_orgao": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "orgao.codigo_gestora": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Orgao",
+			          "ConceptualProperty": "codigo_gestora"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "codigo gestora": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "codigo_gestora": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "orgao.codigo_orgao": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Orgao",
+			          "ConceptualProperty": "codigo_orgao"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "codigo orgao": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "codigo_orgao": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "orgao.nome_orgao": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Orgao",
+			          "ConceptualProperty": "nome_orgao"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nome orgao": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "nome_orgao": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "tempo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tempo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "tempo": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "rhythm": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "cadence": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "beat": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "speed": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "pulse": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "measure": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "pace": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "stroke": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "tempo.IDtempo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tempo",
+			          "ConceptualProperty": "ID-Tempo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ID-tempo": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "ID tempo": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "identification -tempo": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "identity -tempo": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "identifier -tempo": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "id -tempo": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "identification tempo": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identity tempo": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identifier tempo": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "credential -tempo": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "credential tempo": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "id-rhythm": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "tempo.IDtempo.hierarquia_de_data": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tempo",
+			          "VariationSource": "ID-Tempo",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarquia de datas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "hierarquia de data": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "hierarquia de information": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hierarquia de fact": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hierarquia de info": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hierarquia de statistic": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hierarquia de document": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "hierarquia de figure": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "hierarquia de record": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        }
+			      ]
+			    },
+			    "tempo.IDtempo.ano": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tempo",
+			          "VariationSource": "ID-Tempo",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarquia de datas",
+			          "HierarchyLevel": "Ano"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ano": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ID-tempo ano": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ID tempo ano": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "identification -tempo ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "identity -tempo ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "identifier -tempo ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "id -tempo ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "identification tempo ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "identity tempo ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "identifier tempo ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "credential -tempo ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "credential tempo ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "tempo.IDtempo.trimestre": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tempo",
+			          "VariationSource": "ID-Tempo",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarquia de datas",
+			          "HierarchyLevel": "Trimestre"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "trimestre": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ID-tempo trimestre": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ID tempo trimestre": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "identification -tempo trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "identity -tempo trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "identifier -tempo trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "id -tempo trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "identification tempo trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "identity tempo trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "identifier tempo trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "credential -tempo trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "credential tempo trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "tempo.IDtempo.mê": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tempo",
+			          "VariationSource": "ID-Tempo",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarquia de datas",
+			          "HierarchyLevel": "Mês"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mê": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ID-tempo mê": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ID tempo mê": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "identification -tempo mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "identity -tempo mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "identifier -tempo mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "id -tempo mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "identification tempo mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "identity tempo mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "identifier tempo mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "credential -tempo mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "credential tempo mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "tempo.IDtempo.dia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tempo",
+			          "VariationSource": "ID-Tempo",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarquia de datas",
+			          "HierarchyLevel": "Dia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "dia": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ID-tempo dia": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ID tempo dia": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "identification -tempo dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "identity -tempo dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "identifier -tempo dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "id -tempo dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "identification tempo dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "identity tempo dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "identifier tempo dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "credential -tempo dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "credential tempo dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "tempo.data": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tempo",
+			          "ConceptualProperty": "data"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "data": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "information": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "fact": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "info": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "statistic": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "document": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "figure": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "record": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "tempo.data.hierarquia_de_data": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tempo",
+			          "VariationSource": "data",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarquia de datas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "hierarquia de data": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "hierarquia de information": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hierarquia de fact": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hierarquia de info": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hierarquia de statistic": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hierarquia de document": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "hierarquia de figure": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "hierarquia de record": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        }
+			      ]
+			    },
+			    "tempo.data.ano": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tempo",
+			          "VariationSource": "data",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarquia de datas",
+			          "HierarchyLevel": "Ano"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ano": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "data ano": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "information ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "fact ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "info ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "statistic ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "document ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "figure ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "record ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "tempo.data.trimestre": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tempo",
+			          "VariationSource": "data",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarquia de datas",
+			          "HierarchyLevel": "Trimestre"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "trimestre": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "data trimestre": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "information trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "fact trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "info trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "statistic trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "document trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "figure trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "record trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "tempo.data.mê": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tempo",
+			          "VariationSource": "data",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarquia de datas",
+			          "HierarchyLevel": "Mês"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mê": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "data mê": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "information mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "fact mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "info mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "statistic mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "document mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "figure mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "record mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "tempo.data.dia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tempo",
+			          "VariationSource": "data",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarquia de datas",
+			          "HierarchyLevel": "Dia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "dia": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "data dia": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "information dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "fact dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "info dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "statistic dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "document dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "figure dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "record dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "tempo.ano": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tempo",
+			          "ConceptualProperty": "ano"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ano": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "tempo.me": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tempo",
+			          "ConceptualProperty": "mes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "me": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "tempo.ano_me": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tempo",
+			          "ConceptualProperty": "ano_mes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ano me": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ano_mes": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "tempo.ano_me.hierarquia_de_data": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tempo",
+			          "VariationSource": "ano_mes",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarquia de datas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "hierarquia de data": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "hierarquia de information": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hierarquia de fact": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hierarquia de info": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hierarquia de statistic": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hierarquia de document": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "hierarquia de figure": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "hierarquia de record": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        }
+			      ]
+			    },
+			    "tempo.ano_me.ano": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tempo",
+			          "VariationSource": "ano_mes",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarquia de datas",
+			          "HierarchyLevel": "Ano"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ano": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ano me ano": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "tempo.ano_me.trimestre": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tempo",
+			          "VariationSource": "ano_mes",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarquia de datas",
+			          "HierarchyLevel": "Trimestre"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "trimestre": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ano me trimestre": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "tempo.ano_me.mê": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tempo",
+			          "VariationSource": "ano_mes",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarquia de datas",
+			          "HierarchyLevel": "Mês"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mê": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ano me mê": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "tempo.ano_me.dia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tempo",
+			          "VariationSource": "ano_mes",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarquia de datas",
+			          "HierarchyLevel": "Dia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "dia": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ano me dia": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "contrato": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contratos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "contrato": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "contrato.sk_contrato": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contratos",
+			          "ConceptualProperty": "sk_contrato"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "sk contrato": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "sk_contrato": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "contrato.isn_sic": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contratos",
+			          "ConceptualProperty": "isn_sic"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "isn sic": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "isn_sic": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "contrato.sk_orgao": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contratos",
+			          "ConceptualProperty": "sk_orgao"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "sk orgao": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "sk_orgao": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "contrato.sk_fornecedor": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contratos",
+			          "ConceptualProperty": "sk_fornecedor"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "sk fornecedor": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "sk_fornecedor": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "contrato.sk_tempo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contratos",
+			          "ConceptualProperty": "sk_tempo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "sk tempo": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "sk_tempo": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "sk rhythm": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "sk cadence": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "sk beat": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "sk speed": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "sk pulse": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "sk measure": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "sk pace": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "sk stroke": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "contrato.cod_gestora": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contratos",
+			          "ConceptualProperty": "cod_gestora"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "cod gestora": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "cod_gestora": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "contrato.cod_orgao": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contratos",
+			          "ConceptualProperty": "cod_orgao"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "cod orgao": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "cod_orgao": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "contrato.data_assinatura": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contratos",
+			          "ConceptualProperty": "data_assinatura"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "data assinatura": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "data_assinatura": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "information assinatura": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "fact assinatura": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "info assinatura": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "statistic assinatura": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "document assinatura": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "figure assinatura": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "record assinatura": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "contrato.data_fim_vigencia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contratos",
+			          "ConceptualProperty": "data_fim_vigencia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "data fim vigencia": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "data_fim_vigencia": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "information fim vigencia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "fact fim vigencia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "info fim vigencia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "statistic fim vigencia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "document fim vigencia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "figure fim vigencia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "record fim vigencia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "contrato.data_fim_vigencia.hierarquia_de_data": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contratos",
+			          "VariationSource": "data_fim_vigencia",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarquia de datas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "hierarquia de data": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "hierarquia de information": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hierarquia de fact": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hierarquia de info": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hierarquia de statistic": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hierarquia de document": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "hierarquia de figure": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "hierarquia de record": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        }
+			      ]
+			    },
+			    "contrato.data_fim_vigencia.ano": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contratos",
+			          "VariationSource": "data_fim_vigencia",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarquia de datas",
+			          "HierarchyLevel": "Ano"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ano": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "data fim vigencia ano": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "information fim vigencia ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "fact fim vigencia ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "info fim vigencia ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "statistic fim vigencia ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "document fim vigencia ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "figure fim vigencia ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "record fim vigencia ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        }
+			      ]
+			    },
+			    "contrato.data_fim_vigencia.trimestre": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contratos",
+			          "VariationSource": "data_fim_vigencia",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarquia de datas",
+			          "HierarchyLevel": "Trimestre"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "trimestre": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "data fim vigencia trimestre": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "information fim vigencia trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "fact fim vigencia trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "info fim vigencia trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "statistic fim vigencia trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "document fim vigencia trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "figure fim vigencia trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "record fim vigencia trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        }
+			      ]
+			    },
+			    "contrato.data_fim_vigencia.mê": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contratos",
+			          "VariationSource": "data_fim_vigencia",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarquia de datas",
+			          "HierarchyLevel": "Mês"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mê": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "data fim vigencia mê": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "information fim vigencia mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "fact fim vigencia mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "info fim vigencia mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "statistic fim vigencia mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "document fim vigencia mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "figure fim vigencia mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "record fim vigencia mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        }
+			      ]
+			    },
+			    "contrato.data_fim_vigencia.dia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contratos",
+			          "VariationSource": "data_fim_vigencia",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarquia de datas",
+			          "HierarchyLevel": "Dia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "dia": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "data fim vigencia dia": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "information fim vigencia dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "fact fim vigencia dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "info fim vigencia dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "statistic fim vigencia dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "document fim vigencia dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "figure fim vigencia dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "record fim vigencia dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        }
+			      ]
+			    },
+			    "contrato.valor_contratado": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contratos",
+			          "ConceptualProperty": "valor_contratado"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "valor contratado": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "valor_contratado": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "contrato.descricao_tipo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contratos",
+			          "ConceptualProperty": "descricao_tipo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "descricao tipo": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "descricao_tipo": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "contrato.valor_total": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contratos",
+			          "ConceptualProperty": "Valor Total"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "valor total": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "valor aggregate": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "valor overall": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "contrato.qtd_contratos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contratos",
+			          "ConceptualProperty": "Qtd Contratos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "qtd contratos": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "contrato.valor_geral_contrato": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contratos",
+			          "ConceptualProperty": "Valor Geral Contrato"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "valor geral contrato": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "contrato.contratos_sem_órgão": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contratos",
+			          "ConceptualProperty": "Contratos Sem Órgão"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "contratos sem órgão": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Contratos sem Correspondência de Órgão": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  },
+			  "Relationships": {
+			    "fornecedor_has_sk_fornecedor": {
+			      "Binding": {
+			        "ConceptualEntity": "Fornecedor"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fornecedor": {
+			          "Target": {
+			            "Entity": "fornecedor"
+			          }
+			        },
+			        "fornecedor.sk_fornecedor": {
+			          "Target": {
+			            "Entity": "fornecedor.sk_fornecedor"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fornecedor"
+			            },
+			            "Object": {
+			              "Role": "fornecedor.sk_fornecedor"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fornecedors_have_sk_fornecedors"
+			        }
+			      ]
+			    },
+			    "fornecedor_has_codigo_fornecedor": {
+			      "Binding": {
+			        "ConceptualEntity": "Fornecedor"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fornecedor": {
+			          "Target": {
+			            "Entity": "fornecedor"
+			          }
+			        },
+			        "fornecedor.codigo_fornecedor": {
+			          "Target": {
+			            "Entity": "fornecedor.codigo_fornecedor"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fornecedor"
+			            },
+			            "Object": {
+			              "Role": "fornecedor.codigo_fornecedor"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fornecedors_have_codigo_fornecedors"
+			        }
+			      ]
+			    },
+			    "fornecedor_has_nome_fornecedor": {
+			      "Binding": {
+			        "ConceptualEntity": "Fornecedor"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fornecedor": {
+			          "Target": {
+			            "Entity": "fornecedor"
+			          }
+			        },
+			        "fornecedor.nome_fornecedor": {
+			          "Target": {
+			            "Entity": "fornecedor.nome_fornecedor"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fornecedor"
+			            },
+			            "Object": {
+			              "Role": "fornecedor.nome_fornecedor"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fornecedors_have_nome_fornecedors"
+			        }
+			      ]
+			    },
+			    "orgao_has_sk_orgao": {
+			      "Binding": {
+			        "ConceptualEntity": "Orgao"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "orgao": {
+			          "Target": {
+			            "Entity": "orgao"
+			          }
+			        },
+			        "orgao.sk_orgao": {
+			          "Target": {
+			            "Entity": "orgao.sk_orgao"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "orgao"
+			            },
+			            "Object": {
+			              "Role": "orgao.sk_orgao"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "orgaos_have_sk_orgaos"
+			        }
+			      ]
+			    },
+			    "orgao_has_codigo_gestora": {
+			      "Binding": {
+			        "ConceptualEntity": "Orgao"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "orgao": {
+			          "Target": {
+			            "Entity": "orgao"
+			          }
+			        },
+			        "orgao.codigo_gestora": {
+			          "Target": {
+			            "Entity": "orgao.codigo_gestora"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "orgao"
+			            },
+			            "Object": {
+			              "Role": "orgao.codigo_gestora"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "orgaos_have_codigo_gestoras"
+			        }
+			      ]
+			    },
+			    "orgao_has_codigo_orgao": {
+			      "Binding": {
+			        "ConceptualEntity": "Orgao"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "orgao": {
+			          "Target": {
+			            "Entity": "orgao"
+			          }
+			        },
+			        "orgao.codigo_orgao": {
+			          "Target": {
+			            "Entity": "orgao.codigo_orgao"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "orgao"
+			            },
+			            "Object": {
+			              "Role": "orgao.codigo_orgao"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "orgaos_have_codigo_orgaos"
+			        }
+			      ]
+			    },
+			    "orgao_has_nome_orgao": {
+			      "Binding": {
+			        "ConceptualEntity": "Orgao"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "orgao": {
+			          "Target": {
+			            "Entity": "orgao"
+			          }
+			        },
+			        "orgao.nome_orgao": {
+			          "Target": {
+			            "Entity": "orgao.nome_orgao"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "orgao"
+			            },
+			            "Object": {
+			              "Role": "orgao.nome_orgao"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "orgaos_have_nome_orgaos"
+			        }
+			      ]
+			    },
+			    "tempo_has_IDtempo": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo": {
+			          "Target": {
+			            "Entity": "tempo"
+			          }
+			        },
+			        "tempo.IDtempo": {
+			          "Target": {
+			            "Entity": "tempo.IDtempo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo"
+			            },
+			            "Object": {
+			              "Role": "tempo.IDtempo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tempi_have_IDtempi"
+			        }
+			      ]
+			    },
+			    "tempo_has_data": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo": {
+			          "Target": {
+			            "Entity": "tempo"
+			          }
+			        },
+			        "tempo.data": {
+			          "Target": {
+			            "Entity": "tempo.data"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo"
+			            },
+			            "Object": {
+			              "Role": "tempo.data"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tempi_have_data"
+			        }
+			      ]
+			    },
+			    "tempo_has_ano": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo": {
+			          "Target": {
+			            "Entity": "tempo"
+			          }
+			        },
+			        "tempo.ano": {
+			          "Target": {
+			            "Entity": "tempo.ano"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo"
+			            },
+			            "Object": {
+			              "Role": "tempo.ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tempi_have_anos"
+			        }
+			      ]
+			    },
+			    "tempo_has_me": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo": {
+			          "Target": {
+			            "Entity": "tempo"
+			          }
+			        },
+			        "tempo.me": {
+			          "Target": {
+			            "Entity": "tempo.me"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo"
+			            },
+			            "Object": {
+			              "Role": "tempo.me"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tempi_have_me"
+			        }
+			      ]
+			    },
+			    "tempo_has_ano_me": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo": {
+			          "Target": {
+			            "Entity": "tempo"
+			          }
+			        },
+			        "tempo.ano_me": {
+			          "Target": {
+			            "Entity": "tempo.ano_me"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo"
+			            },
+			            "Object": {
+			              "Role": "tempo.ano_me"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tempi_have_ano_me"
+			        }
+			      ]
+			    },
+			    "contrato_has_sk_contrato": {
+			      "Binding": {
+			        "ConceptualEntity": "Contratos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "contrato": {
+			          "Target": {
+			            "Entity": "contrato"
+			          }
+			        },
+			        "contrato.sk_contrato": {
+			          "Target": {
+			            "Entity": "contrato.sk_contrato"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato"
+			            },
+			            "Object": {
+			              "Role": "contrato.sk_contrato"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "contratos_have_sk_contratos"
+			        }
+			      ]
+			    },
+			    "contrato_has_isn_sic": {
+			      "Binding": {
+			        "ConceptualEntity": "Contratos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "contrato": {
+			          "Target": {
+			            "Entity": "contrato"
+			          }
+			        },
+			        "contrato.isn_sic": {
+			          "Target": {
+			            "Entity": "contrato.isn_sic"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato"
+			            },
+			            "Object": {
+			              "Role": "contrato.isn_sic"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "contratos_have_isn_sic"
+			        }
+			      ]
+			    },
+			    "contrato_has_sk_tempo": {
+			      "Binding": {
+			        "ConceptualEntity": "Contratos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "contrato": {
+			          "Target": {
+			            "Entity": "contrato"
+			          }
+			        },
+			        "contrato.sk_tempo": {
+			          "Target": {
+			            "Entity": "contrato.sk_tempo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato"
+			            },
+			            "Object": {
+			              "Role": "contrato.sk_tempo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "contratos_have_sk_tempi"
+			        }
+			      ]
+			    },
+			    "contrato_has_cod_gestora": {
+			      "Binding": {
+			        "ConceptualEntity": "Contratos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "contrato": {
+			          "Target": {
+			            "Entity": "contrato"
+			          }
+			        },
+			        "contrato.cod_gestora": {
+			          "Target": {
+			            "Entity": "contrato.cod_gestora"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato"
+			            },
+			            "Object": {
+			              "Role": "contrato.cod_gestora"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "contratos_have_cod_gestoras"
+			        }
+			      ]
+			    },
+			    "contrato_has_cod_orgao": {
+			      "Binding": {
+			        "ConceptualEntity": "Contratos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "contrato": {
+			          "Target": {
+			            "Entity": "contrato"
+			          }
+			        },
+			        "contrato.cod_orgao": {
+			          "Target": {
+			            "Entity": "contrato.cod_orgao"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato"
+			            },
+			            "Object": {
+			              "Role": "contrato.cod_orgao"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "contratos_have_cod_orgaos"
+			        }
+			      ]
+			    },
+			    "contrato_has_data_assinatura": {
+			      "Binding": {
+			        "ConceptualEntity": "Contratos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "contrato": {
+			          "Target": {
+			            "Entity": "contrato"
+			          }
+			        },
+			        "contrato.data_assinatura": {
+			          "Target": {
+			            "Entity": "contrato.data_assinatura"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato"
+			            },
+			            "Object": {
+			              "Role": "contrato.data_assinatura"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "contratos_have_data_assinaturas"
+			        }
+			      ]
+			    },
+			    "contrato_has_data_fim_vigencia": {
+			      "Binding": {
+			        "ConceptualEntity": "Contratos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "contrato": {
+			          "Target": {
+			            "Entity": "contrato"
+			          }
+			        },
+			        "contrato.data_fim_vigencia": {
+			          "Target": {
+			            "Entity": "contrato.data_fim_vigencia"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato"
+			            },
+			            "Object": {
+			              "Role": "contrato.data_fim_vigencia"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "contratos_have_data_fim_vigencias"
+			        }
+			      ]
+			    },
+			    "contrato_has_valor_contratado": {
+			      "Binding": {
+			        "ConceptualEntity": "Contratos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "contrato": {
+			          "Target": {
+			            "Entity": "contrato"
+			          }
+			        },
+			        "contrato.valor_contratado": {
+			          "Target": {
+			            "Entity": "contrato.valor_contratado"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato"
+			            },
+			            "Object": {
+			              "Role": "contrato.valor_contratado"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "contratos_have_valor_contratados"
+			        }
+			      ]
+			    },
+			    "contrato_has_descricao_tipo": {
+			      "Binding": {
+			        "ConceptualEntity": "Contratos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "contrato": {
+			          "Target": {
+			            "Entity": "contrato"
+			          }
+			        },
+			        "contrato.descricao_tipo": {
+			          "Target": {
+			            "Entity": "contrato.descricao_tipo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato"
+			            },
+			            "Object": {
+			              "Role": "contrato.descricao_tipo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "contratos_have_descricao_tipos"
+			        }
+			      ]
+			    },
+			    "contrato_has_valor_total": {
+			      "Binding": {
+			        "ConceptualEntity": "Contratos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "contrato": {
+			          "Target": {
+			            "Entity": "contrato"
+			          }
+			        },
+			        "contrato.valor_total": {
+			          "Target": {
+			            "Entity": "contrato.valor_total"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato"
+			            },
+			            "Object": {
+			              "Role": "contrato.valor_total"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "contratos_have_valor_total"
+			        }
+			      ]
+			    },
+			    "contrato_has_qtd_contratos": {
+			      "Binding": {
+			        "ConceptualEntity": "Contratos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "contrato": {
+			          "Target": {
+			            "Entity": "contrato"
+			          }
+			        },
+			        "contrato.qtd_contratos": {
+			          "Target": {
+			            "Entity": "contrato.qtd_contratos"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato"
+			            },
+			            "Object": {
+			              "Role": "contrato.qtd_contratos"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "contratos_have_qtd_contratos"
+			        }
+			      ]
+			    },
+			    "contrato_has_valor_geral_contrato": {
+			      "Binding": {
+			        "ConceptualEntity": "Contratos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "contrato": {
+			          "Target": {
+			            "Entity": "contrato"
+			          }
+			        },
+			        "contrato.valor_geral_contrato": {
+			          "Target": {
+			            "Entity": "contrato.valor_geral_contrato"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato"
+			            },
+			            "Object": {
+			              "Role": "contrato.valor_geral_contrato"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "contratos_have_valor_geral_contrato"
+			        }
+			      ]
+			    },
+			    "contrato_has_contratos_sem_órgão": {
+			      "Binding": {
+			        "ConceptualEntity": "Contratos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "contrato": {
+			          "Target": {
+			            "Entity": "contrato"
+			          }
+			        },
+			        "contrato.contratos_sem_órgão": {
+			          "Target": {
+			            "Entity": "contrato.contratos_sem_órgão"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato"
+			            },
+			            "Object": {
+			              "Role": "contrato.contratos_sem_órgão"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "contratos_have_contratos_sem_órgão"
+			        }
+			      ]
+			    },
+			    "contrato_has_fornecedor": {
+			      "Binding": {
+			        "ConceptualEntity": "Contratos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "contrato": {
+			          "Target": {
+			            "Entity": "contrato"
+			          }
+			        },
+			        "fornecedor": {
+			          "Target": {
+			            "Entity": "fornecedor"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato"
+			            },
+			            "Object": {
+			              "Role": "fornecedor"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "contratos_have_fornecedors"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fornecedor"
+			            },
+			            "Object": {
+			              "Role": "contrato"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fornecedors_have_contratos"
+			        }
+			      ]
+			    },
+			    "contrato_has_tempo": {
+			      "Binding": {
+			        "ConceptualEntity": "Contratos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "contrato": {
+			          "Target": {
+			            "Entity": "contrato"
+			          }
+			        },
+			        "tempo": {
+			          "Target": {
+			            "Entity": "tempo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato"
+			            },
+			            "Object": {
+			              "Role": "tempo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "contratos_have_tempi"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo"
+			            },
+			            "Object": {
+			              "Role": "contrato"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tempi_have_contratos"
+			        }
+			      ]
+			    },
+			    "contrato_has_orgao": {
+			      "Binding": {
+			        "ConceptualEntity": "Contratos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "contrato": {
+			          "Target": {
+			            "Entity": "contrato"
+			          }
+			        },
+			        "orgao": {
+			          "Target": {
+			            "Entity": "orgao"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato"
+			            },
+			            "Object": {
+			              "Role": "orgao"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "contratos_have_orgaos"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "orgao"
+			            },
+			            "Object": {
+			              "Role": "contrato"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "orgaos_have_contratos"
+			        }
+			      ]
+			    },
+			    "tempo_IDtempo_has_hierarquia_de_data": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo.IDtempo": {
+			          "Target": {
+			            "Entity": "tempo.IDtempo"
+			          }
+			        },
+			        "tempo.IDtempo.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "tempo.IDtempo.hierarquia_de_data"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.IDtempo"
+			            },
+			            "Object": {
+			              "Role": "tempo.IDtempo.hierarquia_de_data"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "IDtempi_have_hierarquia_de_data"
+			        }
+			      ]
+			    },
+			    "tempo_IDtempo_hierarquia_de_data_has_tempo_IDtempo_ano": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo.IDtempo.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "tempo.IDtempo.hierarquia_de_data"
+			          }
+			        },
+			        "tempo.IDtempo.ano": {
+			          "Target": {
+			            "Entity": "tempo.IDtempo.ano"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.IDtempo.hierarquia_de_data"
+			            },
+			            "Object": {
+			              "Role": "tempo.IDtempo.ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarquia_de_data_have_anos"
+			        }
+			      ]
+			    },
+			    "tempo_IDtempo_hierarquia_de_data_has_tempo_IDtempo_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo.IDtempo.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "tempo.IDtempo.hierarquia_de_data"
+			          }
+			        },
+			        "tempo.IDtempo.trimestre": {
+			          "Target": {
+			            "Entity": "tempo.IDtempo.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.IDtempo.hierarquia_de_data"
+			            },
+			            "Object": {
+			              "Role": "tempo.IDtempo.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarquia_de_data_have_trimestres"
+			        }
+			      ]
+			    },
+			    "tempo_IDtempo_hierarquia_de_data_has_tempo_IDtempo_mê": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo.IDtempo.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "tempo.IDtempo.hierarquia_de_data"
+			          }
+			        },
+			        "tempo.IDtempo.mê": {
+			          "Target": {
+			            "Entity": "tempo.IDtempo.mê"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.IDtempo.hierarquia_de_data"
+			            },
+			            "Object": {
+			              "Role": "tempo.IDtempo.mê"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarquia_de_data_have_mê"
+			        }
+			      ]
+			    },
+			    "tempo_IDtempo_hierarquia_de_data_has_tempo_IDtempo_dia": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo.IDtempo.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "tempo.IDtempo.hierarquia_de_data"
+			          }
+			        },
+			        "tempo.IDtempo.dia": {
+			          "Target": {
+			            "Entity": "tempo.IDtempo.dia"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.IDtempo.hierarquia_de_data"
+			            },
+			            "Object": {
+			              "Role": "tempo.IDtempo.dia"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarquia_de_data_have_dias"
+			        }
+			      ]
+			    },
+			    "tempo_IDtempo_ano_has_tempo_IDtempo_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo.IDtempo.ano": {
+			          "Target": {
+			            "Entity": "tempo.IDtempo.ano"
+			          }
+			        },
+			        "tempo.IDtempo.trimestre": {
+			          "Target": {
+			            "Entity": "tempo.IDtempo.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.IDtempo.ano"
+			            },
+			            "Object": {
+			              "Role": "tempo.IDtempo.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "anos_have_trimestres"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.IDtempo.trimestre"
+			            },
+			            "Object": {
+			              "Role": "tempo.IDtempo.ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_have_anos"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "tempo.IDtempo.trimestre"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "tempo.IDtempo.ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_are_in_anos"
+			        }
+			      ]
+			    },
+			    "tempo_IDtempo_trimestre_has_tempo_IDtempo_mê": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo.IDtempo.trimestre": {
+			          "Target": {
+			            "Entity": "tempo.IDtempo.trimestre"
+			          }
+			        },
+			        "tempo.IDtempo.mê": {
+			          "Target": {
+			            "Entity": "tempo.IDtempo.mê"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.IDtempo.trimestre"
+			            },
+			            "Object": {
+			              "Role": "tempo.IDtempo.mê"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_have_mê"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.IDtempo.mê"
+			            },
+			            "Object": {
+			              "Role": "tempo.IDtempo.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mê_have_trimestres"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "tempo.IDtempo.mê"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "tempo.IDtempo.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mê_are_in_trimestres"
+			        }
+			      ]
+			    },
+			    "tempo_IDtempo_mê_has_tempo_IDtempo_dia": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo.IDtempo.mê": {
+			          "Target": {
+			            "Entity": "tempo.IDtempo.mê"
+			          }
+			        },
+			        "tempo.IDtempo.dia": {
+			          "Target": {
+			            "Entity": "tempo.IDtempo.dia"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.IDtempo.mê"
+			            },
+			            "Object": {
+			              "Role": "tempo.IDtempo.dia"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mê_have_dias"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.IDtempo.dia"
+			            },
+			            "Object": {
+			              "Role": "tempo.IDtempo.mê"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dias_have_mê"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "tempo.IDtempo.dia"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "tempo.IDtempo.mê"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dias_are_in_mê"
+			        }
+			      ]
+			    },
+			    "tempo_data_has_hierarquia_de_data": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo.data": {
+			          "Target": {
+			            "Entity": "tempo.data"
+			          }
+			        },
+			        "tempo.data.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "tempo.data.hierarquia_de_data"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.data"
+			            },
+			            "Object": {
+			              "Role": "tempo.data.hierarquia_de_data"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "data_have_hierarquia_de_data"
+			        }
+			      ]
+			    },
+			    "tempo_data_hierarquia_de_data_has_tempo_data_ano": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo.data.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "tempo.data.hierarquia_de_data"
+			          }
+			        },
+			        "tempo.data.ano": {
+			          "Target": {
+			            "Entity": "tempo.data.ano"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.data.hierarquia_de_data"
+			            },
+			            "Object": {
+			              "Role": "tempo.data.ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarquia_de_data_have_anos1"
+			        }
+			      ]
+			    },
+			    "tempo_data_hierarquia_de_data_has_tempo_data_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo.data.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "tempo.data.hierarquia_de_data"
+			          }
+			        },
+			        "tempo.data.trimestre": {
+			          "Target": {
+			            "Entity": "tempo.data.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.data.hierarquia_de_data"
+			            },
+			            "Object": {
+			              "Role": "tempo.data.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarquia_de_data_have_trimestres1"
+			        }
+			      ]
+			    },
+			    "tempo_data_hierarquia_de_data_has_tempo_data_mê": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo.data.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "tempo.data.hierarquia_de_data"
+			          }
+			        },
+			        "tempo.data.mê": {
+			          "Target": {
+			            "Entity": "tempo.data.mê"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.data.hierarquia_de_data"
+			            },
+			            "Object": {
+			              "Role": "tempo.data.mê"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarquia_de_data_have_mê1"
+			        }
+			      ]
+			    },
+			    "tempo_data_hierarquia_de_data_has_tempo_data_dia": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo.data.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "tempo.data.hierarquia_de_data"
+			          }
+			        },
+			        "tempo.data.dia": {
+			          "Target": {
+			            "Entity": "tempo.data.dia"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.data.hierarquia_de_data"
+			            },
+			            "Object": {
+			              "Role": "tempo.data.dia"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarquia_de_data_have_dias1"
+			        }
+			      ]
+			    },
+			    "tempo_data_ano_has_tempo_data_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo.data.ano": {
+			          "Target": {
+			            "Entity": "tempo.data.ano"
+			          }
+			        },
+			        "tempo.data.trimestre": {
+			          "Target": {
+			            "Entity": "tempo.data.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.data.ano"
+			            },
+			            "Object": {
+			              "Role": "tempo.data.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "anos_have_trimestres1"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.data.trimestre"
+			            },
+			            "Object": {
+			              "Role": "tempo.data.ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_have_anos1"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "tempo.data.trimestre"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "tempo.data.ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_are_in_anos1"
+			        }
+			      ]
+			    },
+			    "tempo_data_trimestre_has_tempo_data_mê": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo.data.trimestre": {
+			          "Target": {
+			            "Entity": "tempo.data.trimestre"
+			          }
+			        },
+			        "tempo.data.mê": {
+			          "Target": {
+			            "Entity": "tempo.data.mê"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.data.trimestre"
+			            },
+			            "Object": {
+			              "Role": "tempo.data.mê"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_have_mê1"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.data.mê"
+			            },
+			            "Object": {
+			              "Role": "tempo.data.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mê_have_trimestres1"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "tempo.data.mê"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "tempo.data.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mê_are_in_trimestres1"
+			        }
+			      ]
+			    },
+			    "tempo_data_mê_has_tempo_data_dia": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo.data.mê": {
+			          "Target": {
+			            "Entity": "tempo.data.mê"
+			          }
+			        },
+			        "tempo.data.dia": {
+			          "Target": {
+			            "Entity": "tempo.data.dia"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.data.mê"
+			            },
+			            "Object": {
+			              "Role": "tempo.data.dia"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mê_have_dias1"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.data.dia"
+			            },
+			            "Object": {
+			              "Role": "tempo.data.mê"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dias_have_mê1"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "tempo.data.dia"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "tempo.data.mê"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dias_are_in_mê1"
+			        }
+			      ]
+			    },
+			    "tempo_ano_me_has_hierarquia_de_data": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo.ano_me": {
+			          "Target": {
+			            "Entity": "tempo.ano_me"
+			          }
+			        },
+			        "tempo.ano_me.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "tempo.ano_me.hierarquia_de_data"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.ano_me"
+			            },
+			            "Object": {
+			              "Role": "tempo.ano_me.hierarquia_de_data"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ano_me_have_hierarquia_de_data"
+			        }
+			      ]
+			    },
+			    "tempo_ano_me_hierarquia_de_data_has_tempo_ano_me_ano": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo.ano_me.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "tempo.ano_me.hierarquia_de_data"
+			          }
+			        },
+			        "tempo.ano_me.ano": {
+			          "Target": {
+			            "Entity": "tempo.ano_me.ano"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.ano_me.hierarquia_de_data"
+			            },
+			            "Object": {
+			              "Role": "tempo.ano_me.ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarquia_de_data_have_anos2"
+			        }
+			      ]
+			    },
+			    "tempo_ano_me_hierarquia_de_data_has_tempo_ano_me_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo.ano_me.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "tempo.ano_me.hierarquia_de_data"
+			          }
+			        },
+			        "tempo.ano_me.trimestre": {
+			          "Target": {
+			            "Entity": "tempo.ano_me.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.ano_me.hierarquia_de_data"
+			            },
+			            "Object": {
+			              "Role": "tempo.ano_me.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarquia_de_data_have_trimestres2"
+			        }
+			      ]
+			    },
+			    "tempo_ano_me_hierarquia_de_data_has_tempo_ano_me_mê": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo.ano_me.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "tempo.ano_me.hierarquia_de_data"
+			          }
+			        },
+			        "tempo.ano_me.mê": {
+			          "Target": {
+			            "Entity": "tempo.ano_me.mê"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.ano_me.hierarquia_de_data"
+			            },
+			            "Object": {
+			              "Role": "tempo.ano_me.mê"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarquia_de_data_have_mê2"
+			        }
+			      ]
+			    },
+			    "tempo_ano_me_hierarquia_de_data_has_tempo_ano_me_dia": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo.ano_me.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "tempo.ano_me.hierarquia_de_data"
+			          }
+			        },
+			        "tempo.ano_me.dia": {
+			          "Target": {
+			            "Entity": "tempo.ano_me.dia"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.ano_me.hierarquia_de_data"
+			            },
+			            "Object": {
+			              "Role": "tempo.ano_me.dia"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarquia_de_data_have_dias2"
+			        }
+			      ]
+			    },
+			    "tempo_ano_me_ano_has_tempo_ano_me_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo.ano_me.ano": {
+			          "Target": {
+			            "Entity": "tempo.ano_me.ano"
+			          }
+			        },
+			        "tempo.ano_me.trimestre": {
+			          "Target": {
+			            "Entity": "tempo.ano_me.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.ano_me.ano"
+			            },
+			            "Object": {
+			              "Role": "tempo.ano_me.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "anos_have_trimestres2"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.ano_me.trimestre"
+			            },
+			            "Object": {
+			              "Role": "tempo.ano_me.ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_have_anos2"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "tempo.ano_me.trimestre"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "tempo.ano_me.ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_are_in_anos2"
+			        }
+			      ]
+			    },
+			    "tempo_ano_me_trimestre_has_tempo_ano_me_mê": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo.ano_me.trimestre": {
+			          "Target": {
+			            "Entity": "tempo.ano_me.trimestre"
+			          }
+			        },
+			        "tempo.ano_me.mê": {
+			          "Target": {
+			            "Entity": "tempo.ano_me.mê"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.ano_me.trimestre"
+			            },
+			            "Object": {
+			              "Role": "tempo.ano_me.mê"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_have_mê2"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.ano_me.mê"
+			            },
+			            "Object": {
+			              "Role": "tempo.ano_me.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mê_have_trimestres2"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "tempo.ano_me.mê"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "tempo.ano_me.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mê_are_in_trimestres2"
+			        }
+			      ]
+			    },
+			    "tempo_ano_me_mê_has_tempo_ano_me_dia": {
+			      "Binding": {
+			        "ConceptualEntity": "Tempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tempo.ano_me.mê": {
+			          "Target": {
+			            "Entity": "tempo.ano_me.mê"
+			          }
+			        },
+			        "tempo.ano_me.dia": {
+			          "Target": {
+			            "Entity": "tempo.ano_me.dia"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.ano_me.mê"
+			            },
+			            "Object": {
+			              "Role": "tempo.ano_me.dia"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mê_have_dias2"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tempo.ano_me.dia"
+			            },
+			            "Object": {
+			              "Role": "tempo.ano_me.mê"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dias_have_mê2"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "tempo.ano_me.dia"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "tempo.ano_me.mê"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dias_are_in_mê2"
+			        }
+			      ]
+			    },
+			    "contrato_data_fim_vigencia_has_hierarquia_de_data": {
+			      "Binding": {
+			        "ConceptualEntity": "Contratos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "contrato.data_fim_vigencia": {
+			          "Target": {
+			            "Entity": "contrato.data_fim_vigencia"
+			          }
+			        },
+			        "contrato.data_fim_vigencia.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "contrato.data_fim_vigencia.hierarquia_de_data"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato.data_fim_vigencia"
+			            },
+			            "Object": {
+			              "Role": "contrato.data_fim_vigencia.hierarquia_de_data"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "data_fim_vigencias_have_hierarquia_de_data"
+			        }
+			      ]
+			    },
+			    "contrato_data_fim_vigencia_hierarquia_de_data_has_contrato_data_fim_vigencia_ano": {
+			      "Binding": {
+			        "ConceptualEntity": "Contratos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "contrato.data_fim_vigencia.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "contrato.data_fim_vigencia.hierarquia_de_data"
+			          }
+			        },
+			        "contrato.data_fim_vigencia.ano": {
+			          "Target": {
+			            "Entity": "contrato.data_fim_vigencia.ano"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato.data_fim_vigencia.hierarquia_de_data"
+			            },
+			            "Object": {
+			              "Role": "contrato.data_fim_vigencia.ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarquia_de_data_have_anos3"
+			        }
+			      ]
+			    },
+			    "contrato_data_fim_vigencia_hierarquia_de_data_has_contrato_data_fim_vigencia_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "Contratos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "contrato.data_fim_vigencia.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "contrato.data_fim_vigencia.hierarquia_de_data"
+			          }
+			        },
+			        "contrato.data_fim_vigencia.trimestre": {
+			          "Target": {
+			            "Entity": "contrato.data_fim_vigencia.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato.data_fim_vigencia.hierarquia_de_data"
+			            },
+			            "Object": {
+			              "Role": "contrato.data_fim_vigencia.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarquia_de_data_have_trimestres3"
+			        }
+			      ]
+			    },
+			    "contrato_data_fim_vigencia_hierarquia_de_data_has_contrato_data_fim_vigencia_mê": {
+			      "Binding": {
+			        "ConceptualEntity": "Contratos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "contrato.data_fim_vigencia.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "contrato.data_fim_vigencia.hierarquia_de_data"
+			          }
+			        },
+			        "contrato.data_fim_vigencia.mê": {
+			          "Target": {
+			            "Entity": "contrato.data_fim_vigencia.mê"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato.data_fim_vigencia.hierarquia_de_data"
+			            },
+			            "Object": {
+			              "Role": "contrato.data_fim_vigencia.mê"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarquia_de_data_have_mê3"
+			        }
+			      ]
+			    },
+			    "contrato_data_fim_vigencia_hierarquia_de_data_has_contrato_data_fim_vigencia_dia": {
+			      "Binding": {
+			        "ConceptualEntity": "Contratos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "contrato.data_fim_vigencia.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "contrato.data_fim_vigencia.hierarquia_de_data"
+			          }
+			        },
+			        "contrato.data_fim_vigencia.dia": {
+			          "Target": {
+			            "Entity": "contrato.data_fim_vigencia.dia"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato.data_fim_vigencia.hierarquia_de_data"
+			            },
+			            "Object": {
+			              "Role": "contrato.data_fim_vigencia.dia"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarquia_de_data_have_dias3"
+			        }
+			      ]
+			    },
+			    "contrato_data_fim_vigencia_ano_has_contrato_data_fim_vigencia_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "Contratos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "contrato.data_fim_vigencia.ano": {
+			          "Target": {
+			            "Entity": "contrato.data_fim_vigencia.ano"
+			          }
+			        },
+			        "contrato.data_fim_vigencia.trimestre": {
+			          "Target": {
+			            "Entity": "contrato.data_fim_vigencia.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato.data_fim_vigencia.ano"
+			            },
+			            "Object": {
+			              "Role": "contrato.data_fim_vigencia.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "anos_have_trimestres3"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato.data_fim_vigencia.trimestre"
+			            },
+			            "Object": {
+			              "Role": "contrato.data_fim_vigencia.ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_have_anos3"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "contrato.data_fim_vigencia.trimestre"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "contrato.data_fim_vigencia.ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_are_in_anos3"
+			        }
+			      ]
+			    },
+			    "contrato_data_fim_vigencia_trimestre_has_contrato_data_fim_vigencia_mê": {
+			      "Binding": {
+			        "ConceptualEntity": "Contratos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "contrato.data_fim_vigencia.trimestre": {
+			          "Target": {
+			            "Entity": "contrato.data_fim_vigencia.trimestre"
+			          }
+			        },
+			        "contrato.data_fim_vigencia.mê": {
+			          "Target": {
+			            "Entity": "contrato.data_fim_vigencia.mê"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato.data_fim_vigencia.trimestre"
+			            },
+			            "Object": {
+			              "Role": "contrato.data_fim_vigencia.mê"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_have_mê3"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato.data_fim_vigencia.mê"
+			            },
+			            "Object": {
+			              "Role": "contrato.data_fim_vigencia.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mê_have_trimestres3"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "contrato.data_fim_vigencia.mê"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "contrato.data_fim_vigencia.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mê_are_in_trimestres3"
+			        }
+			      ]
+			    },
+			    "contrato_data_fim_vigencia_mê_has_contrato_data_fim_vigencia_dia": {
+			      "Binding": {
+			        "ConceptualEntity": "Contratos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "contrato.data_fim_vigencia.mê": {
+			          "Target": {
+			            "Entity": "contrato.data_fim_vigencia.mê"
+			          }
+			        },
+			        "contrato.data_fim_vigencia.dia": {
+			          "Target": {
+			            "Entity": "contrato.data_fim_vigencia.dia"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato.data_fim_vigencia.mê"
+			            },
+			            "Object": {
+			              "Role": "contrato.data_fim_vigencia.dia"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mê_have_dias3"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "contrato.data_fim_vigencia.dia"
+			            },
+			            "Object": {
+			              "Role": "contrato.data_fim_vigencia.mê"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dias_have_mê3"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "contrato.data_fim_vigencia.dia"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "contrato.data_fim_vigencia.mê"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dias_are_in_mê3"
+			        }
+			      ]
+			    }
+			  },
+			  "Agents": {
+			    "Internal": {
+			      "Version": "1.1.0"
+			    }
+			  }
+			}
+		contentType: json
+

@@ -1,0 +1,33 @@
+relationship 788111f2-f349-47cf-b1eb-0ee23a7b5bcb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Tempo.data
+	toColumn: LocalDateTable_cbb2500e-49a0-456c-a3e2-6ea331286c48.Date
+
+relationship 92d9ec9d-019d-48f6-907c-f1237c6d0f76
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Tempo.ID-Tempo
+	toColumn: LocalDateTable_ab8982b0-539c-466a-a58f-9ab673dcf58f.Date
+
+relationship AutoDetected_043b8926-d4fa-45bf-b6c9-192cc7599933
+	fromColumn: Contratos.sk_fornecedor
+	toColumn: Fornecedor.sk_fornecedor
+
+relationship 4c4e54a9-cd93-4b52-8a9a-f361347a62be
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Tempo.ano_mes
+	toColumn: LocalDateTable_ea984a24-03f3-4353-81a8-768f8c023fa6.Date
+
+relationship a33a14cf-c65f-9dc1-3bf0-0c56b0a08f1e
+	crossFilteringBehavior: bothDirections
+	fromColumn: Contratos.data_assinatura
+	toColumn: Tempo.data
+
+relationship 06d98570-a8e6-48ae-9a41-cb26f0d7b4fa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Contratos.data_fim_vigencia
+	toColumn: LocalDateTable_7b1c3dbb-d526-4bb6-ad7f-819a7988c9ef.Date
+
+relationship a414d11e-b867-f62a-d67a-feb56c2cd6c6
+	fromColumn: Contratos.sk_orgao
+	toColumn: Orgao.sk_orgao
+

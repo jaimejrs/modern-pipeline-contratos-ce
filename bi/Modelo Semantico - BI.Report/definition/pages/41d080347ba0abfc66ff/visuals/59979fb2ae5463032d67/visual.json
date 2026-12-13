@@ -1,0 +1,84 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "59979fb2ae5463032d67",
+  "position": {
+    "x": 1341.0745789895748,
+    "y": 665.14835605453084,
+    "z": 7,
+    "height": 414.17802726543704,
+    "width": 438.81315156375297,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Orgao"
+                    }
+                  },
+                  "Property": "sk_orgao"
+                }
+              },
+              "queryRef": "Orgao.sk_orgao",
+              "nativeQueryRef": "sk_orgao"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Orgao"
+                    }
+                  },
+                  "Property": "nome_orgao"
+                }
+              },
+              "queryRef": "Orgao.nome_orgao",
+              "nativeQueryRef": "nome_orgao"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b0ffbbcdd5a3a08113f1",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Orgao"
+              }
+            },
+            "Property": "sk_orgao"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "38155ddb1f29f5119963",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Orgao"
+              }
+            },
+            "Property": "nome_orgao"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+table Orgao
+	lineageTag: 710650ad-198b-4d76-80e1-d40a2ae02c35
+
+	column sk_orgao
+		dataType: string
+		lineageTag: c5e897c9-a6a4-4b39-ac3b-c60b5c909674
+		summarizeBy: none
+		sourceColumn: sk_orgao
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_gestora
+		dataType: double
+		formatString: 0
+		lineageTag: 7321df7b-475d-4aa5-98de-1907c4d7bb98
+		summarizeBy: none
+		sourceColumn: codigo_gestora
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_orgao
+		dataType: double
+		formatString: 0
+		lineageTag: 3394b926-280b-4486-b290-b9c7002e94cc
+		summarizeBy: none
+		sourceColumn: codigo_orgao
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_orgao
+		dataType: string
+		lineageTag: f409e077-df14-442b-b87c-497c813c8f4a
+		summarizeBy: none
+		sourceColumn: nome_orgao
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Orgao = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\felip\Documents\contratos-csv\mock_dim_orgao.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"sk_orgao", Int64.Type}, {"codigo_gestora", Int64.Type}, {"codigo_orgao", Int64.Type}, {"nome_orgao", type text}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Tipo Alterado",9999,999,Replacer.ReplaceValue,{"codigo_gestora"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído",99999999,999,Replacer.ReplaceValue,{"codigo_orgao"}),
+				    #"Valor Substituído2" = Table.ReplaceValue(#"Valor Substituído1",-1,100,Replacer.ReplaceValue,{"sk_orgao"}),
+				    #"Valor Substituído3" = Table.ReplaceValue(#"Valor Substituído2",100,-1,Replacer.ReplaceValue,{"sk_orgao"}),
+				    #"Valor Substituído4" = Table.ReplaceValue(#"Valor Substituído3",999,9999,Replacer.ReplaceValue,{"codigo_gestora"}),
+				    #"Valor Substituído5" = Table.ReplaceValue(#"Valor Substituído4",9999,99999999,Replacer.ReplaceValue,{"codigo_gestora"}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Valor Substituído5",{{"sk_orgao", Int64.Type}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

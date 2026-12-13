@@ -1,0 +1,149 @@
+table Contratos
+	lineageTag: 4b2c0aad-2732-4123-b10b-b487fe6c0a13
+
+	measure 'Valor Total' = ```
+			FORMAT( SUM(Contratos[valor_contratado]), """R$"" #,0.00" )
+			
+			```
+		lineageTag: a9492dfa-6ad8-4659-9eef-3f6805cf1261
+
+	measure 'Qtd Contratos' =
+			
+			DISTINCTCOUNT(Contratos[isn_sic])
+		formatString: 0
+		lineageTag: 68936aac-acd5-434c-b836-ac03e6074550
+
+	measure 'Valor Geral Contrato' = SUM(Contratos[valor_contratado])
+		lineageTag: d8ebd420-da59-4aca-84e6-359137988e2f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Contratos Sem Órgão' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(Contratos[isn_sic]),
+			    KEEPFILTERS(Orgao[nome_orgao] = "Órgão Não Encontrado")
+			)
+		formatString: 0
+		lineageTag: 3b763567-079b-417a-a56f-c677bd3a11e8
+
+	column sk_contrato
+		dataType: string
+		lineageTag: e5ed1442-8b5e-463c-984c-c66b52edff4d
+		summarizeBy: none
+		sourceColumn: sk_contrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column isn_sic
+		dataType: string
+		lineageTag: beea78ce-d4f0-4561-944a-d62d9defb5d5
+		summarizeBy: none
+		sourceColumn: isn_sic
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_orgao
+		dataType: string
+		lineageTag: 2454e848-70a8-4978-abc4-381d4722c520
+		summarizeBy: none
+		sourceColumn: sk_orgao
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_fornecedor
+		dataType: string
+		lineageTag: dce85702-00c4-4c00-abe0-eb6e662ae31d
+		summarizeBy: none
+		sourceColumn: sk_fornecedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_tempo
+		dataType: string
+		lineageTag: 70ea95e7-9e93-4fee-a458-acb3d5419c01
+		summarizeBy: none
+		sourceColumn: sk_tempo
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_gestora
+		dataType: string
+		lineageTag: c91d4e6a-c6d6-46df-b03d-eddc747041d7
+		summarizeBy: none
+		sourceColumn: cod_gestora
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_orgao
+		dataType: string
+		lineageTag: f4b34325-9296-4439-b0f9-38ee903aabf5
+		summarizeBy: none
+		sourceColumn: cod_orgao
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_assinatura
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7a887985-0e19-4646-82f8-36e89eb9f0d3
+		summarizeBy: none
+		sourceColumn: data_assinatura
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column data_fim_vigencia
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 566a5531-566d-4335-aae4-c0561c4f1890
+		summarizeBy: none
+		sourceColumn: data_fim_vigencia
+
+		variation Variation
+			isDefault
+			relationship: 06d98570-a8e6-48ae-9a41-cb26f0d7b4fa
+			defaultHierarchy: LocalDateTable_7b1c3dbb-d526-4bb6-ad7f-819a7988c9ef.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column valor_contratado
+		dataType: double
+		lineageTag: 7bc88653-8d75-443c-92fc-e3524b93809b
+		summarizeBy: sum
+		sourceColumn: valor_contratado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column descricao_tipo
+		dataType: string
+		lineageTag: b83a199d-0892-4fd1-b080-d47334a1d4af
+		summarizeBy: none
+		sourceColumn: descricao_tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Contratos = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\felip\Documents\contratos-csv\mock_fct_contratos.csv"),[Delimiter=",", Columns=11, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado com Localidade" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos", {{"valor_contratado", type number}}, "en-US"),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Tipo Alterado com Localidade",{{"data_fim_vigencia", type date}, {"sk_orgao", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

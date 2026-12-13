@@ -1,0 +1,74 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 718,
+            "y": 96
+          },
+          "nodeIndex": "Tempo",
+          "nodeLineageTag": "57f6c41b-4f84-4530-879e-1cd323c36382",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 396,
+            "y": 441
+          },
+          "nodeIndex": "Orgao",
+          "nodeLineageTag": "710650ad-198b-4d76-80e1-d40a2ae02c35",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 111
+          },
+          "nodeIndex": "Fornecedor",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 4,
+          "expandedHeight": 152
+        },
+        {
+          "location": {
+            "x": 381,
+            "y": 18
+          },
+          "nodeIndex": "Contratos",
+          "nodeLineageTag": "4b2c0aad-2732-4123-b10b-b487fe6c0a13",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Modelo Semantico - BI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "db443ecb-20f4-4936-9780-17f221f9b377"
+  }
+}
