@@ -1,0 +1,44 @@
+table _medidas
+	lineageTag: beb05d1b-ccb9-445b-a402-f73d65c9528c
+
+	measure 'Contratos Sem Órgão' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('fContratos'[isn_sic]),
+			    KEEPFILTERS(dOrgao[Nome do Orgão] = "Órgão Não Encontrado")
+			)
+		formatString: 0
+		lineageTag: 3b763567-079b-417a-a56f-c677bd3a11e8
+
+	measure 'Qtd Contratos' =
+			
+			DISTINCTCOUNT('fContratos'[isn_sic])
+		formatString: 0
+		lineageTag: 68936aac-acd5-434c-b836-ac03e6074550
+
+	measure 'Total Valores' = FORMAT( SUM('fContratos'[Valor do Contratos]), """R$"" #,0.00" )
+		lineageTag: a9492dfa-6ad8-4659-9eef-3f6805cf1261
+
+	measure 'Valor Geral Contrato' = SUM('fContratos'[Valor do Contratos])
+		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
+		lineageTag: d8ebd420-da59-4aca-84e6-359137988e2f
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-US"}
+
+	column Column
+		formatString: 0
+		lineageTag: 452b567b-bc15-45a6-aef8-8487ed9ef1af
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _medidas = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = dfb8b69135be4b4bab855b985a76dd8d
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+
