@@ -1,0 +1,38 @@
+relationship 788111f2-f349-47cf-b1eb-0ee23a7b5bcb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dTempo.data
+	toColumn: LocalDateTable_cbb2500e-49a0-456c-a3e2-6ea331286c48.Date
+
+relationship 92d9ec9d-019d-48f6-907c-f1237c6d0f76
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dTempo.ID-Tempo
+	toColumn: LocalDateTable_ab8982b0-539c-466a-a58f-9ab673dcf58f.Date
+
+relationship AutoDetected_043b8926-d4fa-45bf-b6c9-192cc7599933
+	fromColumn: fContratos.'ID - fornecedor'
+	toColumn: dFornecedor.'ID - fornecedor'
+
+relationship 4c4e54a9-cd93-4b52-8a9a-f361347a62be
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dTempo.ano_mes
+	toColumn: LocalDateTable_ea984a24-03f3-4353-81a8-768f8c023fa6.Date
+
+relationship a33a14cf-c65f-9dc1-3bf0-0c56b0a08f1e
+	crossFilteringBehavior: bothDirections
+	fromColumn: fContratos.'Data Assinatura'
+	toColumn: dTempo.data
+
+relationship a414d11e-b867-f62a-d67a-feb56c2cd6c6
+	fromColumn: fContratos.'ID - Orgão'
+	toColumn: dOrgao.'ID - orgao'
+
+relationship 7ada0fe4-92ca-4460-83c9-0506cd6974a5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fContratos.'ID - Tempo'
+	toColumn: LocalDateTable_7a20ffd2-de5d-47ab-9054-79f017e18083.Date
+
+relationship e3c48783-e140-4059-a69d-99d0edc99daf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fContratos.data_fim-vigencia
+	toColumn: LocalDateTable_9e5b8a71-d6bf-4bae-982f-a1da8701b85b.Date
+

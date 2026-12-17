@@ -1,0 +1,86 @@
+table dTempo
+	lineageTag: 57f6c41b-4f84-4530-879e-1cd323c36382
+
+	column ID-Tempo
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f62533d2-c877-437b-951d-1a0b91e863f4
+		summarizeBy: none
+		sourceColumn: ID-Tempo
+
+		variation Variation
+			isDefault
+			relationship: 92d9ec9d-019d-48f6-907c-f1237c6d0f76
+			defaultHierarchy: LocalDateTable_ab8982b0-539c-466a-a58f-9ab673dcf58f.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 389ad4ba-7397-480b-a8a6-889dd93f5d16
+		summarizeBy: none
+		sourceColumn: data
+
+		variation Variation
+			isDefault
+			relationship: 788111f2-f349-47cf-b1eb-0ee23a7b5bcb
+			defaultHierarchy: LocalDateTable_cbb2500e-49a0-456c-a3e2-6ea331286c48.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f02620f-144e-4873-becf-f79b2f2a9f92
+		summarizeBy: sum
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 13f0b7f6-353b-4015-a346-c217fc5e9034
+		summarizeBy: sum
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_mes
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e486bb49-4661-435e-ae21-4637d757c38a
+		summarizeBy: none
+		sourceColumn: ano_mes
+
+		variation Variation
+			isDefault
+			relationship: 4c4e54a9-cd93-4b52-8a9a-f361347a62be
+			defaultHierarchy: LocalDateTable_ea984a24-03f3-4353-81a8-768f8c023fa6.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dTempo = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\felip\Documents\contratos-csv\mock_dim_tempo.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"sk_tempo", type date}, {"data", type date}, {"ano", Int64.Type}, {"mes", Int64.Type}, {"ano_mes", type date}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"sk_tempo", "ID-Tempo"}})
+				in
+				    #"Colunas Renomeadas"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

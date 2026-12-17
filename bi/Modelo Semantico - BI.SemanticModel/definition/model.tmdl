@@ -1,0 +1,29 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dFornecedor","dOrgao","dTempo","fContratos"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dFornecedor
+ref table dOrgao
+ref table dTempo
+ref table DateTableTemplate_76ccfead-90c8-4ffd-aba4-fad16ee581e1
+ref table LocalDateTable_cbb2500e-49a0-456c-a3e2-6ea331286c48
+ref table LocalDateTable_ab8982b0-539c-466a-a58f-9ab673dcf58f
+ref table fContratos
+ref table LocalDateTable_ea984a24-03f3-4353-81a8-768f8c023fa6
+ref table LocalDateTable_7a20ffd2-de5d-47ab-9054-79f017e18083
+ref table _medidas
+ref table LocalDateTable_9e5b8a71-d6bf-4bae-982f-a1da8701b85b
+
+ref cultureInfo pt-BR
+

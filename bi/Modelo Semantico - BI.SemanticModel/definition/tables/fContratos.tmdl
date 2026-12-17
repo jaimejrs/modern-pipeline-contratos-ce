@@ -1,0 +1,167 @@
+table fContratos
+	lineageTag: 4b2c0aad-2732-4123-b10b-b487fe6c0a13
+
+	column 'ID - Contrato'
+		dataType: string
+		lineageTag: e5ed1442-8b5e-463c-984c-c66b52edff4d
+		summarizeBy: none
+		sourceColumn: ID - Contrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column isn_sic
+		dataType: string
+		lineageTag: beea78ce-d4f0-4561-944a-d62d9defb5d5
+		summarizeBy: none
+		sourceColumn: isn_sic
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID - Orgão'
+		dataType: string
+		lineageTag: 2454e848-70a8-4978-abc4-381d4722c520
+		summarizeBy: none
+		sourceColumn: ID - Orgão
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID - fornecedor'
+		dataType: string
+		lineageTag: dce85702-00c4-4c00-abe0-eb6e662ae31d
+		summarizeBy: none
+		sourceColumn: ID - fornecedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID - Tempo'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 70ea95e7-9e93-4fee-a458-acb3d5419c01
+		summarizeBy: none
+		sourceColumn: ID - Tempo
+
+		variation Variation
+			isDefault
+			relationship: 7ada0fe4-92ca-4460-83c9-0506cd6974a5
+			defaultHierarchy: LocalDateTable_7a20ffd2-de5d-47ab-9054-79f017e18083.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'CD - Gestora'
+		dataType: string
+		lineageTag: c91d4e6a-c6d6-46df-b03d-eddc747041d7
+		summarizeBy: none
+		sourceColumn: CD - Gestora
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CD - Orgão'
+		dataType: string
+		lineageTag: f4b34325-9296-4439-b0f9-38ee903aabf5
+		summarizeBy: none
+		sourceColumn: CD - Orgão
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Assinatura'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7a887985-0e19-4646-82f8-36e89eb9f0d3
+		summarizeBy: none
+		sourceColumn: Data Assinatura
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column data_fim-vigencia
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 566a5531-566d-4335-aae4-c0561c4f1890
+		summarizeBy: none
+		sourceColumn: data_fim-vigencia
+
+		variation Variation
+			isDefault
+			relationship: e3c48783-e140-4059-a69d-99d0edc99daf
+			defaultHierarchy: LocalDateTable_9e5b8a71-d6bf-4bae-982f-a1da8701b85b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Valor do Contratos'
+		dataType: double
+		lineageTag: 7bc88653-8d75-443c-92fc-e3524b93809b
+		summarizeBy: sum
+		sourceColumn: Valor do Contratos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Descricao Tipo'
+		dataType: string
+		lineageTag: b83a199d-0892-4fd1-b080-d47334a1d4af
+		summarizeBy: none
+		sourceColumn: Descricao Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dias para Vencimento' =
+			
+			DATEDIFF(
+			    DATE(2027, 01, 11),
+			    'fContratos'[data_fim-vigencia],
+			    DAY
+			)
+		formatString: 0
+		lineageTag: c3b9904c-2de3-4476-9e39-4c47669c9bd9
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status da Vigência' =
+			
+			VAR Dias = 'fContratos'[Dias para Vencimento]
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK('fContratos'[data_fim-vigencia].[Dia]), "Sem data",
+			    Dias < 0, "Vencido",
+			    Dias <= 7, "Crítico",
+			    Dias <= 15, "Atenção",
+			    Dias <= 30, "Acompanhamento",
+			    "Fora da faixa"
+			)
+		lineageTag: 7d9e1118-aee5-438e-b412-7dd3289c9129
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fContratos = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\felip\Documents\contratos-csv\mock_fct_contratos.csv"),[Delimiter=",", Columns=11, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado com Localidade" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos", {{"valor_contratado", type number}}, "en-US"),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Tipo Alterado com Localidade",{{"data_fim_vigencia", type date}, {"sk_orgao", Int64.Type}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"sk_fornecedor", "ID - fornecedor"}, {"sk_orgao", "ID - Orgão"}, {"sk_contrato", "ID - Contrato"}, {"sk_tempo", "ID - Tempo"}, {"cod_gestora", "CD - Gestora"}, {"cod_orgao", "CD - Orgão"}, {"data_assinatura", "Data Assinatura"}, {"descricao_tipo", "Descricao Tipo"}, {"valor_contratado", "Valor do Contratos"}, {"data_fim_vigencia", "data_fim-vigencia"}}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"ID - Tempo", type date}})
+				in
+				    #"Tipo Alterado1"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+
