@@ -2,10 +2,10 @@
 
 import csv
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 import duckdb
 
@@ -49,7 +49,7 @@ def main():
         def execute(expected_success=True):
             completed = subprocess.run(
                 [sys.executable, str(PROJECT / "scripts/executar_piloto.py")],
-                cwd=PROJECT, env=environment, capture_output=True, text=True,
+                check=False, cwd=PROJECT, env=environment, capture_output=True, text=True,
                 encoding="utf-8", errors="replace",
             )
             if (completed.returncode == 0) != expected_success:
