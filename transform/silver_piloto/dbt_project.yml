@@ -1,0 +1,16 @@
+name: conecta_bi_silver
+version: '1.0.0'
+config-version: 2
+profile: conecta_bi_silver
+model-paths: ['models']
+snapshot-paths: ['snapshots']
+test-paths: ['tests']
+flags:
+  send_anonymous_usage_stats: false
+models:
+  conecta_bi_silver:
+    +materialized: view
+    silver:
+      +schema: silver
+    consumo:
+      +schema: silver

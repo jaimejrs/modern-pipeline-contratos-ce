@@ -1,0 +1,10 @@
+conecta_bi_silver:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', 'silver_piloto_v2.duckdb') }}"
+      schema: main
+      threads: 2
+      settings:
+        TimeZone: UTC

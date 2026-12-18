@@ -19,12 +19,12 @@ jobs:
       - name: Instalar ferramentas de validação
         run: |
           pip install --upgrade pip
-          pip install ruff sqlfluff dbt-duckdb
+          pip install ruff sqlfluff -r transform/silver_piloto/requirements-piloto.txt
 
-      - name: Lint Python (ingestion, airflow e scripts)
+      - name: Lint Python (ingestion, airflow, scripts e Silver piloto)
         run: |
-          if find ingestion airflow scripts -name "*.py" | grep -q .; then
-            ruff check ingestion/ airflow/ scripts/
+          if find ingestion airflow scripts transform/silver_piloto/scripts -name "*.py" | grep -q .; then
+            ruff check ingestion/ airflow/ scripts/ transform/silver_piloto/scripts/
           else
             echo "Nenhum arquivo Python encontrado para validar."
           fi
@@ -39,3 +39,6 @@ jobs:
           else
             echo "Projeto dbt ainda não inicializado em transform/ (esperado antes da Sprint 2)."
           fi
+
+      - name: Verificar SCD2 do Silver piloto com dados sintéticos
+        run: python transform/silver_piloto/scripts/verificar_scd2.py

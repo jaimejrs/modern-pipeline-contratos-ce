@@ -28,3 +28,8 @@ Relacionamentos 1:N das dimensões para a fato pelas três chaves `sk_*`. Use `m
 **Limite da simulação:** `isn_sic` é apenas uma hipótese de grão nesta amostra. A escolha da versão corrente, o join temporal do cadastro, a data analítica definitiva, a elegibilidade dos tipos e o período de vencimento seguem Q-02 a Q-05. Os registros são ficcionais; suas proporções e valores não derivam dos perfis EV-API-01/EV-S3-01. O recorte de fontes aprovado/proposto está em [escopo das fontes](../docs/escopo_fontes.md). O protótipo pode usar as seis perguntas do [catálogo](../vault/04%20BI%20e%20qualidade/Cat%C3%A1logo%20das%20seis%20perguntas.md), mas não deve apresentar esta amostra como produção.
 
 A primeira carga real precisará de modelos Silver/Gold, regras de versão e junção validadas e conciliação com a Raw. Isso não é implementado por estas seeds.
+
+
+## Piloto Silver com CSV e SCD2
+
+A continuacao local da Silver esta em [silver_piloto/README.md](silver_piloto/README.md), com entrada CSV, verificacoes de qualidade e historico SCD2 [versoes observadas de cada instrumento]. Esse subprojeto tem configuracao e banco proprios.
