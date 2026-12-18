@@ -1,0 +1,9 @@
+version: 2
+models:
+  - name: contratos_correntes
+    description: "Ultima versao observada por ISN; inclui todos os tipos de instrumento."
+    columns:
+      - name: isn_sic
+        data_tests:
+          - not_null
+          - unique
