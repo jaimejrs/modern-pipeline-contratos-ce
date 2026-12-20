@@ -34,6 +34,8 @@ __pycache__/
 
 # dbt
 transform/target/
+transform/silver_piloto/target/
+transform/silver_piloto/dbt_packages/
 transform/dbt_packages/
 transform/logs/
 

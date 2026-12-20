@@ -1,0 +1,31 @@
+snapshots:
+  - name: snap_contratos
+    relation: ref('contratos_para_snapshot')
+    config:
+      schema: silver_historico
+      unique_key: isn_sic
+      strategy: check
+      hard_deletes: ignore
+      check_cols:
+        - num_contrato
+        - cod_gestora
+        - cod_orgao
+        - cod_secretaria
+        - cod_concedente
+        - documento_fornecedor
+        - nome_credor
+        - descricao_tipo
+        - descricao_situacao
+        - descricao_modalidade
+        - descricao_objeto
+        - data_assinatura
+        - data_inicio
+        - data_termino
+        - data_termino_original
+        - data_rescisao
+        - valor_contrato
+    columns:
+      - name: dbt_scd_id
+        data_tests:
+          - not_null
+          - unique
