@@ -1,0 +1,49 @@
+version: 2
+models:
+  - name: stg_contratos
+    description: "Staging [entrada tipada e congelada por execucao] do CSV de instrumentos."
+    columns:
+      - name: isn_sic
+        description: "Chave de negocio [identificador da fonte], preservada como texto."
+        data_tests:
+          - unique
+      - name: valor_contrato
+        description: "Valor contratado em DECIMAL(18,2) [numero exato com dois decimais]."
+      - name: documento_fornecedor
+        description: "Documento restrito ao piloto local; nao publicar na Gold nem em logs."
+      - name: motivo_rejeicao
+        description: "Primeiro motivo impeditivo identificado; NULL significa entrada aceita."
+  - name: contratos_para_snapshot
+    description: "Entrada aceita para SCD2 [historico de versoes por instrumento]."
+    columns:
+      - name: isn_sic
+        data_tests:
+          - not_null
+          - unique
+  - name: contratos_sem_chave
+    description: "Compatibilidade com o primeiro exercicio: registros sem ISN."
+  - name: contratos_rejeitados
+    description: "Identificadores e motivos de rejeicao; qualquer linha bloqueia o historico."
+  - name: stg_unidades_gestoras
+    description: "Cadastro anual tipado; ainda sem associacao aos contratos."
+  - name: unidades_gestoras_ano
+    description: "Uma linha por (ano,codigo), apos consolidar duplicatas identicas."
+    columns:
+      - name: ano
+        data_tests:
+          - not_null
+      - name: codigo
+        data_tests:
+          - not_null
+  - name: unidades_gestoras_rejeitadas
+    description: "Identificadores e motivos de rejeicao do cadastro."
+  - name: orgaos_ano
+    description: "Cadastro com uma linha por órgão e ano."
+    columns:
+      - name: ano
+        data_tests:
+          - not_null
+
+      - name: cod_orgao
+        data_tests:
+          - not_null

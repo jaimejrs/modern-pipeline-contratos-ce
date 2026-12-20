@@ -1,0 +1,10 @@
+[sqlfluff]
+dialect = duckdb
+templater = jinja
+
+[sqlfluff:templater:jinja]
+apply_dbt_builtins = True
+
+[sqlfluff:templater:jinja:macros]
+# Caminho fictício para renderizar read_csv durante o lint.
+dbt_env_var = {% macro env_var(name) %}{{ name }}.csv{% endmacro %}

@@ -1,0 +1,283 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<project name="Silver piloto - modelo logico" database="PostgreSQL" id="88ea3cf4-f4cb-4b36-aca1-c41ceb3a1331">
+  <schema name="main_silver" catalogname="silver_piloto">
+    <table name="contratos_associados">
+      <column name="id_origem" type="varchar" />
+      <column name="isn_sic" type="varchar" mandatory="y" />
+      <column name="num_contrato" type="varchar" />
+      <column name="cod_gestora" type="varchar" />
+      <column name="cod_orgao" type="varchar" />
+      <column name="cod_secretaria" type="varchar" />
+      <column name="cod_concedente" type="varchar" />
+      <column name="documento_fornecedor" type="varchar" />
+      <column name="nome_credor" type="varchar" />
+      <column name="descricao_tipo" type="varchar" />
+      <column name="descricao_situacao" type="varchar" />
+      <column name="descricao_modalidade" type="varchar" />
+      <column name="descricao_objeto" type="varchar" />
+      <column name="atualizado_origem_em" type="timestamp" />
+      <column name="data_assinatura" type="date" mandatory="y" />
+      <column name="data_inicio" type="date" />
+      <column name="data_termino" type="date" />
+      <column name="data_termino_original" type="date" />
+      <column name="data_rescisao" type="date" />
+      <column name="valor_contrato" type="numeric" length="18" decimal="2" mandatory="y" />
+      <column name="motivo_rejeicao" type="varchar" />
+      <column name="alerta_data_sentinela" type="boolean" />
+      <column name="alerta_codigo_formato" type="boolean" />
+      <column name="dbt_scd_id" type="varchar" />
+      <column name="dbt_updated_at" type="timestamp" />
+      <column name="dbt_valid_from" type="timestamp" />
+      <column name="dbt_valid_to" type="timestamp" />
+      <column name="ano_referencia" type="bigint" />
+      <column name="gestora_cadastro" type="varchar" />
+      <column name="nome_gestora" type="varchar" />
+      <column name="orgao_da_gestora" type="varchar" />
+      <column name="orgao_cadastro" type="varchar" />
+      <column name="gestora_encontrada" type="boolean" />
+      <column name="orgao_encontrado" type="boolean" />
+      <index name="contratos_associados_chave_logica" unique="PRIMARY_KEY">
+        <column name="isn_sic" />
+      </index>
+      <fk name="logica_isn_corrente" to_schema="silver_piloto.main_silver" to_table="contratos_correntes" options="">
+        <fk_column name="isn_sic" pk="isn_sic" />
+      </fk>
+      <fk name="logica_gestora_encontrada_ano" to_schema="silver_piloto.main_silver" to_table="unidades_gestoras_ano" options="">
+        <fk_column name="ano_referencia" pk="ano" />
+        <fk_column name="gestora_cadastro" pk="codigo" />
+      </fk>
+      <fk name="logica_orgao_encontrado_ano" to_schema="silver_piloto.main_silver" to_table="orgaos_ano" options="">
+        <fk_column name="ano_referencia" pk="ano" />
+        <fk_column name="orgao_cadastro" pk="cod_orgao" />
+      </fk>
+    </table>
+    <table name="contratos_correntes">
+      <column name="id_origem" type="varchar" />
+      <column name="isn_sic" type="varchar" mandatory="y" />
+      <column name="num_contrato" type="varchar" />
+      <column name="cod_gestora" type="varchar" />
+      <column name="cod_orgao" type="varchar" />
+      <column name="cod_secretaria" type="varchar" />
+      <column name="cod_concedente" type="varchar" />
+      <column name="documento_fornecedor" type="varchar" />
+      <column name="nome_credor" type="varchar" />
+      <column name="descricao_tipo" type="varchar" />
+      <column name="descricao_situacao" type="varchar" />
+      <column name="descricao_modalidade" type="varchar" />
+      <column name="descricao_objeto" type="varchar" />
+      <column name="atualizado_origem_em" type="timestamp" />
+      <column name="data_assinatura" type="date" mandatory="y" />
+      <column name="data_inicio" type="date" />
+      <column name="data_termino" type="date" />
+      <column name="data_termino_original" type="date" />
+      <column name="data_rescisao" type="date" />
+      <column name="valor_contrato" type="numeric" length="18" decimal="2" mandatory="y" />
+      <column name="motivo_rejeicao" type="varchar" />
+      <column name="alerta_data_sentinela" type="boolean" />
+      <column name="alerta_codigo_formato" type="boolean" />
+      <column name="dbt_scd_id" type="varchar" />
+      <column name="dbt_updated_at" type="timestamp" />
+      <column name="dbt_valid_from" type="timestamp" />
+      <column name="dbt_valid_to" type="timestamp" />
+      <index name="contratos_correntes_chave_logica" unique="PRIMARY_KEY">
+        <column name="isn_sic" />
+      </index>
+      <fk name="logica_versao_aberta" to_schema="silver_piloto.main_silver_historico" to_table="snap_contratos" options="">
+        <fk_column name="dbt_scd_id" pk="dbt_scd_id" />
+      </fk>
+    </table>
+    <table name="contratos_para_snapshot">
+      <column name="id_origem" type="varchar" />
+      <column name="isn_sic" type="varchar" mandatory="y" />
+      <column name="num_contrato" type="varchar" />
+      <column name="cod_gestora" type="varchar" />
+      <column name="cod_orgao" type="varchar" />
+      <column name="cod_secretaria" type="varchar" />
+      <column name="cod_concedente" type="varchar" />
+      <column name="documento_fornecedor" type="varchar" />
+      <column name="nome_credor" type="varchar" />
+      <column name="descricao_tipo" type="varchar" />
+      <column name="descricao_situacao" type="varchar" />
+      <column name="descricao_modalidade" type="varchar" />
+      <column name="descricao_objeto" type="varchar" />
+      <column name="atualizado_origem_em" type="timestamp" />
+      <column name="data_assinatura" type="date" mandatory="y" />
+      <column name="data_inicio" type="date" />
+      <column name="data_termino" type="date" />
+      <column name="data_termino_original" type="date" />
+      <column name="data_rescisao" type="date" />
+      <column name="valor_contrato" type="numeric" length="18" decimal="2" mandatory="y" />
+      <column name="motivo_rejeicao" type="varchar" />
+      <column name="alerta_data_sentinela" type="boolean" />
+      <column name="alerta_codigo_formato" type="boolean" />
+      <index name="contratos_para_snapshot_chave_logica" unique="PRIMARY_KEY">
+        <column name="isn_sic" />
+      </index>
+    </table>
+    <table name="contratos_rejeitados">
+      <column name="id_origem" type="varchar" />
+      <column name="isn_sic" type="varchar" />
+      <column name="motivo_rejeicao" type="varchar" />
+    </table>
+    <table name="contratos_sem_chave">
+      <column name="id_origem" type="varchar" />
+      <column name="isn_sic" type="varchar" />
+      <column name="num_contrato" type="varchar" />
+      <column name="cod_gestora" type="varchar" />
+      <column name="cod_orgao" type="varchar" />
+      <column name="cod_secretaria" type="varchar" />
+      <column name="cod_concedente" type="varchar" />
+      <column name="documento_fornecedor" type="varchar" />
+      <column name="nome_credor" type="varchar" />
+      <column name="descricao_tipo" type="varchar" />
+      <column name="descricao_situacao" type="varchar" />
+      <column name="descricao_modalidade" type="varchar" />
+      <column name="descricao_objeto" type="varchar" />
+      <column name="atualizado_origem_em" type="timestamp" />
+      <column name="data_assinatura" type="date" />
+      <column name="data_inicio" type="date" />
+      <column name="data_termino" type="date" />
+      <column name="data_termino_original" type="date" />
+      <column name="data_rescisao" type="date" />
+      <column name="valor_contrato" type="numeric" length="18" decimal="2" />
+      <column name="motivo_rejeicao" type="varchar" />
+      <column name="alerta_data_sentinela" type="boolean" />
+      <column name="alerta_codigo_formato" type="boolean" />
+    </table>
+    <table name="orgaos_ano">
+      <column name="ano" type="integer" mandatory="y" />
+      <column name="cod_orgao" type="varchar" mandatory="y" />
+      <index name="orgaos_ano_chave_logica" unique="PRIMARY_KEY">
+        <column name="ano" />
+        <column name="cod_orgao" />
+      </index>
+    </table>
+    <table name="stg_contratos">
+      <column name="id_origem" type="varchar" />
+      <column name="isn_sic" type="varchar" />
+      <column name="num_contrato" type="varchar" />
+      <column name="cod_gestora" type="varchar" />
+      <column name="cod_orgao" type="varchar" />
+      <column name="cod_secretaria" type="varchar" />
+      <column name="cod_concedente" type="varchar" />
+      <column name="documento_fornecedor" type="varchar" />
+      <column name="nome_credor" type="varchar" />
+      <column name="descricao_tipo" type="varchar" />
+      <column name="descricao_situacao" type="varchar" />
+      <column name="descricao_modalidade" type="varchar" />
+      <column name="descricao_objeto" type="varchar" />
+      <column name="atualizado_origem_em" type="timestamp" />
+      <column name="data_assinatura" type="date" />
+      <column name="data_inicio" type="date" />
+      <column name="data_termino" type="date" />
+      <column name="data_termino_original" type="date" />
+      <column name="data_rescisao" type="date" />
+      <column name="valor_contrato" type="numeric" length="18" decimal="2" />
+      <column name="motivo_rejeicao" type="varchar" />
+      <column name="alerta_data_sentinela" type="boolean" />
+      <column name="alerta_codigo_formato" type="boolean" />
+    </table>
+    <table name="stg_unidades_gestoras">
+      <column name="id_origem" type="varchar" />
+      <column name="ano" type="integer" />
+      <column name="codigo" type="varchar" />
+      <column name="codigoorgao" type="varchar" />
+      <column name="titulo" type="varchar" />
+      <column name="sigla" type="varchar" />
+      <column name="tipo_ug" type="varchar" />
+      <column name="gestao" type="varchar" />
+      <column name="tipo_administracao" type="varchar" />
+      <column name="motivo_rejeicao" type="varchar" />
+    </table>
+    <table name="unidades_gestoras_ano">
+      <column name="ano" type="integer" mandatory="y" />
+      <column name="codigo" type="varchar" mandatory="y" />
+      <column name="codigoorgao" type="varchar" />
+      <column name="titulo" type="varchar" />
+      <column name="sigla" type="varchar" />
+      <column name="tipo_ug" type="varchar" />
+      <column name="gestao" type="varchar" />
+      <column name="tipo_administracao" type="varchar" />
+      <index name="unidades_gestoras_ano_chave_logica" unique="PRIMARY_KEY">
+        <column name="ano" />
+        <column name="codigo" />
+      </index>
+      <fk name="logica_projecao_orgao" to_schema="silver_piloto.main_silver" to_table="orgaos_ano" options="">
+        <fk_column name="ano" pk="ano" />
+        <fk_column name="codigoorgao" pk="cod_orgao" />
+      </fk>
+    </table>
+    <table name="unidades_gestoras_rejeitadas">
+      <column name="id_origem" type="varchar" />
+      <column name="ano" type="integer" />
+      <column name="codigo" type="varchar" />
+      <column name="motivo_rejeicao" type="varchar" />
+    </table>
+  </schema>
+  <schema name="main_silver_historico" catalogname="silver_piloto">
+    <table name="snap_contratos">
+      <column name="id_origem" type="varchar" />
+      <column name="isn_sic" type="varchar" mandatory="y" />
+      <column name="num_contrato" type="varchar" />
+      <column name="cod_gestora" type="varchar" />
+      <column name="cod_orgao" type="varchar" />
+      <column name="cod_secretaria" type="varchar" />
+      <column name="cod_concedente" type="varchar" />
+      <column name="documento_fornecedor" type="varchar" />
+      <column name="nome_credor" type="varchar" />
+      <column name="descricao_tipo" type="varchar" />
+      <column name="descricao_situacao" type="varchar" />
+      <column name="descricao_modalidade" type="varchar" />
+      <column name="descricao_objeto" type="varchar" />
+      <column name="atualizado_origem_em" type="timestamp" />
+      <column name="data_assinatura" type="date" mandatory="y" />
+      <column name="data_inicio" type="date" />
+      <column name="data_termino" type="date" />
+      <column name="data_termino_original" type="date" />
+      <column name="data_rescisao" type="date" />
+      <column name="valor_contrato" type="numeric" length="18" decimal="2" mandatory="y" />
+      <column name="motivo_rejeicao" type="varchar" />
+      <column name="alerta_data_sentinela" type="boolean" />
+      <column name="alerta_codigo_formato" type="boolean" />
+      <column name="dbt_scd_id" type="varchar" mandatory="y" />
+      <column name="dbt_updated_at" type="timestamp" />
+      <column name="dbt_valid_from" type="timestamp" />
+      <column name="dbt_valid_to" type="timestamp" />
+      <index name="snap_contratos_chave_logica" unique="PRIMARY_KEY">
+        <column name="dbt_scd_id" />
+      </index>
+    </table>
+  </schema>
+  <diagram_group name="Silver - diagnostico e consumo" id="e63fc804-0177-4e58-a7ee-a361aad8a3bd">
+    <diagram name="01 - Silver logica e relacionamentos" id="de32edf6-54b2-463d-98ed-5bb49705eb48" show_relation="columns">
+      <entity schema="silver_piloto.main_silver_historico" name="snap_contratos" color="D4B8F2" x="25" y="80" />
+      <entity schema="silver_piloto.main_silver" name="contratos_correntes" color="A9D2F5" x="370" y="80" />
+      <entity schema="silver_piloto.main_silver" name="contratos_associados" color="A9D2F5" x="720" y="80" />
+      <entity schema="silver_piloto.main_silver" name="unidades_gestoras_ano" color="B4DDB9" x="1100" y="65" />
+      <entity schema="silver_piloto.main_silver" name="orgaos_ano" color="B4DDB9" x="1100" y="365" />
+    </diagram>
+    <diagram name="02 - Entrada e qualidade" id="ee266b9c-35cf-464f-9f07-f6407331ff8a" show_relation="columns">
+      <entity schema="silver_piloto.main_silver" name="stg_contratos" color="F3D1AB" x="30" y="40" />
+      <entity schema="silver_piloto.main_silver" name="contratos_para_snapshot" color="F3D1AB" x="400" y="40" />
+      <entity schema="silver_piloto.main_silver" name="contratos_rejeitados" color="E6A8AA" x="780" y="40" />
+      <entity schema="silver_piloto.main_silver" name="contratos_sem_chave" color="E6A8AA" x="780" y="240" />
+      <entity schema="silver_piloto.main_silver" name="stg_unidades_gestoras" color="F3D1AB" x="30" y="760" />
+      <entity schema="silver_piloto.main_silver" name="unidades_gestoras_ano" color="B4DDB9" x="400" y="760" />
+      <entity schema="silver_piloto.main_silver" name="unidades_gestoras_rejeitadas" color="E6A8AA" x="780" y="820" />
+      <entity schema="silver_piloto.main_silver" name="orgaos_ano" color="B4DDB9" x="400" y="1040" />
+    </diagram>
+    <diagram name="03 - Inventario completo da Silver" id="d33a4a63-f603-46e5-9a4e-a69d2c527460" show_relation="columns">
+      <entity schema="silver_piloto.main_silver" name="stg_contratos" color="F3D1AB" x="20" y="40" />
+      <entity schema="silver_piloto.main_silver" name="contratos_para_snapshot" color="F3D1AB" x="365" y="40" />
+      <entity schema="silver_piloto.main_silver_historico" name="snap_contratos" color="D4B8F2" x="710" y="40" />
+      <entity schema="silver_piloto.main_silver" name="contratos_correntes" color="A9D2F5" x="1055" y="40" />
+      <entity schema="silver_piloto.main_silver" name="contratos_associados" color="A9D2F5" x="1400" y="40" />
+      <entity schema="silver_piloto.main_silver" name="contratos_rejeitados" color="E6A8AA" x="20" y="640" />
+      <entity schema="silver_piloto.main_silver" name="contratos_sem_chave" color="E6A8AA" x="365" y="640" />
+      <entity schema="silver_piloto.main_silver" name="stg_unidades_gestoras" color="F3D1AB" x="710" y="780" />
+      <entity schema="silver_piloto.main_silver" name="unidades_gestoras_rejeitadas" color="E6A8AA" x="1055" y="780" />
+      <entity schema="silver_piloto.main_silver" name="unidades_gestoras_ano" color="B4DDB9" x="1770" y="80" />
+      <entity schema="silver_piloto.main_silver" name="orgaos_ano" color="B4DDB9" x="1770" y="380" />
+    </diagram>
+  </diagram_group>
+</project>
