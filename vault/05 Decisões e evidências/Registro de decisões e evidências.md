@@ -1,8 +1,8 @@
 ---
 id: "REG"
-atualizado_por: "DE - Jaime"
-atualizado_em: "2026-12-13"
-ultimo_resumo: "Indexou a decisão Delta, o contrato dimensional e a evidência amostral."
+atualizado_por: "DA - Renan"
+atualizado_em: "2026-12-19"
+ultimo_resumo: "Vinculou o ensaio de associação anual da Silver piloto."
 apoio_ia: "ChatGPT"
 tipo: "registro"
 estado: "documentado"
@@ -24,6 +24,8 @@ fontes:
 # Registro de decisões e evidências
 
 ## Modelagem e publicação
+
+- [[EV-MOD-02 - Associacao anual da Silver piloto]] registra as chaves, a cobertura por gestora e órgão e a conciliação dos 2.750 instrumentos do lote piloto pelo ano de assinatura.
 
 - [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]] registra a escolha de Parquet na Raw e Delta nas demais camadas, além dos ensaios pendentes no MinIO e no Power BI.
 - [[DEC-MOD-01 - Modelo Silver e Gold]] detalha as entidades Silver, o SCD2 e a estrela proposta para a US-05. Q-02 a Q-05 aguardam validação das regras de negócio.
