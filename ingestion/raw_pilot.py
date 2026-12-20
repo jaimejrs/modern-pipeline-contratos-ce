@@ -232,82 +232,52 @@ def parquet_files(client, bucket: str, prefix: str) -> list[dict]:
     return sorted(result, key=lambda item: item["key"])
 
 
-def run(
-    source: str,
-    *,
-    max_pages: int | None = None,
-    window: tuple[date, date] | None = PILOT_WINDOW,
-    csv_object: str = S3_OBJECT,
-    csv_sha256: str = S3_SHA256,
-) -> dict:
-    if source == "contratos" and window is None and max_pages is None:
-        raise ValueError("Informe um limite de páginas para o histórico integral")
-    if max_pages is None:
-        max_pages = DEFAULT_MAX_PAGES
-    if max_pages < 1:
-        raise ValueError("max_pages deve ser positivo")
-    if source == "contratos" and window is not None and window[0] > window[1]:
-        raise ValueError("A data inicial deve preceder ou coincidir com a data final")
-    if source == "unidades":
-        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*\.csv", csv_object):
-            raise ValueError("Informe somente o nome do objeto CSV no bucket público da mentoria")
-        if not re.fullmatch(r"[A-Fa-f0-9]{64}", csv_sha256):
-            raise ValueError("Informe o SHA-256 esperado como 64 dígitos hexadecimais")
-        csv_sha256 = csv_sha256.lower()
-
+def dev_client():
     import boto3
-    import dlt
     from botocore.config import Config
-    from dlt.destinations import filesystem
-    from dlt.extract.exceptions import ResourceExtractionError
-    from dlt.pipeline.exceptions import PipelineStepFailed
 
     bucket = required("MINIO_BUCKET_DEV")
     if os.getenv("APP_ENV", "dev") != "dev" or bucket != "lake-dev":
         raise ValueError("Piloto restrito a APP_ENV=dev e lake-dev")
-    endpoint = required("MINIO_ENDPOINT")
-    key, secret = required("MINIO_ACCESS_KEY"), required("MINIO_SECRET_KEY")
-    client = boto3.client(
-        "s3", endpoint_url=endpoint, aws_access_key_id=key, aws_secret_access_key=secret,
+    return boto3.client(
+        "s3", endpoint_url=required("MINIO_ENDPOINT"),
+        aws_access_key_id=required("MINIO_ACCESS_KEY"), aws_secret_access_key=required("MINIO_SECRET_KEY"),
         region_name="us-east-1", config=Config(s3={"addressing_style": "path"}),
     )
-    batch_id = uuid.uuid4().hex
+
+
+def new_prefix(source: str) -> str:
     now = datetime.now(UTC)
-    prefix = (
+    return (
         f"raw/year={now:%Y}/month={now:%m}/day={now:%d}/"
-        f"source={source}/batch={batch_id}/"
+        f"source={source}/batch={uuid.uuid4().hex}/"
     )
-    stats = {"rows": 0, "pages": 0}
-    started = now.isoformat()
-    temp_path = None
-    try:
-        if source == "contratos":
-            base = os.getenv(
-                "CEARA_API_BASE_URL", "https://api-dados-abertos.cearatransparente.ce.gov.br"
-            )
-            rows = api_rows(base, stats, max_pages=max_pages, window=window)
-            origin = {"source": "api_ceara", "mode": "all_history", "max_pages": max_pages}
-            if window is not None:
-                bounds = window_params(window)
-                origin.update(
-                    mode="signature_window",
-                    start=bounds["data_assinatura_inicio"], end=bounds["data_assinatura_fim"],
-                )
-        elif source == "unidades":
-            with tempfile.NamedTemporaryFile(suffix=".csv", delete=False) as tmp:
-                temp_path = Path(tmp.name)
-            origin = {
-                "source": "s3_publico", "object": csv_object,
-                **download_csv(temp_path, object_name=csv_object, expected_sha256=csv_sha256),
-            }
-            rows = csv_rows(temp_path, stats)
-        else:
-            raise ValueError("Fonte deve ser contratos ou unidades")
+
+
+def publish_raw(source, rows, stats, origin, *, prefix=None, verify=None) -> dict:
+    import dlt
+    from dlt.destinations import filesystem
+    from dlt.extract.exceptions import ResourceExtractionError
+    from dlt.pipeline.exceptions import PipelineStepFailed
+
+    with closing(rows):
+        client = dev_client()
+        bucket = "lake-dev"
+        prefix = prefix or new_prefix(source)
+        match = re.fullmatch(
+            rf"raw/year=[0-9]{{4}}/month=[0-9]{{2}}/day=[0-9]{{2}}/source={source}/batch=([0-9a-f]{{32}})/",
+            prefix,
+        )
+        if not match or source not in ("contratos", "unidades"):
+            raise ValueError("Prefixo inválido para a publicação Raw")
+        batch_id = match[1]
+        started = datetime.now(UTC).isoformat()
         destination = filesystem(
             bucket_url=f"s3://{bucket}/{prefix}",
             credentials={
-                "aws_access_key_id": key, "aws_secret_access_key": secret,
-                "endpoint_url": endpoint, "region_name": "us-east-1",
+                "aws_access_key_id": required("MINIO_ACCESS_KEY"),
+                "aws_secret_access_key": required("MINIO_SECRET_KEY"),
+                "endpoint_url": required("MINIO_ENDPOINT"), "region_name": "us-east-1",
             },
             layout="{table_name}/{load_id}.{file_id}.{ext}",
         )
@@ -317,8 +287,7 @@ def run(
         )
         resource = dlt.resource(rows, name="raw_records", write_disposition="append")
         try:
-            with closing(rows):
-                pipeline.run(resource, loader_file_format="parquet")
+            pipeline.run(resource, loader_file_format="parquet")
         except (PipelineStepFailed, ResourceExtractionError) as exc:
             cause = exc.__cause__
             while cause is not None and not isinstance(cause, SourceError):
@@ -342,6 +311,8 @@ def run(
             "files": files, "format": "parquet", "payload_column": "payload_json",
             "code_version": os.getenv("CODE_VERSION", "local"),
         }
+        if verify is not None:
+            verify(manifest)
         manifest_key = f"{prefix}_manifest.json"
         client.put_object(
             Bucket=bucket, Key=manifest_key,
@@ -351,9 +322,48 @@ def run(
         client.head_object(Bucket=bucket, Key=manifest_key)
         return {"bucket": bucket, "prefix": prefix, "batch_id": batch_id,
                 "rows": stats["rows"], "pages": stats["pages"]}
-    finally:
-        if temp_path is not None:
-            temp_path.unlink(missing_ok=True)
+
+
+def run(
+    source: str,
+    *,
+    max_pages: int | None = None,
+    window: tuple[date, date] | None = PILOT_WINDOW,
+    csv_object: str = S3_OBJECT,
+    csv_sha256: str = S3_SHA256,
+) -> dict:
+    if source == "contratos" and window is None and max_pages is None:
+        raise ValueError("Informe um limite de páginas para o histórico integral")
+    max_pages = DEFAULT_MAX_PAGES if max_pages is None else max_pages
+    if max_pages < 1:
+        raise ValueError("max_pages deve ser positivo")
+    stats = {"rows": 0, "pages": 0}
+    if source == "contratos":
+        if window is not None and window[0] > window[1]:
+            raise ValueError("A data inicial deve preceder ou coincidir com a data final")
+        base = os.getenv(
+            "CEARA_API_BASE_URL", "https://api-dados-abertos.cearatransparente.ce.gov.br"
+        )
+        origin = {"source": "api_ceara", "mode": "all_history", "max_pages": max_pages}
+        if window is not None:
+            bounds = window_params(window)
+            origin.update(mode="signature_window", start=bounds["data_assinatura_inicio"],
+                          end=bounds["data_assinatura_fim"])
+        return publish_raw(source, api_rows(base, stats, max_pages=max_pages, window=window), stats, origin)
+    if source != "unidades":
+        raise ValueError("Fonte deve ser contratos ou unidades")
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*\.csv", csv_object):
+        raise ValueError("Informe somente o nome do objeto CSV no bucket público da mentoria")
+    if not re.fullmatch(r"[A-Fa-f0-9]{64}", csv_sha256):
+        raise ValueError("Informe o SHA-256 esperado como 64 dígitos hexadecimais")
+    dev_client()
+    with tempfile.TemporaryDirectory(prefix="raw-unidades-") as folder:
+        path = Path(folder) / "source.csv"
+        origin = {
+            "source": "s3_publico", "object": csv_object,
+            **download_csv(path, object_name=csv_object, expected_sha256=csv_sha256.lower()),
+        }
+        return publish_raw(source, csv_rows(path, stats), stats, origin)
 
 
 def main() -> None:
