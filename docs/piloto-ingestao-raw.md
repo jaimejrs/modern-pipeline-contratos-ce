@@ -77,6 +77,9 @@ de tentativa parcial sem manifesto permanece fora do consumo da Bronze.
 O `report.json` no diretório de estado só é gerado após conciliar todas
 as janelas. Ele associa contagens e manifestos por janela e registra a
 conferência por ID dos contratos e por chave anual do cadastro.
+Para consumir esta carga histórica na Bronze, use as chaves de manifesto
+listadas nesse relatório. Os lotes de piloto no mesmo bucket podem cobrir
+datas presentes no histórico.
 
 Para ensaios, recargas ou incrementais por assinatura, informe as duas
 datas inclusivas em ISO. O extrator as envia em `DD/MM/AAAA`. O limite
