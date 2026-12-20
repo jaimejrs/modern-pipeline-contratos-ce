@@ -37,3 +37,13 @@ models:
           - not_null
   - name: unidades_gestoras_rejeitadas
     description: "Identificadores e motivos de rejeicao do cadastro."
+  - name: orgaos_ano
+    description: "Cadastro com uma linha por órgão e ano."
+    columns:
+      - name: ano
+        data_tests:
+          - not_null
+
+      - name: cod_orgao
+        data_tests:
+          - not_null

@@ -49,8 +49,9 @@ def main():
         def execute(expected_success=True):
             completed = subprocess.run(
                 [sys.executable, str(PROJECT / "scripts/executar_piloto.py")],
-                check=False, cwd=PROJECT, env=environment, capture_output=True, text=True,
+                cwd=PROJECT, env=environment, capture_output=True, text=True,
                 encoding="utf-8", errors="replace",
+                check=False,
             )
             if (completed.returncode == 0) != expected_success:
                 raise AssertionError(completed.stdout[-10000:] + completed.stderr[-3000:])
@@ -65,7 +66,7 @@ def main():
             "descricao_tipo": "CONTRATO", "descricao_situacao": "EM EXECUCAO",
             "descricao_nome_credor": "Fornecedor ficticio",
             "data_assinatura": "2026-11-01", "data_inicio": "0001-01-01",
-            "data_termino": "2027-11-01", "valor_contrato": "100.00",
+            "data_termino": "", "valor_contrato": "100.00",
             "updated_at": "2026-11-01 10:00:00",
         }
         unit = {
@@ -73,15 +74,36 @@ def main():
             "codigoorgao": "00000001", "titulo": "Unidade ficticia",
         }
         # IDs tecnicos distintos; mesmo conteudo de negocio: apenas uma UG anual.
-        write_csv(units, UNIT_FIELDS, [unit, {**unit, "id": "2"}], ",")
+        prior_unit = {**unit, "id": "3", "ano": "2025",
+                      "codigoorgao": "00000002", "titulo": "Unidade anterior ficticia"}
+        write_csv(units, UNIT_FIELDS, [unit, {**unit, "id": "2"}, prior_unit], ",")
         write_csv(contracts, CONTRACT_FIELDS, [contract], ";")
         execute()
         assert query("select isn_sic,cod_orgao,cast(valor_contrato as varchar),"
                      "data_inicio,alerta_data_sentinela from main_silver.contratos_correntes") == [
                          ("000123", "00000001", "100.00", None, True)]
-        assert query("select count(*) from main_silver.unidades_gestoras_ano") == [(1,)]
+        assert query("select count(*) from main_silver.unidades_gestoras_ano") == [(2,)]
+        assert query(
+            "select ano_referencia, nome_gestora, orgao_cadastro, gestora_encontrada, "
+            "orgao_encontrado from main_silver.contratos_associados"
+        ) == [(2026, "Unidade ficticia", "00000001", True, True)]
         execute()
         assert query("select count(*) from main_silver_historico.snap_contratos") == [(1,)]
+
+        # O ano 0001 inteiro significa ausencia. Representacoes diferentes
+        # nao devem abrir outra versao quando o conteudo normalizado nao muda.
+        contract.update(
+            data_inicio="0001-12-31", data_termino="0001-05-20",
+            data_termino_original="0001-12-31", data_rescisao="0001-03-15",
+        )
+        write_csv(contracts, CONTRACT_FIELDS, [contract], ";")
+        execute()
+        assert query(
+            "select data_inicio, data_termino, data_termino_original, data_rescisao, "
+            "alerta_data_sentinela, motivo_rejeicao from main_silver.stg_contratos"
+        ) == [(None, None, None, None, True, None)]
+        assert query("select count(*) from main_silver_historico.snap_contratos") == [(1,)]
+        print("OK: outras datas do ano 0001 viram NULL com alerta, sem nova versao.")
 
         # Mudanca apenas em ID e timestamp de origem nao abre uma versao.
         contract.update(id="9", updated_at="2026-11-02 10:00:00")
@@ -89,30 +111,54 @@ def main():
         execute()
         assert query("select count(*) from main_silver_historico.snap_contratos") == [(1,)]
 
-        contract.update(valor_contrato="120.00", descricao_situacao="PRORROGADO")
+        contract.update(
+            valor_contrato="120.00", descricao_situacao="PRORROGADO",
+            data_inicio="2026-11-15", data_termino="2027-11-01",
+            data_termino_original="", data_rescisao="",
+        )
         write_csv(contracts, CONTRACT_FIELDS, [contract], ";")
         execute()
         assert query("select cast(valor_contrato as varchar),dbt_valid_to is null "
                      "from main_silver_historico.snap_contratos order by dbt_valid_from") == [
                          ("100.00", False), ("120.00", True)]
+        assert query(
+            "select cast(data_inicio as varchar), cast(data_termino as varchar), "
+            "data_termino_original, data_rescisao, alerta_data_sentinela "
+            "from main_silver.stg_contratos"
+        ) == [("2026-11-15", "2027-11-01", None, None, False)]
         execute()
         assert query("select count(*) from main_silver_historico.snap_contratos") == [(2,)]
 
         # Nova posicao parcial nao significa exclusao do instrumento ausente.
-        other = {**contract, "id": "2", "isn_sic": "000456"}
+        other = {**contract, "id": "2", "isn_sic": "000456", "cod_orgao": "00000099"}
         write_csv(contracts, CONTRACT_FIELDS, [other], ";")
         execute()
         assert query("select count(*) from main_silver.contratos_correntes") == [(2,)]
+        assert query(
+            "select count(*), sum(valor_contrato), count(*) filter (where not orgao_encontrado) "
+            "from main_silver.contratos_associados"
+        ) == [(2, 240, 1)]
+        assert query(
+            "select cod_orgao, orgao_cadastro, gestora_encontrada, orgao_encontrado "
+            "from main_silver.contratos_associados where isn_sic = '000456'"
+        ) == [("00000099", None, True, False)]
+        print("OK: associacao anual sem multiplicacao e orfao preservado.")
 
         # Entrada invalida bloqueia o fluxo antes do snapshot.
         for field, value, reason in [
             ("valor_contrato", "120.001", "valor_formato_ou_precisao_invalida"),
             ("data_assinatura", "data-invalida", "assinatura_ausente_ou_invalida"),
+            ("data_assinatura", "0001-12-31", "assinatura_ausente_ou_invalida"),
+            ("data_inicio", "2026-02-30", "data_opcional_invalida"),
             ("isn_sic", "", "isn_ausente"),
         ]:
             write_csv(contracts, CONTRACT_FIELDS, [{**contract, field: value}], ";")
             execute(expected_success=False)
             assert query("select motivo_rejeicao from main_silver.contratos_rejeitados") == [(reason,)]
+            if field == "data_inicio":
+                assert query(
+                    "select data_inicio, alerta_data_sentinela from main_silver.stg_contratos"
+                ) == [(None, False)]
             assert query("select count(*) from main_silver_historico.snap_contratos") == [(3,)]
 
         write_csv(contracts, CONTRACT_FIELDS, [contract, contract], ";")

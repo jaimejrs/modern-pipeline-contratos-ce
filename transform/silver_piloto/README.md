@@ -1,130 +1,279 @@
-# Silver piloto: CSV, dbt, DuckDB e SCD2
+# Silver piloto — dbt, DuckDB e SCD2
 
-Este piloto continua o primeiro exercicio local de Renan. A entrada sao os dois CSVs ja existentes. O resultado fica em **silver_piloto_v2.duckdb**, um novo arquivo DuckDB [banco de dados local que executa SQL]. O projeto anterior, seu banco e a Gold existente permanecem no local original.
+Prova de conceito da transformação Silver do projeto Conecta BI. A entrada
+deste piloto são dois arquivos CSV (instrumentos e unidades gestoras); o
+estado de trabalho e os resultados ficam em um banco DuckDB isolado. Não
+escreve nas tabelas oficiais do MinIO e não publica a Gold.
 
-Esta continuacao fica em `transform/silver_piloto/`, a partir da raiz do repositorio.
+O ambiente de referência para execução é o **Linux/Ubuntu do servidor de
+desenvolvimento**, conforme a documentação de infraestrutura do projeto.
+O piloto foi validado em Windows com os CSVs de estudo; a instalação e a
+execução em Linux ainda devem ser verificadas no ambiente de desenvolvimento.
 
-## Entenda o que acontece
+## 1. Arquitetura e limites
 
-O dbt [ferramenta que organiza e executa transformacoes SQL e suas verificacoes] executa modelos [consultas SQL salvas em arquivos]. DuckDB processa essas consultas e guarda as tabelas.
-
-| Etapa | Objeto criado | O que significa |
+| Aspecto | Piloto implementado | Arquitetura oficial prevista |
 | --- | --- | --- |
-| Ler e tipar contratos | `main_silver.stg_contratos` | Staging [preparacao da entrada]. Uma tabela guarda os campos selecionados do CSV para esta execucao. |
-| Identificar rejeicoes | `main_silver.contratos_rejeitados` | Quarentena [identificadores e motivos de registros que precisam de tratamento]. |
-| Preparar historico | `main_silver.contratos_para_snapshot` | Consulta com registros aceitos. Os testes verificam chave unica e qualidade antes de avancar. |
-| Guardar versoes | `main_silver_historico.snap_contratos` | Snapshot SCD2 [tabela que encerra a versao anterior e guarda uma nova quando atributos acompanhados mudam]. |
-| Consultar ultima versao | `main_silver.contratos_correntes` | View [consulta salva] que seleciona apenas versoes com fim aberto. |
-| Preparar cadastro | `main_silver.unidades_gestoras_ano` | Uma linha por ano e codigo da gestora; duplicatas identicas sao consolidadas. |
+| Entrada | CSVs de teste preservados | Bronze Delta no MinIO |
+| Transformação | dbt + DuckDB | dbt + DuckDB |
+| Histórico | Snapshot SCD2 em DuckDB persistente | Estado persistente do snapshot e publicação Silver em Delta via delta-rs |
+| Orquestração [coordenação das etapas] | Script Python manual | Airflow com controle de lotes e retomada |
+| Saída | Views e tabelas DuckDB de desenvolvimento | Entidades Silver Delta e consumo da Gold validada |
 
-Os schemas [agrupamentos de tabelas no banco] recebem o prefixo `main_` da configuracao de desenvolvimento do dbt.
+A integração com Bronze/MinIO, a publicação Delta e a execução pelo Airflow
+não estão implementadas por este subprojeto. Não usar o bucket de produção
+nem presumir que a configuração do snapshot escreva diretamente em Delta.
+Consultar [DEC-DELTA-01](<../../vault/05 Decisões e evidências/DEC-DELTA-01 - Persistência Delta e publicação da Gold.md>)
+e o [guia de infraestrutura](<../../vault/90 Fontes/Originais/infraestrutura_colaborativa_e_dataops.md>).
 
-O nome `contratos_correntes` foi mantido para facilitar a continuidade. Essa consulta inclui **todos os tipos de instrumento** observados, inclusive despesas. A regra de elegibilidade [quais tipos entram nas medidas contratuais] sera aplicada depois de escolher uma versao por ISN. O total de instrumentos nao equivale ao total de contratos elegiveis.
+A decisão DEC-DELTA-01 registra Raw em Parquet imutável e Bronze,
+Silver e Gold em Delta Lake. Uma Delta Table é composta por arquivos
+Parquet e um log transacional (`_delta_log`); ler indiscriminadamente
+os Parquets internos pode incluir arquivos substituídos, gerando dupla
+contagem. A leitura deve respeitar a versão da tabela Delta.
 
-## O que abre uma versao SCD2
+As tabelas Silver persistidas previstas são instrumentos, histórico por
+versão, unidades gestoras por ano, órgãos por ano, fornecedores e
+quarentena por ocorrência. Views intermediárias não exigem raízes
+próprias no MinIO. A correspondência entre os modelos do piloto e esses
+objetos está em [MODELO_LOGICO.md](MODELO_LOGICO.md). Os prefixos físicos
+definitivos e o conector do BI seguem em aberto (Q-06 e Q-07).
+Os metadados de origem previstos na Bronze são `_loaded_at`,
+`_source_file`, `_batch_id` e `_record_hash`. A integração deverá
+confirmar o contrato efetivo com Engenharia no servidor. O alinhamento
+foi encerrado no escopo do piloto por DA - Renan em 20/12/2026; não
+implementar controle paralelo de lotes. O piloto não comprova que os
+metadados da Bronze estejam operacionais nem a rastreabilidade completa.
 
-A chave de negocio [identificador que reconhece o mesmo instrumento entre cargas] e `isn_sic`, preservada como texto. A lista `check_cols` [campos comparados para detectar mudancas] fica em `snapshots/snap_contratos.yml`.
+## 2. Modelos e linhagem
 
-A comparacao acompanha numero, codigos, identidade e nome do fornecedor, tipo, situacao, modalidade, objeto, datas contratuais e valor. ID tecnico e `updated_at` [data de atualizacao informada pela origem] ficam fora da comparacao. Uma mudanca apenas nesses metadados [informacoes sobre o registro] nao abre versao. Os metadados armazenados no snapshot continuam ligados a observacao que abriu aquela versao; nao representam necessariamente a ultima leitura do CSV.
+O dbt [ferramenta de transformação e testes] organiza os modelos SQL;
+o DuckDB [motor de processamento SQL] executa e armazena os resultados.
 
-Exemplo **ficticio**:
+| Etapa | Objeto | Responsabilidade |
+| --- | --- | --- |
+| Entrada | `main_silver.stg_contratos` | Tabela tipada do lote |
+| Qualidade | `main_silver.contratos_rejeitados` | View dos identificadores e motivos de rejeição |
+| Qualidade | `main_silver.contratos_sem_chave` | View de registros sem ISN |
+| Entrada aceita | `main_silver.contratos_para_snapshot` | Uma linha aceita por ISN |
+| Cadastro | `main_silver.stg_unidades_gestoras` | Tabela tipada do cadastro |
+| Qualidade cadastral | `main_silver.unidades_gestoras_rejeitadas` | View de rejeições do cadastro |
+| Cadastro anual | `main_silver.unidades_gestoras_ano` | Uma linha por ano e código da gestora |
+| Cadastro anual | `main_silver.orgaos_ano` | Uma linha por ano e código do órgão |
+| Histórico | `main_silver_historico.snap_contratos` | Uma linha por versão observada |
+| Posição corrente | `main_silver.contratos_correntes` | Uma versão aberta por ISN |
+| Enriquecimento | `main_silver.contratos_associados` | Posição corrente associada aos cadastros anuais |
 
-| ISN | Valor | Inicio da observacao | Fim da observacao | Corrente? |
+O prefixo `main_` resulta da configuração de schemas [agrupamentos
+lógicos de objetos no banco] do perfil de desenvolvimento.
+As associações de órgão e gestora são independentes, por código textual
+e ano da assinatura. O LEFT JOIN [junção que preserva as linhas da
+esquerda] mantém instrumentos sem correspondência; não substitui o órgão
+informado pelo órgão da gestora. Instrumentos válidos sem correspondência
+são órfãos de órgão, identificados por `orgao_encontrado = false`. Não são
+rejeitados por essa condição; preservam chave e valor. Na futura Gold,
+receberão `sk_orgao = -1` (Órgão Não Encontrado), conforme IND-06.
+
+O modelo completo, incluindo granularidade [o que cada linha representa],
+chaves, relacionamentos e lacunas, está em [MODELO_LOGICO.md](MODELO_LOGICO.md).
+
+Os modelos correntes preservam todos os tipos de instrumento aceitos.
+A seleção de elegíveis para a Gold ocorre depois da seleção da versão;
+a população de contratação não corresponde automaticamente ao total da Silver.
+Para o piloto, DA - Renan definiu em 20/12/2026 a inclusão de CONTRATO,
+CONTRATO DE RATEIO e CONTRATO.SUBVENCAO. As duas categorias de despesa sem
+contrato permanecem na Silver, mas fora desse recorte analítico. A seleção
+foi conferida em SQL, sem implementação da Gold ou aprovação coletiva
+registrada para produção. O mapeamento dos seis indicadores para o PBIP
+do PR #21 está em [MODELO_LOGICO.md, seção 7.1](MODELO_LOGICO.md#71-mapeamento-dos-indicadores-para-o-pbip-integrado).
+
+## 3. Executar o piloto em Linux/Ubuntu
+
+### Pré-requisitos
+
+- Repositório já clonado no ambiente de desenvolvimento individual.
+- Python 3 com suporte a `venv` e `pip`. O ambiente validado localmente
+  usou Python 3.13.5; conferir a compatibilidade das versões no servidor.
+- Dois CSVs de teste autorizados, legíveis e fora do Git.
+- Espaço para o banco de trabalho e acesso de instalação às dependências.
+  Caso falte algum requisito do sistema, solicitar suporte à Engenharia.
+
+Não é necessário acesso ao MinIO ou ao Airflow para o ensaio CSV.
+Não usar ambiente de produção para testes manuais.
+
+### Preparar ambiente isolado
+
+A partir da raiz do repositório, no terminal Bash [shell do Linux]:
+
+```bash
+cd transform/silver_piloto
+
+python3 --version
+python3 -m venv .venv
+source .venv/bin/activate
+
+python -m pip install -r requirements-piloto.txt
+python -m pip check
+dbt --version
+```
+
+O ambiente virtual [diretório com Python e dependências isolados] é criado
+em cada ambiente e não acompanha o Git. O arquivo de requisitos define
+as versões observadas no teste local, não uma atualização automática.
+A criação acima não depende de uma pasta .venv preexistente.
+
+### Configurar as entradas e o banco
+
+Ainda em `transform/silver_piloto/`, substitua os dois caminhos de exemplo
+pelos caminhos dos arquivos de teste acessíveis ao seu usuário Linux.
+Escolha um banco de desenvolvimento próprio, separado do estado oficial.
+
+```bash
+export DBT_CONTRATOS_CSV="/caminho/para/contratos.csv"
+export DBT_GESTORAS_CSV="/caminho/para/unidades_gestoras.csv"
+export DBT_DUCKDB_PATH="$PWD/silver_piloto_validacao.duckdb"
+
+python -c 'import os; from pathlib import Path; assert all(Path(os.environ[k]).is_file() for k in ("DBT_CONTRATOS_CSV", "DBT_GESTORAS_CSV")), "Confira os caminhos dos CSVs"'
+```
+
+As variáveis de ambiente [configurações fornecidas ao processo] permitem
+usar caminhos distintos sem alterar código. O banco escolhido deve
+persistir entre execuções se o objetivo for acompanhar versões SCD2.
+Não apagar nem substituir o estado de um histórico que se deseja preservar.
+Não versionar CSVs, bancos, logs, target ou .venv; não publicar dados pessoais.
+
+O piloto aceita instrumentos separados por ponto e vírgula e gestoras
+separadas por vírgula, com os cabeçalhos usados nos modelos de staging.
+
+### Executar e validar
+
+```bash
+python scripts/executar_piloto.py
+```
+
+Esse script executa, em sequência:
+
+1. `dbt build --select path:models/silver --profiles-dir .`: entrada,
+   cadastros e testes de qualidade antes do histórico.
+2. `dbt snapshot --select snap_contratos --profiles-dir .`: processamento SCD2.
+3. `dbt test --select snap_contratos --profiles-dir .`: testes do histórico.
+4. `dbt build --select path:models/consumo --profiles-dir .`: posição corrente,
+   associações e testes de reconciliação.
+
+Se uma etapa falhar, o script encerra. Não executar snapshot isoladamente
+depois de falhas de qualidade. Processar um lote por vez e fechar outras
+conexões que escrevam no mesmo DuckDB. Processar lotes em ordem observada;
+não usar reprocessamento antigo isolado para substituir o estado mais recente.
+
+Com os modelos atuais, espera-se a execução de 10 modelos, 19 testes
+e 1 snapshot; conferir os resultados, e não apenas a mensagem final
+do script.
+
+### Consultar a saída
+
+A consulta abaixo abre o banco em modo somente leitura:
+
+```bash
+python -c 'import os, duckdb; c=duckdb.connect(os.environ["DBT_DUCKDB_PATH"], read_only=True); c.sql("select count(*) as instrumentos, sum(valor_contrato) as valor_total, count(*) filter (where gestora_encontrada) as com_gestora, count(*) filter (where orgao_encontrado) as com_orgao from main_silver.contratos_associados").show()'
+```
+
+As consultas adicionais estão em
+[consultas_aprendizado.sql](consultas_aprendizado.sql). Nunca publicar
+CPFs/CNPJs brutos, nomes pessoais ou registros completos em logs ou evidências.
+
+### Ensaio sintético e verificações de código
+
+```bash
+python scripts/verificar_scd2.py
+```
+
+O ensaio cria CSVs e banco fictícios temporários em `target/`. Verifica
+carga inicial, repetição, mudanças de negócio e metadados, datas
+sentinela, ausência parcial, duplicatas, bloqueios de qualidade, associação anual em dois exercícios e
+preservação do órfão sem alterar o banco escolhido no passo anterior.
+
+Para verificar os dois apontamentos Ruff da revisão do PR #22:
+
+```bash
+python -m pip install ruff==0.17.8
+python -m ruff check scripts/verificar_scd2.py --select I001,PLW1510
+```
+
+Ruff [verificador estático de código Python] é uma ferramenta de
+desenvolvimento, não uma dependência de execução do pipeline. A versão
+acima foi usada na validação local.
+
+Ao encerrar a sessão de trabalho, use `deactivate` para sair do ambiente
+virtual; em outro terminal será necessário ativá-lo novamente e configurar
+as variáveis de ambiente.
+
+## 4. Regras de qualidade e SCD2
+
+- ISN e códigos ficam como texto, preservando zeros iniciais. Formatos
+  divergentes de órgão/gestora em instrumentos são sinalizados, sem
+  completar códigos por suposição.
+- Valor contratado é DECIMAL(18,2), sem arredondamento silencioso, sem
+  imputação de zero; não representa valor pago.
+- Datas opcionais com ano 0001 viram NULL [ausência de valor] com alerta;
+  assinatura obrigatória sentinela e datas opcionais impossíveis preenchidas
+  provocam rejeição.
+- ISN, assinatura ou valor inválido, ISN repetido e conflitos cadastrais
+  bloqueiam o fluxo antes do snapshot. Duplicatas cadastrais idênticas
+  são consolidadas.
+- O snapshot usa `unique_key: isn_sic`, `strategy: check` e os 17
+  atributos de negócio de `snapshots/snap_contratos.yml`. Alterações
+  apenas técnicas não abrem nova versão.
+- `dbt_scd_id` identifica a versão; `dbt_valid_from` e
+  `dbt_valid_to` definem o intervalo técnico [início, fim), em UTC.
+  Fim nulo indica versão aberta. A validade SCD2 não é a vigência contratual.
+- Para o corte técnico T, selecionar início <= T e (fim nulo ou T < fim).
+  `hard_deletes: ignore` mantém instrumentos ausentes em lotes parciais.
+- Repetir dados de negócio idênticos não deve abrir outra versão.
+  O histórico não recupera mudanças ocorridas entre capturas não realizadas.
+- As associações são verificadas quanto a chaves únicas, campos obrigatórios
+  e reconciliação dos pares (ISN, valor). Não rejeitar instrumentos apenas
+  por ausência de órgão, nem confundir a cobertura com a população Gold.
+
+Exemplo fictício:
+
+| ISN | Valor | Início observado | Fim observado | Corrente |
 | --- | ---: | --- | --- | --- |
-| 000123 | 100,00 | 15/12 as 10h | 15/12 as 11h | Nao |
-| 000123 | 120,00 | 15/12 as 11h | NULL [sem fim registrado] | Sim |
+| 000123 | 100,00 | 15/12 10h | 15/12 11h | Não |
+| 000123 | 120,00 | 15/12 11h | NULL | Sim |
 
-- `dbt_scd_id`: identificador de cada versao.
-- `dbt_valid_from`: instante em que o dbt abriu a versao.
-- `dbt_valid_to`: instante de encerramento; NULL indica versao corrente.
+A alteração de transformações ou colunas monitoradas pode exigir migração
+controlada do estado anterior; não assumir que qualquer banco legado
+possa ser reutilizado sem avaliação.
 
-Esses instantes tecnicos usam UTC [referencia mundial de horario] pela configuracao do banco. Sao observacoes do processamento, diferentes de assinatura e vigencia contratual. Uma captura feita hoje de um contrato antigo inicia o historico observado hoje. A estrategia `check` [comparacao dos valores escolhidos] nao recupera mudancas que ocorreram entre duas capturas.
+## 5. Evidências e próximos passos
 
-Para consultar uma posicao conhecida no instante T, usar inicio <= T e (fim ausente ou T < fim). O limite final e exclusivo [a versao antiga deixa de valer exatamente quando a nova comeca].
+Na validação local em 20/12/2026, 19 testes dbt, 10 modelos e 1 snapshot
+foram executados com sucesso; o ensaio sintético e as duas regras Ruff
+da revisão também passaram. No recorte CSV: 2.750 instrumentos correntes,
+R$ 745.880.773,83 de valor contratado de todos os tipos, 2.750 versões
+abertas, 5.023 chaves anuais de gestora, 670 chaves anuais de órgão,
+2.750 gestoras encontradas e 1.609 órgãos encontrados. Não houve
+multiplicação dos instrumentos ou valores durante a associação.
+Esses números são evidências do recorte, não valores fixos de aceitação
+para outros lotes nem valores da futura fato elegível. Na seleção dos
+três tipos elegíveis, a consulta retornou 2.718 instrumentos,
+R$ 744.909.697,99 e 1.140 órfãos de órgão (R$ 78.007.149,34),
+sem perda desses valores no agrupamento.
 
-Uma entrada identica nao cria outra versao: isso e idempotencia [repetir a mesma operacao preserva o resultado]. A ausencia de um instrumento em um CSV parcial nao comprova exclusao; `hard_deletes: ignore` preserva sua versao corrente.
+Permanecem pendentes:
 
-## Regras de tratamento deste piloto
+- Verificar no servidor os metadados da Bronze, a rastreabilidade de
+  observações/lotes e a integração; não implementar controle duplicado.
+- Semântica dos códigos e rótulos oficiais dos órgãos (Q-03), identidade
+  de fornecedores e validação coletiva da população elegível da Gold.
+- Validação entre lotes reais e execução em Linux; o cenário sintético
+  com dois exercícios e órgão órfão passou localmente.
+- Leitura Bronze Delta, persistência Silver via delta-rs, retomada após
+  falha e orquestração Airflow no ambiente autorizado.
+- Publicação e reconciliação da Gold; instrumentos elegíveis sem órgão
+  deverão ser preservados com `sk_orgao = -1` conforme o desenho oficial.
 
-- Codigos, documentos e ISN permanecem texto, com zeros iniciais. Nao completar ou truncar codigos por suposicao. O formato de orgao/gestora recebe alerta quando diverge de oito/seis digitos; ausencia de orgao nao elimina o instrumento.
-- Campos vazios recebem NULL [ausencia de valor]. Numero de contrato e datas opcionais podem estar ausentes.
-- Valor contratado usa DECIMAL(18,2) [numero exato com ate 18 digitos, sendo dois decimais]. Neste CSV, o formato aceito usa ponto decimal e ate duas casas. Formatos diferentes ou excesso de casas bloqueiam o historico para evitar arredondamento silencioso. Nao substituir falha por zero.
-- Datas opcionais com ano 0001 viram ausencia sinalizada em `alerta_data_sentinela`. Outras datas opcionais preenchidas e impossiveis de converter geram rejeicao.
-- ISN ausente, assinatura ausente/invalida ou valor invalido geram rejeicao. A consulta registra o primeiro motivo impeditivo; uma nova execucao pode revelar outro depois da correcao.
-- Qualquer rejeicao bloqueia o fluxo antes do snapshot. ISN repetido tambem bloqueia, inclusive se as linhas forem iguais. Investigar o conflito antes de escolher uma linha.
-- No cadastro, duplicatas com os mesmos atributos de negocio viram uma linha. Atributos divergentes para (ano,codigo) bloqueiam o fluxo. O piloto exige ano de quatro digitos, entre 1900 e 9999.
-- As tabelas de staging [entrada preparada] congelam a leitura ate a proxima execucao. Os CSVs originais devem ser preservados.
-- Documentos e nomes de fornecedores ficam apenas no banco local restrito. Os exemplos e consultas de aprendizado usam agregados [resumos] e dados ficticios.
-
-## Executar no PowerShell
-
-Para aproveitar o ambiente virtual [pasta com Python e pacotes isolados] em `transform/.venv`, execute a partir da raiz do repositorio. Substitua os caminhos de exemplo pelos caminhos dos seus CSVs locais:
-
-```powershell
-Set-Location 'transform/silver_piloto'
-$pythonPiloto = (Resolve-Path '../.venv/Scripts/python.exe').Path
-
-$env:DBT_CONTRATOS_CSV = 'C:/dados/contratos_novembro_2026.csv'
-$env:DBT_GESTORAS_CSV = 'C:/dados/unidade_gestora_202612050722.csv'
-$env:DBT_DUCKDB_PATH = (Join-Path (Get-Location) 'silver_piloto_v2.duckdb')
-& $pythonPiloto scripts/executar_piloto.py
-```
-
-O script executa, em sequencia:
-
-1. `dbt build --select path:models/silver --profiles-dir .`: cria a entrada e executa suas verificacoes.
-2. `dbt snapshot --select snap_contratos --profiles-dir .`: abre/encerra versoes.
-3. `dbt test --select snap_contratos --profiles-dir .`: verifica identificadores de versao e intervalos.
-4. `dbt build --select path:models/consumo --profiles-dir .`: cria a consulta corrente e verifica uma linha por ISN.
-
-Se uma etapa falhar, o script encerra. Nao executar snapshot isoladamente depois de um erro na entrada: o comando sozinho nao verifica a qualidade. Fechar outras conexoes de escrita ao DuckDB e executar um lote de cada vez.
-
-Se ainda nao existir o ambiente virtual, execute os comandos abaixo a partir de `transform/silver_piloto/`. Depois configure as variaveis de ambiente e execute o script conforme acima.
-
-```powershell
-python -m venv ../.venv
-$pythonPiloto = (Resolve-Path '../.venv/Scripts/python.exe').Path
-& $pythonPiloto -m pip install -r requirements-piloto.txt
-```
-
-O pip [instalador de pacotes Python] usa as versoes do ambiente observado, nao uma recomendacao de atualizacao.
-
-## Consultar o resultado
-
-Depois de executar o piloto, esta consulta retorna apenas resumos:
-
-```powershell
-& $pythonPiloto -c "import duckdb; c=duckdb.connect('silver_piloto_v2.duckdb',read_only=True); print(c.sql('select count(*) as instrumentos, sum(valor_contrato) as valor_instrumentos from main_silver.contratos_correntes').fetchall())"
-```
-
-Abra `consultas_aprendizado.sql` para seguir seis consultas explicadas. Se usar um editor SQL, conecte ao banco DuckDB desta pasta.
-
-Para estudar os arquivos, leia primeiro `models/silver/stg_contratos.sql`, depois `contratos_para_snapshot.sql`, depois `snapshots/snap_contratos.yml` e por ultimo `models/consumo/contratos_correntes.sql`.
-
-`ref('nome')` [referencia a outro modelo do dbt] informa qual objeto usar e sua dependencia [qual etapa precisa existir antes]. `trim` remove espacos das pontas; `nullif` transforma o texto vazio em ausencia; `try_cast` tenta converter o tipo e devolve NULL se falhar. As regras de rejeicao tornam essas falhas visiveis.
-
-## Conferir a SCD2 com dados ficticios
-
-```powershell
-& $pythonPiloto scripts/verificar_scd2.py
-```
-
-O ensaio cria CSVs e banco temporarios em `target/`, sem alterar o banco do piloto nem os CSVs originais. Confere carga inicial, repeticao, mudanca so de metadados, alteracao de valor/situacao, ausencia parcial, zeros, datas, duplicatas identicas e bloqueio de entradas invalidas/conflitos.
-
-## Resultado desta continuacao
-
-Na execucao local de 15/12/2026, a entrada, o historico corrente e a consulta corrente mantiveram **2.750 instrumentos** e **R$ 745.880.773,83**, considerando todos os tipos. O cadastro ficou com **5.023 pares anuais**. Nao houve rejeicoes ou alertas de formato/data sentinela nesse lote. As 13 verificacoes dbt passaram.
-
-Esses resultados comprovam o recorte do CSV e o banco local. O ensaio sintetico complementa o teste de mudancas; nao comprova alteracoes reais entre capturas da API.
-
-## Proxima parte da Silver
-
-A associacao anual [ligacao entre instrumento e cadastro pelo periodo correto] depende da regra de ano e das divergencias ja registradas em Q-03. O desenho DEC-MOD-01 propoe associacoes independentes de orgao e gestora. Esta continuacao prepara o cadastro anual e o historico antes dessa associacao.
-
-Tambem ficam para etapas seguintes a identidade validada de fornecedores, o enriquecimento [acrescimo dos atributos cadastrais], a selecao de instrumentos elegiveis e a integracao com a Gold existente. O historico contratual e criado antes do enriquecimento, para que uma correcao de nome no cadastro nao pareca uma mudanca no contrato.
-
-Na arquitetura final, a entrada sera substituida pela Bronze no MinIO [armazenamento de objetos]. A publicacao Silver em Delta Lake [formato de tabelas com registro transacional] e sua retomada dependem dos ensaios de DEC-DELTA-01. O arquivo DuckDB deste piloto e um estado de trabalho local.
-
-A lista de campos comparados mudou em relacao ao exercicio anterior. Por isso, este piloto usa banco novo. Reutilizar o historico anterior exige migracao [adaptacao controlada dos dados e estrutura], pois alteracoes nas transformacoes podem parecer mudancas de negocio.
-
-Fontes do projeto: DEC-MOD-01, DEC-DELTA-01, US-10, US-11 e Q-03 no vault [pasta de documentacao do projeto]. Referencias tecnicas: [snapshots dbt](https://docs.getdbt.com/docs/build/snapshots) e [conversoes DuckDB](https://duckdb.org/docs/stable/sql/expressions/cast).
+Referências: DEC-MOD-01, DEC-DELTA-01, Q-03, US-10 e US-11 no vault;
+[modelo lógico](MODELO_LOGICO.md). Referências técnicas complementares:
+[dbt snapshots](https://docs.getdbt.com/docs/build/snapshots) e
+[conversões DuckDB](https://duckdb.org/docs/stable/sql/expressions/cast).

@@ -32,11 +32,17 @@ with origem as (
 ), tipados as (
     select
         *,
-        nullif(try_cast(assinatura_texto as date), date '0001-01-01') as data_assinatura,
-        nullif(try_cast(inicio_texto as date), date '0001-01-01') as data_inicio,
-        nullif(try_cast(termino_texto as date), date '0001-01-01') as data_termino,
-        nullif(try_cast(termino_original_texto as date), date '0001-01-01') as data_termino_original,
-        nullif(try_cast(rescisao_texto as date), date '0001-01-01') as data_rescisao,
+        -- Qualquer data convertida do ano 0001 representa ausencia, nao vigencia.
+        case when year(try_cast(assinatura_texto as date)) = 1
+            then null else try_cast(assinatura_texto as date) end as data_assinatura,
+        case when year(try_cast(inicio_texto as date)) = 1
+            then null else try_cast(inicio_texto as date) end as data_inicio,
+        case when year(try_cast(termino_texto as date)) = 1
+            then null else try_cast(termino_texto as date) end as data_termino,
+        case when year(try_cast(termino_original_texto as date)) = 1
+            then null else try_cast(termino_original_texto as date) end as data_termino_original,
+        case when year(try_cast(rescisao_texto as date)) = 1
+            then null else try_cast(rescisao_texto as date) end as data_rescisao,
         try_cast(valor_texto as decimal(18, 2)) as valor_contrato
     from limpos
 )
@@ -56,10 +62,10 @@ select
             or (rescisao_texto is not null and try_cast(rescisao_texto as date) is null)
             then 'data_opcional_invalida'
     end as motivo_rejeicao,
-    coalesce(try_cast(inicio_texto as date) = date '0001-01-01', false)
-        or coalesce(try_cast(termino_texto as date) = date '0001-01-01', false)
-        or coalesce(try_cast(termino_original_texto as date) = date '0001-01-01', false)
-        or coalesce(try_cast(rescisao_texto as date) = date '0001-01-01', false)
+    coalesce(year(try_cast(inicio_texto as date)) = 1, false)
+        or coalesce(year(try_cast(termino_texto as date)) = 1, false)
+        or coalesce(year(try_cast(termino_original_texto as date)) = 1, false)
+        or coalesce(year(try_cast(rescisao_texto as date)) = 1, false)
         as alerta_data_sentinela,
     (cod_gestora is not null and not regexp_full_match(cod_gestora, '[0-9]{6}'))
         or (cod_orgao is not null and not regexp_full_match(cod_orgao, '[0-9]{8}'))

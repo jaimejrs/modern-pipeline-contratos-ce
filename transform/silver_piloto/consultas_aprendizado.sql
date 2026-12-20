@@ -1,4 +1,4 @@
--- Execute no DuckDB conectado ao arquivo silver_piloto_v2.duckdb.
+-- Execute no DuckDB configurado por DBT_DUCKDB_PATH (somente leitura).
 -- Consultas agregadas [resumos], sem documentos ou nomes de pessoas.
 
 -- 1. Entrada: cada ISN deve aparecer uma vez.
@@ -32,3 +32,24 @@ select ano, codigo, count(*) as quantidade
 from main_silver.unidades_gestoras_ano
 group by ano, codigo
 having count(*) > 1;
+
+-- 7. Datas sentinela: verificar o lote mais recente no staging [entrada tratada].
+-- Alertas podem existir sem rejeicao; nenhum ano 0001 deve restar.
+select count(*) filter (where alerta_data_sentinela) as instrumentos_com_alerta,
+       count(*) filter (where year(data_assinatura) = 1
+                        or year(data_inicio) = 1
+                        or year(data_termino) = 1
+                        or year(data_termino_original) = 1
+                        or year(data_rescisao) = 1) as datas_0001_restantes,
+       count(*) filter (where motivo_rejeicao is not null) as instrumentos_rejeitados
+from main_silver.stg_contratos;
+
+
+-- 8. Populacao analitica do piloto: preservar os orfaos nos totais.
+select count(*) as linhas,
+       count(distinct isn_sic) as instrumentos,
+       sum(valor_contrato) as valor_total,
+       count(*) filter (where not orgao_encontrado) as orfaos,
+       sum(valor_contrato) filter (where not orgao_encontrado) as valor_orfaos
+from main_silver.contratos_associados
+where descricao_tipo in ('CONTRATO', 'CONTRATO DE RATEIO', 'CONTRATO.SUBVENCAO');

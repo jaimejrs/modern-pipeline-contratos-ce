@@ -7,3 +7,11 @@ models:
         data_tests:
           - not_null
           - unique
+  - name: contratos_associados
+    description: "Instrumentos correntes associados ao cadastro anual."
+    columns:
+      - name: isn_sic
+        description: "Identificador de negócio do instrumento."
+        data_tests:
+          - not_null
+          - unique
