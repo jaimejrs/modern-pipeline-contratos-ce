@@ -1,4 +1,4 @@
 -- Visão de qualidade. Nenhuma linha sem ISN é descartada silenciosamente.
-select *
+select *  -- noqa: AM04
 from {{ ref('stg_contratos') }}
 where isn_sic is null

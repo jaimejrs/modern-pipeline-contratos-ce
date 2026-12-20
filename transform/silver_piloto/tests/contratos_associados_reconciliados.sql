@@ -3,14 +3,18 @@
 
 WITH antes AS (
 
-    SELECT isn_sic, valor_contrato
+    SELECT
+        isn_sic,
+        valor_contrato
     FROM {{ ref('contratos_correntes') }}
 
 ),
 
 depois AS (
 
-    SELECT isn_sic, valor_contrato
+    SELECT
+        isn_sic,
+        valor_contrato
     FROM {{ ref('contratos_associados') }}
 
 ),
@@ -31,8 +35,14 @@ extras AS (
 
 )
 
-SELECT * FROM faltantes
+SELECT
+    isn_sic,
+    valor_contrato
+FROM faltantes
 
 UNION ALL
 
-SELECT * FROM extras
+SELECT
+    isn_sic,
+    valor_contrato
+FROM extras

@@ -40,5 +40,9 @@ jobs:
             echo "Projeto dbt ainda não inicializado em transform/ (esperado antes da Sprint 2)."
           fi
 
+      - name: Validar SQL do piloto Silver
+        working-directory: transform/silver_piloto
+        run: sqlfluff lint models/ tests/
+
       - name: Verificar SCD2 do Silver piloto com dados sintéticos
         run: python transform/silver_piloto/scripts/verificar_scd2.py

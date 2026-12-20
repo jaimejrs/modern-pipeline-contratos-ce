@@ -1,4 +1,4 @@
--- Table [tabela persistida]: congela a entrada desta execucao antes do historico.
+-- Tabela persistida que congela a entrada da execução antes do histórico.
 {{ config(materialized='table') }}
 
 with origem as (
@@ -6,7 +6,9 @@ with origem as (
         '{{ env_var("DBT_CONTRATOS_CSV") | replace("'", "''") }}',
         delim = ';', header = true, all_varchar = true
     )
-), limpos as (
+),
+
+limpos as (
     select
         nullif(trim(id), '') as id_origem,
         nullif(trim(isn_sic), '') as isn_sic,
@@ -27,28 +29,49 @@ with origem as (
         nullif(trim(data_termino_original), '') as termino_original_texto,
         nullif(trim(data_rescisao), '') as rescisao_texto,
         nullif(trim(valor_contrato), '') as valor_texto,
-        try_cast(nullif(trim(updated_at), '') as timestamp) as atualizado_origem_em
+        try_cast(nullif(trim(updated_at), '') as timestamp)
+            as atualizado_origem_em
     from origem
-), tipados as (
+),
+
+tipados as (
     select
         *,
-        -- Qualquer data convertida do ano 0001 representa ausencia, nao vigencia.
-        case when year(try_cast(assinatura_texto as date)) = 1
-            then null else try_cast(assinatura_texto as date) end as data_assinatura,
-        case when year(try_cast(inicio_texto as date)) = 1
-            then null else try_cast(inicio_texto as date) end as data_inicio,
-        case when year(try_cast(termino_texto as date)) = 1
-            then null else try_cast(termino_texto as date) end as data_termino,
-        case when year(try_cast(termino_original_texto as date)) = 1
-            then null else try_cast(termino_original_texto as date) end as data_termino_original,
-        case when year(try_cast(rescisao_texto as date)) = 1
-            then null else try_cast(rescisao_texto as date) end as data_rescisao,
+        -- Uma data do ano 0001 representa ausência.
+        case
+            when year(try_cast(assinatura_texto as date)) = 1
+                then null
+            else try_cast(assinatura_texto as date)
+        end as data_assinatura,
+        case
+            when year(try_cast(inicio_texto as date)) = 1
+                then null
+            else try_cast(inicio_texto as date)
+        end as data_inicio,
+        case
+            when year(try_cast(termino_texto as date)) = 1
+                then null
+            else try_cast(termino_texto as date)
+        end as data_termino,
+        case
+            when year(try_cast(termino_original_texto as date)) = 1
+                then null
+            else try_cast(termino_original_texto as date)
+        end as data_termino_original,
+        case
+            when year(try_cast(rescisao_texto as date)) = 1
+                then null
+            else try_cast(rescisao_texto as date)
+        end as data_rescisao,
         try_cast(valor_texto as decimal(18, 2)) as valor_contrato
     from limpos
 )
+
 select
-    * exclude (assinatura_texto, inicio_texto, termino_texto,
-               termino_original_texto, rescisao_texto, valor_texto),
+    * exclude (
+        assinatura_texto, inicio_texto, termino_texto,
+        termino_original_texto, rescisao_texto, valor_texto
+    ),
     case
         when isn_sic is null then 'isn_ausente'
         when data_assinatura is null then 'assinatura_ausente_ou_invalida'
@@ -56,18 +79,31 @@ select
         -- O CSV piloto usa ponto decimal. Bloqueia arredondamento silencioso.
         when not regexp_full_match(valor_texto, '[+-]?[0-9]+(\.[0-9]{1,2})?')
             then 'valor_formato_ou_precisao_invalida'
-        when (inicio_texto is not null and try_cast(inicio_texto as date) is null)
-            or (termino_texto is not null and try_cast(termino_texto as date) is null)
-            or (termino_original_texto is not null and try_cast(termino_original_texto as date) is null)
-            or (rescisao_texto is not null and try_cast(rescisao_texto as date) is null)
+        when
+            (
+                inicio_texto is not null
+                and try_cast(inicio_texto as date) is null
+            )
+            or (
+                termino_texto is not null
+                and try_cast(termino_texto as date) is null
+            )
+            or (
+                termino_original_texto is not null
+                and try_cast(termino_original_texto as date) is null
+            )
+            or (
+                rescisao_texto is not null
+                and try_cast(rescisao_texto as date) is null
+            )
             then 'data_opcional_invalida'
     end as motivo_rejeicao,
     coalesce(year(try_cast(inicio_texto as date)) = 1, false)
-        or coalesce(year(try_cast(termino_texto as date)) = 1, false)
-        or coalesce(year(try_cast(termino_original_texto as date)) = 1, false)
-        or coalesce(year(try_cast(rescisao_texto as date)) = 1, false)
+    or coalesce(year(try_cast(termino_texto as date)) = 1, false)
+    or coalesce(year(try_cast(termino_original_texto as date)) = 1, false)
+    or coalesce(year(try_cast(rescisao_texto as date)) = 1, false)
         as alerta_data_sentinela,
     (cod_gestora is not null and not regexp_full_match(cod_gestora, '[0-9]{6}'))
-        or (cod_orgao is not null and not regexp_full_match(cod_orgao, '[0-9]{8}'))
+    or (cod_orgao is not null and not regexp_full_match(cod_orgao, '[0-9]{8}'))
         as alerta_codigo_formato
 from tipados

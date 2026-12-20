@@ -1,6 +1,13 @@
 -- Consolida apenas duplicatas de negocio identicas [mesmos atributos].
--- Divergencias para a mesma chave sao bloqueadas por teste, sem desempate arbitrario.
+-- O teste bloqueia divergências na mesma chave.
 select distinct
-    ano, codigo, codigoorgao, titulo, sigla, tipo_ug, gestao, tipo_administracao
+    ano,
+    codigo,
+    codigoorgao,
+    titulo,
+    sigla,
+    tipo_ug,
+    gestao,
+    tipo_administracao
 from {{ ref('stg_unidades_gestoras') }}
 where motivo_rejeicao is null

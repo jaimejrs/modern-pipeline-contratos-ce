@@ -5,7 +5,9 @@ with origem as (
         '{{ env_var("DBT_GESTORAS_CSV") | replace("'", "''") }}',
         delim = ',', header = true, all_varchar = true
     )
-), tipados as (
+),
+
+tipados as (
     select
         nullif(trim(id), '') as id_origem,
         try_cast(nullif(trim(ano), '') as integer) as ano,
@@ -19,14 +21,18 @@ with origem as (
         nullif(trim(tipoadministracao), '') as tipo_administracao
     from origem
 )
+
 select
     * exclude (ano_texto),
     case
-        when ano is null or not regexp_full_match(ano_texto, '[0-9]{4}')
+        when
+            ano is null or not regexp_full_match(ano_texto, '[0-9]{4}')
             or ano not between 1900 and 9999 then 'ano_ausente_ou_invalido'
         when codigo is null or not regexp_full_match(codigo, '[0-9]{6}')
             then 'codigo_gestora_ausente_ou_invalido'
-        when codigoorgao is not null and not regexp_full_match(codigoorgao, '[0-9]{8}')
+        when
+            codigoorgao is not null
+            and not regexp_full_match(codigoorgao, '[0-9]{8}')
             then 'codigo_orgao_invalido'
     end as motivo_rejeicao
 from tipados
