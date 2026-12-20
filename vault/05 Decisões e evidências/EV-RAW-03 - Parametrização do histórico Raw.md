@@ -5,7 +5,7 @@ estado: "rascunho"
 criado_em: "2026-12-20"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-20"
-ultimo_resumo: "Registrou a parametrização do histórico, a sondagem da API e os testes do SCRUM-118."
+ultimo_resumo: "Vinculou o PR #24 e as verificações de CI à evidência do SCRUM-118."
 apoio_ia: "ChatGPT"
 resumo: "Sondagem da paginação sem datas e validação da ingestão parametrizada das duas fontes."
 tags:
@@ -23,6 +23,7 @@ fontes:
   - "[[Q-01 - Escopo e acesso às fontes]]"
   - "[[product_backlog_building]]"
   - "[SCRUM-118](https://mirlenyalves95.atlassian.net/browse/SCRUM-118)"
+  - "[PR #24 e verificações de CI](https://github.com/jaimejrs/modern-pipeline-contratos-ce/pull/24/checks)"
   - "[Especificação da API](https://api-dados-abertos.cearatransparente.ce.gov.br/api-docs/v1/swagger.yaml)"
   - "DE - Jaime, orientação de execução da Sprint 2 em 20/12/2026"
 ---
