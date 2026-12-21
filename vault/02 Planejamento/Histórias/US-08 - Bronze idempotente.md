@@ -23,9 +23,10 @@ evidencias:
   - "[[EV-BR-01 - Inicialização Bronze com a Raw conciliada]]"
   - "[[EV-BR-02 - Auditoria dos manifestos Raw na Bronze]]"
   - "[[EV-BR-03 - MERGE e proteção contra lotes antigos]]"
+  - "[[EV-BR-04 - Ensaio de reexecução do MERGE no lake-dev]]"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-20"
-ultimo_resumo: "Vinculou a evidência de atualização da Bronze por chave e ordem de observação."
+ultimo_resumo: "Vinculou o ensaio de repetição e alteração do MERGE no lake-dev."
 apoio_ia: "ChatGPT"
 ---
 
