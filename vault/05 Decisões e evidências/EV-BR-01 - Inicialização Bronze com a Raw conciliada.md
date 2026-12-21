@@ -1,11 +1,11 @@
 ---
 id: "EV-BR-01"
 tipo: "evidencia"
-estado: "rascunho"
+estado: "aprovado"
 criado_em: "2026-12-20"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-20"
-ultimo_resumo: "Vinculou a migração das tabelas Delta para os caminhos compartilhados definidos na Q-06."
+ultimo_resumo: "Registrou o aceite de DE - Jaime para a migração e a validação da Bronze no lake-dev."
 apoio_ia: "ChatGPT"
 resumo: "Contrato de dados e validação da carga inicial Bronze pelo inventário do SCRUM-119."
 tags:
@@ -53,3 +53,7 @@ A versão inicial de cada tabela é 0. A carga verifica os Parquet dos manifesto
 ## Conclusão
 
 O SCRUM-121 estabelece as chaves e os metadados e ensaia sua aplicação na carga inicial. O SCRUM-123 trata atualizações por MERGE e deve validar a precedência de uma observação mais recente diante da reexecução de um lote antigo. Compare com [[Matriz de reconciliação]].
+
+## Aceite
+
+Em 20/12/2026, DE - Jaime (Jaime Teixeira) aprovou explicitamente nesta conversa a migração para `s3://lake-dev/bronze/contratos/` e `s3://lake-dev/bronze/unidades/` e a sua validação. A releitura confirmou 636.943 contratos e 5.023 unidades, ambos na versão Delta 0. Os resultados da migração estão na [[Q-06 - Buckets e prefixos por ambiente]].
