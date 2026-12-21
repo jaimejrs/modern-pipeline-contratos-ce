@@ -47,6 +47,15 @@ def payload_hash(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def observed_at(manifest):
+    stamp = datetime.fromisoformat(
+        manifest["provenance"].get("capture_completed_at_utc", manifest["completed_at_utc"]),
+    )
+    if stamp.tzinfo is None:
+        raise raw.SourceError("Instante de observação do manifesto sem fuso")
+    return stamp.astimezone(UTC)
+
+
 def prepare(db, client, fs, report, source, path, loaded):
     csv = source == "unidades"
     db.execute("DROP TABLE IF EXISTS temp.expected")
@@ -64,10 +73,7 @@ def prepare(db, client, fs, report, source, path, loaded):
                 raise raw.SourceError("Manifesto conciliado ausente")
             files = manifest["files"]
             history.validate_manifest(db, part, prefix, manifest, expected)
-            origin = manifest["provenance"]
-            observed = datetime.fromisoformat(
-                origin.get("capture_completed_at_utc", manifest["completed_at_utc"]),
-            ).astimezone(UTC)
+            observed = observed_at(manifest)
             actual = 0
             for item in files:
                 if item["key"] in seen_files:
@@ -139,11 +145,8 @@ def publish_and_check(db, source, path, uri, options, inventory, count):
     return {"uri": uri, "version": table.version(), "rows": count}
 
 
-def run(state):
+def storage_clients():
     client = raw.dev_client()
-    if os.name == "posix" and state.stat().st_mode & 0o077:
-        raise raw.SourceError("Diretório de inventário deve ser privativo")
-    report = json.loads((state / "report.json").read_text(encoding="utf-8"))
     endpoint = raw.required("MINIO_ENDPOINT")
     access, secret = raw.required("MINIO_ACCESS_KEY"), raw.required("MINIO_SECRET_KEY")
     fs = s3fs.S3FileSystem(key=access, secret=secret,
@@ -153,6 +156,14 @@ def run(state):
         "AWS_REGION": "us-east-1", "AWS_CONDITIONAL_PUT": "etag",
         "AWS_ALLOW_HTTP": str(endpoint.startswith("http://")).lower(),
     }
+    return client, fs, options
+
+
+def run(state):
+    client, fs, options = storage_clients()
+    if os.name == "posix" and state.stat().st_mode & 0o077:
+        raise raw.SourceError("Diretório de inventário deve ser privativo")
+    report = json.loads((state / "report.json").read_text(encoding="utf-8"))
     with closing(sqlite3.connect((state / "inventory.sqlite3").as_uri() + "?mode=ro", uri=True)) as db:
         verified = dict(db.execute("SELECT part, prefix || '_manifest.json' FROM batches WHERE verified = 1"))
         reported = {row["window"]: row["manifest"] for row in report["windows"]}
