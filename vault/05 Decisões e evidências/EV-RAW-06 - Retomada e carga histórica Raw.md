@@ -5,7 +5,7 @@ estado: "rascunho"
 criado_em: "2026-12-20"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-20"
-ultimo_resumo: "Registrou o ensaio de retomada no servidor e a conciliação do manifesto do cadastro."
+ultimo_resumo: "Registrou a carga histórica, a conciliação por chave e a reexecução dos 293 manifestos."
 apoio_ia: "ChatGPT"
 resumo: "Validação do inventário persistente, retomada e conciliação histórica da Raw no lake-dev."
 tags:
@@ -27,7 +27,7 @@ fontes:
 
 ## Execução
 
-SCRUM-119, `lake-dev`, versão `5776896`, em 20/12/2026. A captura da API iniciou às 20:54 UTC. O servidor mostrou 201,3 GiB livres para o inventário e o MinIO registrou 201,3 GiB livres na checagem de capacidade anterior. O operador usa o diretório privativo `~/.local/state/conecta-bi/scrum119` no servidor. O comando operacional está em [docs/piloto-ingestao-raw.md](../../docs/piloto-ingestao-raw.md).
+SCRUM-119, `lake-dev`, versão `5776896`, em 20/12/2026 no horário de Brasília. A captura da API ocorreu das 17h54 às 21h28 e a primeira conciliação terminou às 21h32. O servidor e o MinIO registraram 201,3 GiB livres na checagem de capacidade. O pico de memória da execução após a retomada foi de 375,5 MiB. O diretório privativo no servidor é `~/.local/state/conecta-bi/scrum119`. O comando operacional está em [docs/piloto-ingestao-raw.md](../../docs/piloto-ingestao-raw.md).
 
 ## Recorte e método
 
@@ -37,13 +37,18 @@ CSV por `(ano, codigo)`, preservando os valores textuais. O objeto público apro
 
 Para cada manifesto, o código confere identidade do lote, tamanho e rodapé dos arquivos e compara chaves e conteúdo completo com o inventário. Testes incluem substituição de uma chave com contagem fixa, conteúdo alterado, arquivo de tamanho incorreto e reexecução após interromper a publicação de um lote já manifestado.
 
+O inventário `6b3c29b608034207aabca365606ed39f` contém 292 janelas mensais de contratos com assinaturas de junho de 1993 a dezembro de 2026. A captura não encontrou registros sem assinatura válida. A auditoria adicional consultou os manifestos diretamente no MinIO, confirmou os prefixos relacionados no relatório e verificou o tamanho de 293 objetos Parquet, que somaram 329.998.536 bytes.
+
 | Métrica ou cenário | Esperado | Observado | Diferença | Interpretação |
 | --- | ---: | ---: | ---: | --- |
 | Testes automatizados no servidor | 20 aprovados | 20 aprovados | 0 | Validações de retomada, origem e Parquet executadas. |
 | Chaves anuais do CSV | 5.023 | 5.023 | 0 | Conteúdo conciliado, sem chaves ausentes, extras ou duplicadas. |
 | Checkpoint do ensaio de interrupção | 30 páginas | 30 páginas | 0 | O servidor retomou com o mesmo inventário e avançou para 34 páginas e 3.400 IDs. |
-| API histórica | 636.943 registros em 6.370 páginas declarados no início | Captura em execução na última checagem | Pendente | A lista de manifestos e a conciliação da API dependem da captura e publicação completas. |
+| Páginas da API histórica | 6.370 | 6.370 | 0 | Páginas persistidas e limites reconferidos antes da publicação. |
+| Chaves da API histórica | 636.943 | 636.943 | 0 | Conteúdo conciliado, sem chaves ausentes, extras ou duplicadas. |
+| Manifestos completos | 293 no relatório | 293 no MinIO | 0 | 292 da API e um do cadastro reutilizado. |
+| Reexecução do mesmo inventário | Mesmas 293 chaves de manifesto | Mesmas 293 chaves e mesmos 293 Parquet no MinIO | 0 | Revalidação em 38,4 segundos, com identidade e contagem iguais para cada janela. |
 
 ## Conclusão
 
-Retomada da captura verificada após interrupção controlada. Na última verificação a execução prosseguia no servidor. O aceite da carga histórica depende do `report.json` com a associação entre janelas e manifestos, das diferenças de chaves e conteúdo zeradas e da revisão por DE - Jaime. Compare com [[Matriz de reconciliação]].
+A carga histórica foi conciliada tecnicamente no `lake-dev`. O `report.json` no diretório de estado lista as chaves dos manifestos desta execução para inspeção e consumo posterior. Evidência em rascunho para revisão de DE - Jaime. Compare com [[Matriz de reconciliação]].
