@@ -2,6 +2,10 @@
 
 Monorepo do projeto **Inteligência sobre Contratos Públicos (Ceará Transparente)**, estruturado sobre a Arquitetura Medalhão com Open Modern Data Stack (`MinIO`, `dlt`, `Delta Lake`, `DuckDB`, `dbt`, `Apache Airflow` e `Power BI`) e cofre Obsidian compartilhado em `/vault`.
 
+## Estado atual
+
+**Em desenvolvimento.** A ingestão histórica da API Ceará Transparente já pode ser retomada após falhas. A conciliação documentada no [PR 25](https://github.com/jaimejrs/modern-pipeline-contratos-ce/pull/25) conferiu 636.943 IDs da API e 5.023 chaves anuais do CSV contra 293 manifestos. O [MERGE em Delta Lake](https://github.com/jaimejrs/modern-pipeline-contratos-ce/pull/27) preserva a observação mais recente de cada contrato e possui [testes para lotes antigos](tests/test_bronze_merge.py). As demais camadas seguem em desenvolvimento.
+
 ## Estrutura do Repositório
 
 ```text
@@ -22,7 +26,7 @@ modern-pipeline-contratos-ce/
 
 1. **Clonar o repositório:**
    ```bash
-   git clone https://github.com/<OWNER>/modern-pipeline-contratos-ce.git
+   git clone https://github.com/jaimejrs/modern-pipeline-contratos-ce.git
    cd modern-pipeline-contratos-ce
    ```
 2. **Abrir a documentação no Obsidian:**
