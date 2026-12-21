@@ -1,11 +1,11 @@
 ---
 id: "EV-RAW-06"
 tipo: "evidencia"
-estado: "rascunho"
+estado: "aprovado"
 criado_em: "2026-12-20"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-20"
-ultimo_resumo: "Registrou a carga histórica, a conciliação por chave e a reexecução dos 293 manifestos."
+ultimo_resumo: "Registrou o aceite de DE - Jaime para a carga e a conciliação do SCRUM-119."
 apoio_ia: "ChatGPT"
 resumo: "Validação do inventário persistente, retomada e conciliação histórica da Raw no lake-dev."
 tags:
@@ -51,4 +51,8 @@ O inventário `6b3c29b608034207aabca365606ed39f` contém 292 janelas mensais de 
 
 ## Conclusão
 
-A carga histórica foi conciliada tecnicamente no `lake-dev`. O `report.json` no diretório de estado lista as chaves dos manifestos desta execução para inspeção e consumo posterior. Evidência em rascunho para revisão de DE - Jaime. Compare com [[Matriz de reconciliação]].
+A carga histórica foi conciliada tecnicamente no `lake-dev`. O `report.json` no diretório de estado lista as chaves dos manifestos desta execução para inspeção e consumo posterior. Compare com [[Matriz de reconciliação]].
+
+## Aceite
+
+Em 20/12/2026, DE - Jaime (Jaime Teixeira) aprovou explicitamente a carga histórica e a conciliação do SCRUM-119 no lake-dev nesta conversa.
