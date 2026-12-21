@@ -1,11 +1,11 @@
 ---
 id: "EV-BR-04"
 tipo: "evidencia"
-estado: "rascunho"
+estado: "aprovado"
 criado_em: "2026-12-20"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-20"
-ultimo_resumo: "Registrou as quatro etapas do ensaio do MERGE em tabelas Delta isoladas no lake-dev."
+ultimo_resumo: "Registrou o aceite de DE - Jaime para a validação do SCRUM-124 no lake-dev."
 apoio_ia: "ChatGPT"
 resumo: "Validação operacional do SCRUM-124 com repetição, alteração sintética e lote antigo."
 tags:
@@ -50,4 +50,8 @@ A lista de chaves dos objetos, seus tamanhos e ETags coincidiu antes e depois na
 
 ## Conclusão
 
-O ensaio no MinIO confirmou idempotência na repetição, atualização de uma única linha por chave e proteção da observação recente após reprocessar o lote antigo. Evidência em rascunho para revisão de DE - Jaime. Compare com [[Matriz de reconciliação]].
+O ensaio no MinIO confirmou idempotência na repetição, atualização de uma única linha por chave e proteção da observação recente após reprocessar o lote antigo. Compare com [[Matriz de reconciliação]].
+
+## Aceite
+
+Em 20/12/2026, DE - Jaime (Jaime Teixeira) aprovou explicitamente nesta conversa a validação do SCRUM-124. O aceite cobre as duas execuções, a alteração sintética e o reprocessamento do lote antigo em tabelas isoladas, com as contagens, versões e objetos das tabelas reais conferidos antes e depois.
