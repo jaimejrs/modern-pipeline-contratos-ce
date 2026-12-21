@@ -19,7 +19,7 @@ from deltalake.exceptions import TableNotFoundError
 from ingestion import raw_history as history
 from ingestion import raw_pilot as raw
 
-BRONZE = "s3://lake-dev/bronze/jaime/scrum121"
+BRONZE = "s3://lake-dev/bronze"
 KEYS = {"contratos": ("id",), "unidades": ("ano", "codigo")}
 UTC_TIMESTAMP = pa.timestamp("us", tz="UTC")
 

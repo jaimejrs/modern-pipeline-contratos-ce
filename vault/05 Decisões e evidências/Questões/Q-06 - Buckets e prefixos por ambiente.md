@@ -18,8 +18,8 @@ aliases:
 responsaveis:
   - "Engenharia de Dados"
 atualizado_por: "DE - Jaime"
-atualizado_em: "2026-12-13"
-ultimo_resumo: "Registrou a restrição de persistência Delta e o teste ainda pendente."
+atualizado_em: "2026-12-20"
+ultimo_resumo: "Registrou os caminhos estáveis da Bronze no lake-dev e a validação da migração."
 apoio_ia: "ChatGPT"
 ---
 
@@ -35,7 +35,20 @@ A arquitetura ilustra s3://raw/, s3://bronze/, s3://silver/ e s3://gold/. O guia
 
 ## Efeito da escolha de Delta
 
-Cada tabela persistida de Bronze, Silver e Gold requer uma raiz Delta própria. Separar as raízes de tabelas, os lotes Raw e os manifestos de publicação. Testar isolamento entre ambientes, acesso ao log e arquivos ativos. Os prefixos definitivos seguem em aberto. [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]
+Cada tabela persistida de Bronze, Silver e Gold requer uma raiz Delta própria. Separar as raízes de tabelas, os lotes Raw e os manifestos de publicação. Testar isolamento entre ambientes, acesso ao log e arquivos ativos. [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]
+
+## Decisão para a Bronze no lake-dev
+
+Em 20/12/2026, DE - Jaime (Jaime Teixeira) definiu nesta conversa os endereços compartilhados abaixo. Os caminhos identificam as entidades e independem da pessoa e da tarefa que publicou a tabela.
+
+| Tabela Delta | Raiz de consumo no lake-dev | Linhas na origem | Linhas no destino | Versão Delta |
+| --- | --- | ---: | ---: | ---: |
+| Contratos | `s3://lake-dev/bronze/contratos/` | 636.943 | 636.943 | 0 |
+| Unidades gestoras | `s3://lake-dev/bronze/unidades/` | 5.023 | 5.023 | 0 |
+
+A migração copiou cinco Parquet ativos e os dois logs Delta, com verificação SHA-256 por objeto e releitura das tabelas antes e depois. Os logs foram publicados depois dos dados de cada tabela. O antigo prefixo `bronze/jaime/scrum121/` foi preservado como referência do ensaio e ponto de retorno. Para o histórico da carga, consulte [[EV-BR-01 - Inicialização Bronze com a Raw conciliada]].
+
+A Q-06 segue aberta para os demais endereços, a matriz de permissões e o vínculo com os perfis de dbt e a DAG.
 
 ## Como fechar a questão
 

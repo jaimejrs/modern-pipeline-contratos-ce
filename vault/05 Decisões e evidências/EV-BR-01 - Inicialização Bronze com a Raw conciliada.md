@@ -5,7 +5,7 @@ estado: "rascunho"
 criado_em: "2026-12-20"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-20"
-ultimo_resumo: "Registrou a carga inicial das duas tabelas Delta e a conciliação por chave."
+ultimo_resumo: "Vinculou a migração das tabelas Delta para os caminhos compartilhados definidos na Q-06."
 apoio_ia: "ChatGPT"
 resumo: "Contrato de dados e validação da carga inicial Bronze pelo inventário do SCRUM-119."
 tags:
@@ -27,7 +27,7 @@ fontes:
 
 ## Execução
 
-SCRUM-121 em `lake-dev`, versão `5ef1671`. Consulte a EV-RAW-06 para os totais e o inventário de entrada. As duas tabelas Delta do ensaio têm raízes próprias sob `s3://lake-dev/bronze/jaime/scrum121/`. O destino definitivo do ambiente segue em Q-06.
+SCRUM-121 em `lake-dev`, versão `5ef1671`. Consulte a EV-RAW-06 para os totais e o inventário de entrada. As duas tabelas Delta foram inicialmente gravadas sob `s3://lake-dev/bronze/jaime/scrum121/`. Os caminhos compartilhados e a validação da migração estão em [[Q-06 - Buckets e prefixos por ambiente]].
 
 A execução terminou com código 0 em 147 segundos, incluindo instalação isolada da dependência e testes no servidor. O pico de memória dos processos filhos foi de 3.166,1 MiB. O escritor usou o suporte a gravação condicional do Delta para MinIO. [Documentação do delta-rs para MinIO](https://delta-io.github.io/delta-rs/1.6.4/integrations/object-storage/s3-like/)
 
