@@ -197,7 +197,7 @@ def manifest_payloads(client, fs, prefix, manifest):
                 yield from batch.column(0).to_pylist()
 
 
-def reconcile(db, part, prefix, manifest, payloads, *, expected):
+def validate_manifest(db, part, prefix, manifest, expected):
     csv = part == CSV_PART
     origin = manifest["provenance"]
     source = "unidades" if csv else "contratos"
@@ -211,6 +211,11 @@ def reconcile(db, part, prefix, manifest, payloads, *, expected):
         ))
     ):
         raise raw.SourceError("Identidade, origem ou contagem do manifesto divergente")
+
+
+def reconcile(db, part, prefix, manifest, payloads, *, expected):
+    validate_manifest(db, part, prefix, manifest, expected)
+    csv = part == CSV_PART
     db.execute("CREATE TEMP TABLE IF NOT EXISTS seen_keys (id TEXT PRIMARY KEY) WITHOUT ROWID")
     mismatch = 0
     try:
