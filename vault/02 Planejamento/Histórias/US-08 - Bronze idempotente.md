@@ -21,9 +21,10 @@ insumos_sugeridos:
   - "[[US-07 - Extração para Raw]]"
 evidencias:
   - "[[EV-BR-01 - Inicialização Bronze com a Raw conciliada]]"
+  - "[[EV-BR-02 - Auditoria dos manifestos Raw na Bronze]]"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-20"
-ultimo_resumo: "Vinculou a validação de chaves, metadados e carga inicial da Bronze."
+ultimo_resumo: "Vinculou a auditoria do consumo de manifestos Raw na Bronze."
 apoio_ia: "ChatGPT"
 ---
 
