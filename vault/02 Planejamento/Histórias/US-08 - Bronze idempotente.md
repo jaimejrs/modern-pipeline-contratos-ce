@@ -19,10 +19,11 @@ responsaveis:
 insumos_sugeridos:
   - "[[US-05 - Grão e modelo dimensional]]"
   - "[[US-07 - Extração para Raw]]"
-evidencias: []
+evidencias:
+  - "[[EV-BR-01 - Inicialização Bronze com a Raw conciliada]]"
 atualizado_por: "DE - Jaime"
-atualizado_em: "2026-12-13"
-ultimo_resumo: "Detalhou a validação da US-08 para a arquitetura Delta."
+atualizado_em: "2026-12-20"
+ultimo_resumo: "Vinculou a validação de chaves, metadados e carga inicial da Bronze."
 apoio_ia: "ChatGPT"
 ---
 
