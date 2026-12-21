@@ -1,11 +1,11 @@
 ---
 id: "EV-BR-02"
 tipo: "evidencia"
-estado: "rascunho"
+estado: "aprovado"
 criado_em: "2026-12-20"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-20"
-ultimo_resumo: "Registrou a auditoria da seleção e da linhagem dos manifestos Raw na Bronze."
+ultimo_resumo: "Registrou o aceite de DE - Jaime para a validação do SCRUM-122."
 apoio_ia: "ChatGPT"
 resumo: "Validação do SCRUM-122 sobre o consumo exclusivo dos manifestos completos e conciliados do SCRUM-119."
 tags:
@@ -47,4 +47,8 @@ Para cada entrada selecionada, o carregador valida status, origem, lote, contage
 
 ## Conclusão
 
-A auditoria terminou em 91,8 segundos. As duas tabelas existentes foram conciliadas integralmente e o conjunto de manifestos aberto correspondeu exatamente ao inventário do SCRUM-119. Evidência em rascunho para revisão de DE - Jaime. Compare com [[Matriz de reconciliação]].
+A auditoria terminou em 91,8 segundos. As duas tabelas existentes foram conciliadas integralmente e o conjunto de manifestos aberto correspondeu exatamente ao inventário do SCRUM-119. Compare com [[Matriz de reconciliação]].
+
+## Aceite
+
+Em 20/12/2026, DE - Jaime (Jaime Teixeira) aprovou explicitamente nesta conversa a validação do SCRUM-122, que confirmou o consumo exclusivo dos 293 manifestos completos e conciliados do SCRUM-119 no `lake-dev`.
