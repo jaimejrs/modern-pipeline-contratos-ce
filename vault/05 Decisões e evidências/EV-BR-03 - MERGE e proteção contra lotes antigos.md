@@ -1,11 +1,11 @@
 ---
 id: "EV-BR-03"
 tipo: "evidencia"
-estado: "rascunho"
+estado: "aprovado"
 criado_em: "2026-12-20"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-20"
-ultimo_resumo: "Registrou a política do MERGE e os testes de reexecução fora de ordem."
+ultimo_resumo: "Registrou o aceite de DE - Jaime para a implementação e os testes do SCRUM-123."
 apoio_ia: "ChatGPT"
 resumo: "Validação do SCRUM-123 para atualização por chave e precedência da observação mais recente."
 tags:
@@ -50,4 +50,8 @@ O comando recebe a chave exata de um manifesto completo no `lake-dev`. Valida os
 
 ## Conclusão
 
-A validação sintética local confirmou a política de atualização e reexecução. As tabelas do lake-dev foram preservadas durante o teste. O SCRUM-124 cobre o ensaio operacional com contagens antes e depois. Evidência em rascunho para revisão de DE - Jaime.
+A validação sintética local confirmou a política de atualização e reexecução. As tabelas do lake-dev foram preservadas durante o teste. O SCRUM-124 cobre o ensaio operacional com contagens antes e depois.
+
+## Aceite
+
+Em 20/12/2026, DE - Jaime (Jaime Teixeira) aprovou explicitamente nesta conversa a implementação e os testes do SCRUM-123, incluindo a preservação da observação mais recente após o reprocessamento de um lote antigo.
