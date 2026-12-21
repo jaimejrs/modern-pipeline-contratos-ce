@@ -47,6 +47,40 @@ Os IDs são conferidos em SQLite temporário em disco. Antes de declarar a
 cobertura integral, reconcilie os manifestos com o inventário e registre
 variações da fonte ocorridas durante a leitura.
 
+### SCRUM-119 · Carga histórica com retomada
+
+Use este comando para a carga operacional. O inventário fica em disco
+durável fora do Git e deve ser acessível apenas ao usuário da execução.
+
+```bash
+APP_ENV=dev CODE_VERSION="$(git rev-parse --short HEAD)" \
+  .venv/bin/python -m ingestion.raw_history \
+  --state-dir "$HOME/.local/state/conecta-bi/scrum119" --max-pages 7000
+```
+
+Para reaproveitar o lote Raw do cadastro aprovado, acrescente
+`--reuse-csv-manifest raw/.../source=unidades/batch=.../_manifest.json`
+com a chave completa no `lake-dev`. O comando baixa o CSV original e
+confere hash, chaves `(ano, codigo)` e conteúdo antes de iniciar a API.
+
+Repita o mesmo comando, versão e diretório de estado para retomar. Cada
+página confirmada é persistida com suas chaves e seu resumo. Ao reabrir
+uma captura incompleta, o comando confere os totais da API e o conteúdo
+da primeira e da última página persistida. Divergências interrompem a
+execução. A API não oferece um snapshot transacional, e essa verificação
+cobre as páginas consultadas como referência.
+
+O inventário completo é publicado por mês de assinatura com uma janela
+separada para assinaturas ausentes ou inválidas. A retomada verifica
+manifestos completos e seus arquivos antes de reutilizá-los. Um prefixo
+de tentativa parcial sem manifesto permanece fora do consumo da Bronze.
+O `report.json` no diretório de estado só é gerado após conciliar todas
+as janelas. Ele associa contagens e manifestos por janela e registra a
+conferência por ID dos contratos e por chave anual do cadastro.
+Para consumir esta carga histórica na Bronze, use as chaves de manifesto
+listadas nesse relatório. Os lotes de piloto no mesmo bucket podem cobrir
+datas presentes no histórico.
+
 Para ensaios, recargas ou incrementais por assinatura, informe as duas
 datas inclusivas em ISO. O extrator as envia em `DD/MM/AAAA`. O limite
 padrão das janelas continua sendo 40 páginas e pode ser aumentado.
