@@ -23,7 +23,7 @@ class BronzeMergeTests(unittest.TestCase):
         self.fs = Mock()
         self.fs.open.side_effect = lambda _key, mode: self.raw_file.open(mode)
 
-    def apply(self, source, batch, day, records, *, historical_observation=None):
+    def apply(self, source, batch, day, records, *, historical_observation=None, completed_at_utc=None):
         prefix = f"raw/year=2026/month=12/day={day:02}/source={source}/batch={batch}/"
         payloads = [json.dumps(record) for record in records]
         pq.write_table(pa.table({"payload_json": payloads}), self.raw_file)
@@ -32,7 +32,7 @@ class BronzeMergeTests(unittest.TestCase):
         manifest = {
             "status": "complete", "source": source, "batch_id": batch, "format": "parquet",
             "payload_column": "payload_json", "extracted_rows": len(records),
-            "completed_at_utc": f"2026-12-{day:02}T13:00:00+00:00",
+            "completed_at_utc": completed_at_utc or f"2026-12-{day:02}T13:00:00+00:00",
             "provenance": {"source": "api_ceara"} if source == "contratos" else {
                 "source": "s3_publico", "object": "teste.csv", "sha256": "0" * 64,
             },
@@ -91,3 +91,27 @@ class BronzeMergeTests(unittest.TestCase):
         self.assertEqual(self.snapshot(source), before)
         self.assertEqual({(r["ano"], r["codigo"]): json.loads(r["payload_json"])["nome"] for r in before[1]},
                          {("2025", "001"): "Atual", ("2026", "001"): "Outro exercício"})
+
+    def test_diverging_values_same_date_require_strictly_newer_timestamp(self):
+        source = "contratos"
+        write_deltalake(str(self.root / source), pa.Table.from_pylist([], schema=bronze.schema(source)))
+        inicial = {"id": 30, "valor": "100.00"}
+        divergente = {"id": 30, "valor": "250.00"}
+
+        # Primeira observação do dia 10 às 13h UTC
+        self.assertEqual(
+            self.apply(source, "1" * 32, 10, [inicial], completed_at_utc="2026-12-10T13:00:00+00:00")["inserted"],
+            1,
+        )
+        # Valor divergente na MESMA data e MESMO timestamp não sobrescreve (guarda estrita `>`)
+        empate = self.apply(source, "2" * 32, 10, [divergente], completed_at_utc="2026-12-10T13:00:00+00:00")
+        self.assertEqual((empate["updated"], empate["unchanged"]), (0, 1))
+        rows_apos_empate = self.snapshot(source)[1]
+        self.assertEqual(json.loads(rows_apos_empate[0]["payload_json"]), inicial)
+
+        # Valor divergente na MESMA data com timestamp estritamente posterior atualiza o registro
+        posterior = self.apply(source, "3" * 32, 10, [divergente], completed_at_utc="2026-12-10T18:00:00+00:00")
+        self.assertEqual((posterior["updated"], posterior["unchanged"]), (1, 0))
+        rows_apos_posterior = self.snapshot(source)[1]
+        self.assertEqual(len(rows_apos_posterior), 1)
+        self.assertEqual(json.loads(rows_apos_posterior[0]["payload_json"]), divergente)
