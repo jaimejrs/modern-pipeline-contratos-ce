@@ -4,8 +4,8 @@ tipo: "decisao"
 estado: "proposto"
 criado_em: "2026-12-13"
 atualizado_por: "DE - Jaime"
-atualizado_em: "2026-12-13"
-ultimo_resumo: "Alinhou a persistência da Silver e da Gold à decisão de usar Delta Lake."
+atualizado_em: "2026-12-21"
+ultimo_resumo: "Incluiu o esquema lógico da Silver e a correspondência com o piloto dbt."
 apoio_ia: "ChatGPT"
 resumo: "Silver com histórico por ISN e cadastro anual. Gold com uma linha por instrumento elegível e três dimensões."
 tags:
@@ -69,6 +69,86 @@ Separar atributos que dependem de chaves diferentes. Usar a 3FN para orientar es
 | `fornecedores` | Uma identidade por documento normalizado válido | Documento textual restrito, identificador interno estável e nome de exibição permitido. Preservar grafias e códigos de origem nos instrumentos. |
 | `contratos_elegiveis` | Uma linha por ISN no corte | View que seleciona a versão, aplica a população e faz as duas associações anuais. Expõe os motivos de divergência. |
 | `quarentena` | Um registro de origem por lote, localização e motivo | Referência à origem, campo, motivo, severidade e resultado de tratamento. Não reproduzir documentos pessoais nos logs. |
+
+#### Esquema lógico da Silver
+
+A leitura começa em `instrumentos`. O histórico guarda as versões observadas de cada ISN. Para um corte fixo, a view `contratos_elegiveis` seleciona uma versão por ISN, aplica a regra de tipo e consulta os cadastros. O diagrama mostra os campos principais do modelo proposto. As chaves são lógicas e os campos marcados com PK na mesma entidade formam uma chave composta.
+
+```mermaid
+erDiagram
+    instrumentos ||--|{ instrumentos_hist : "versões por ISN"
+    instrumentos_hist ||--o| contratos_elegiveis : "versão no corte"
+    unidades_gestoras_ano o|..o{ contratos_elegiveis : "ano e gestora"
+    orgaos_ano o|..o{ contratos_elegiveis : "ano e órgão da API"
+    fornecedores o|..o{ contratos_elegiveis : "identidade validada"
+
+    instrumentos {
+        varchar isn_sic PK
+        varchar id_origem
+        varchar num_contrato
+        varchar descricao_tipo
+        varchar cod_gestora
+        varchar cod_orgao
+        varchar documento_fornecedor
+        date data_assinatura
+        decimal valor_contrato
+    }
+    instrumentos_hist {
+        varchar dbt_scd_id PK
+        varchar isn_sic FK
+        timestamp dbt_valid_from
+        timestamp dbt_valid_to
+        varchar _batch_id
+        varchar descricao_situacao
+        date data_termino
+        decimal valor_contrato
+    }
+    contratos_elegiveis {
+        varchar isn_sic PK
+        varchar dbt_scd_id FK
+        date data_assinatura
+        int ano_referencia
+        varchar cod_gestora
+        varchar cod_orgao
+        varchar id_fornecedor
+        boolean gestora_encontrada
+        boolean orgao_encontrado
+        decimal valor_contrato
+    }
+    unidades_gestoras_ano {
+        int ano PK
+        varchar codigo PK
+        varchar codigoorgao
+        varchar titulo
+        varchar sigla
+    }
+    orgaos_ano {
+        int ano PK
+        varchar codigoorgao PK
+        int quantidade_ugs
+        int titulos_distintos
+        varchar origem_rotulo
+    }
+    fornecedores {
+        varchar id_fornecedor PK
+        varchar documento_normalizado UK
+        varchar nome_exibicao
+    }
+    quarentena {
+        varchar _batch_id PK
+        varchar localizacao_origem PK
+        varchar motivo PK
+        varchar campo
+        varchar severidade
+        varchar tratamento
+    }
+```
+
+- **Histórico.** Cada versão conserva os atributos de negócio da época. A combinação de `isn_sic` e `dbt_valid_from` deve ser única. A view usa o valor, os códigos e a assinatura da versão selecionada.
+- **Cadastros.** A view deriva `ano_referencia` de `data_assinatura`. Cada vínculo tracejado admite zero ou uma correspondência por instrumento. A projeção de `unidades_gestoras_ano` por `(ano, codigoorgao)` gera `orgaos_ano`. A view busca o órgão pelo código da API mesmo quando falta a gestora.
+- **Quarentena.** Uma rejeição pode ocorrer antes da identificação do ISN ou da unidade. Por isso a rastreabilidade usa lote, localização na origem e motivo, sem vínculo obrigatório com as entidades aceitas.
+
+**Correspondência com o [piloto dbt](../../transform/silver_piloto/MODELO_LOGICO.md).** O piloto usa `contratos_para_snapshot` como entrada aceita, `snap_contratos` como histórico e `contratos_correntes` como posição aberta. Em `orgaos_ano`, o piloto chama `codigoorgao` de `cod_orgao`. A saída `contratos_associados` ainda inclui despesas. A seleção de elegíveis, o cadastro de fornecedores e a quarentena persistente fazem parte do desenho proposto. [[EV-MOD-02 - Associacao anual da Silver piloto]]
 
 **Tipos e rejeições.** Usar VARCHAR para ISN, número, códigos e documentos. Aparar espaços e conferir seis dígitos para gestora e oito para órgão e secretaria. Preservar zeros. Só recompor zeros se a perda estiver demonstrada, sem truncar. Converter valores para DECIMAL(18,2) sem arredondamento silencioso, datas de negócio para DATE pelo dia da fonte e instantes técnicos para UTC. Tratar ano 0001 como ausência sinalizada. ISN, assinatura ou valor inválidos e conflitos no mesmo lote impedem a promoção do registro. Bloquear a publicação se houver conflito pendente que possa alterar o total. Nunca imputar valor zero. Datas opcionais ausentes não excluem o instrumento.
 
@@ -155,3 +235,4 @@ O ensaio amostral valida a cardinalidade proposta. Faltam a prova entre lotes, o
 | --- | --- | --- | --- |
 | 2026-12-13 | DE - Jaime | ChatGPT | Proposta inicial e teste de cardinalidade documentado em EV-MOD-01. |
 | 2026-12-13 | DE - Jaime | ChatGPT | Atualização da persistência para Delta na Silver e na Gold conforme DEC-DELTA-01. |
+| 2026-12-21 | DE - Jaime | ChatGPT | Inclusão do diagrama das sete estruturas da Silver e dos vínculos com o piloto dbt. |
