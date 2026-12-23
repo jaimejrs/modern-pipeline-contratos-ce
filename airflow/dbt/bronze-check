@@ -1,0 +1,35 @@
+#!/bin/sh
+set -eu
+umask 077
+
+if [ "$#" -ne 2 ]; then
+    echo 'Uso: bronze-check VERSAO_CONTRATOS VERSAO_UNIDADES' >&2
+    exit 2
+fi
+for version do
+    case "$version" in
+        ''|*[!0-9]*) echo 'Informe versões Delta inteiras e não negativas.' >&2; exit 2 ;;
+    esac
+done
+
+case "${MINIO_ENDPOINT:-}" in
+    http://*) export CONECTA_DBT_S3_ENDPOINT="${MINIO_ENDPOINT#http://}" CONECTA_DBT_S3_SSL=false ;;
+    https://*) export CONECTA_DBT_S3_ENDPOINT="${MINIO_ENDPOINT#https://}" CONECTA_DBT_S3_SSL=true ;;
+    *) echo 'Configure MINIO_ENDPOINT no scheduler.' >&2; exit 2 ;;
+esac
+export AWS_ACCESS_KEY_ID="${MINIO_ACCESS_KEY:?Configure MINIO_ACCESS_KEY no scheduler.}"
+export AWS_SECRET_ACCESS_KEY="${MINIO_SECRET_KEY:?Configure MINIO_SECRET_KEY no scheduler.}"
+unset AWS_SESSION_TOKEN AWS_SECURITY_TOKEN
+export DBT_SEND_ANONYMOUS_USAGE_STATS=false
+
+scratch=$(mktemp -d)
+trap 'rm -rf -- "$scratch"' EXIT
+project=/opt/airflow/dbt-probe
+if ! /opt/airflow/dbt-venv/bin/dbt --no-use-colors --log-path "$scratch" \
+    run-operation verificar_bronze --project-dir "$project" --profiles-dir "$project" \
+    --target-path "$scratch/target" --args "{\"versao_contratos\":\"$1\",\"versao_unidades\":\"$2\"}" \
+    >"$scratch/saida" 2>&1; then
+    echo 'A verificação dbt da Bronze falhou.' >&2
+    exit 1
+fi
+grep -Eo 'BRONZE (contratos|unidades) versao=[0-9]+ linhas=[0-9]+ chaves=[0-9]+ (ultima_observacao_us|codigos_com_zero_inicial)=[0-9]+$' "$scratch/saida"

@@ -106,6 +106,32 @@ registra uma categoria saneada. Os eventos usam campos definidos no
 código, sem anexar linha da fonte, mensagem original de cliente ou
 configuração de acesso.
 
+### Ambiente dbt e leitura da Bronze
+
+A imagem instala as versões de dbt e DuckDB fixadas no
+[piloto Silver](../transform/silver_piloto/requirements-piloto.txt) em
+`/opt/airflow/dbt-venv`. O Python usado pelo Airflow e pela ingestão
+continua com as próprias dependências. As extensões oficiais do DuckDB
+são instaladas na construção da imagem.
+
+Para verificar as versões Delta de contratos e unidades a partir do
+scheduler, sem disparar a DAG:
+
+```bash
+sudo docker compose exec -T airflow-scheduler \
+  /opt/airflow/dbt-probe/bronze-check 1 0
+```
+
+Os argumentos são, em ordem, a versão de contratos e de unidades. O
+comando usa a conta de serviço já configurada no scheduler e mantém a
+autenticação do DuckDB em memória. O projeto de verificação usa
+`delta_scan` e exibe somente contagens, versão e a referência temporal
+agregada. A consulta lê os arquivos ativos nas versões solicitadas.
+
+Para a futura Silver, defina um caminho persistente de banco DuckDB no
+volume do executor, dentro de `/opt/airflow/raw-bronze-state/dbt/`. A
+verificação da Bronze roda em memória e não cria esse banco.
+
 Os buckets `lake-dev` e `lake-prod` foram criados pelo console MinIO. O
 versionamento do `lake-prod` é configurado pela API S3; quando ativado,
 monitore o uso do disco porque versões antigas ocupam espaço adicional.

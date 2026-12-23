@@ -1,0 +1,6 @@
+name: conecta_bi_bronze_probe
+version: "1.0.0"
+config-version: 2
+profile: conecta_bi_bronze_probe
+macro-paths:
+  - macros

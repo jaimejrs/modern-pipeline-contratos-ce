@@ -1,6 +1,15 @@
 **
 !airflow/
 !airflow/Dockerfile
+!airflow/dbt/
+!airflow/dbt/bronze-check
+!airflow/dbt/dbt_project.yml
+!airflow/dbt/profiles.yml
+!airflow/dbt/macros/
+!airflow/dbt/macros/verificar_bronze.sql
 !ingestion/
 !ingestion/*.py
 !requirements-ingestion.txt
+!transform/
+!transform/silver_piloto/
+!transform/silver_piloto/requirements-piloto.txt
