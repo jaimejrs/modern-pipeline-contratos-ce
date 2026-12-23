@@ -19,10 +19,11 @@ responsaveis:
 insumos_sugeridos:
   - "[[US-07 - Extração para Raw]]"
   - "[[US-08 - Bronze idempotente]]"
-evidencias: []
+evidencias:
+  - "[[EV-AIRFLOW-01 - Validação da DAG Raw Bronze]]"
 atualizado_por: "DE - Jaime"
-atualizado_em: "2026-12-13"
-ultimo_resumo: "Detalhou a validação da US-09 para a arquitetura Delta."
+atualizado_em: "2026-12-22"
+ultimo_resumo: "Vinculou a validação da DAG Raw Bronze do SCRUM-126."
 apoio_ia: "ChatGPT"
 ---
 
@@ -39,6 +40,8 @@ Pipeline executável ponta a ponta via Airflow. ^aceite
 **Responsável no PBB** · Engenheiro. Origem em [[product_backlog_building|Product Backlog Building]], §3, Sprint 2, US-09.
 
 ## Preparar a validação
+
+O desenho do SCRUM-125 está em [[DEC-AIRFLOW-01 - Ordem e retomada da DAG de ingestão]].
 
 Ordenar o MERGE da Bronze, o snapshot, a publicação da Silver e a construção da Gold. Simular uma falha entre etapas e confirmar a retomada do lote antes da próxima atualização das mesmas chaves. [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]
 

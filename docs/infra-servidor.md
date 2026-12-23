@@ -21,6 +21,7 @@ printf 'AIRFLOW_FERNET_KEY=%s\n' "$(python3 -c 'import base64, os; print(base64.
 printf 'AIRFLOW_JWT_SECRET=%s\n' "$(openssl rand -hex 32)" >> .env
 printf 'AIRFLOW_API_SECRET_KEY=%s\n' "$(openssl rand -hex 32)" >> .env
 mkdir -p airflow/logs
+install -d -m 0700 airflow/state
 sudo docker compose config --quiet
 ```
 
@@ -28,10 +29,15 @@ Não imprimir `.env` em logs ou enviar o arquivo a outras pessoas. Para evitar
 duplicação de variáveis, execute as linhas de geração uma única vez. O diretório
 `airflow/logs` guarda os logs e o arquivo de senhas geradas pelo gerenciador
 simples de autenticação do Airflow; ele está ignorado pelo Git.
+O diretório ignorado `airflow/state` deve pertencer ao usuário cujo UID está
+em `AIRFLOW_UID`. Ele preserva o estado da DAG entre reinícios. No `.env`,
+configure `MINIO_ACCESS_KEY` e `MINIO_SECRET_KEY` para o serviço acessar
+o bucket `lake-dev`. O scheduler usa o endpoint interno `http://minio:9000`.
 
 ## Subida e validação
 
 ```bash
+sudo docker compose build airflow-scheduler
 sudo docker compose up airflow-init
 sudo docker compose up -d airflow-api-server airflow-scheduler airflow-dag-processor
 sudo docker compose ps
@@ -56,6 +62,35 @@ Para conferir saúde e diagnosticar falhas sem imprimir as credenciais:
 sudo docker compose ps
 sudo docker compose logs --tail=60 airflow-api-server airflow-scheduler airflow-dag-processor
 ```
+
+### DAG Raw → Bronze
+
+A DAG `raw_bronze_lake_dev` nasce pausada e tem apenas disparo manual. Para
+um ensaio autorizado no ambiente de desenvolvimento, despause-a e informe
+`start_date` e `end_date` no formato `AAAA-MM-DD` e `max_pages` inteiro
+positivo. As datas são inclusivas e correspondem à assinatura do contrato.
+O limite interrompe a janela se a API declarar mais páginas. Para incluir
+um cadastro aprovado, informe o par `csv_object` e `csv_sha256`; caso
+contrário a DAG registra a versão Bronze do cadastro existente.
+
+O scheduler processa uma execução e uma tarefa por vez. Fora da DAG,
+combine qualquer escrita manual nas mesmas tabelas com o responsável pela
+execução. Em caso de falha após esgotar as retentativas, corrija a causa e
+limpe a tarefa com falha no **mesmo DagRun**, incluindo tarefas posteriores
+marcadas como bloqueadas. Um novo DagRun é recusado enquanto existir lote
+pendente. O volume de estado guarda a identidade do lote e os prefixos Raw
+reservados. Preserve esse volume para reaproveitar os manifestos no retry.
+
+Se uma janela precisar de outros parâmetros após falhar e o MERGE ainda
+não tiver iniciado, encerre a reserva antiga antes de abrir outro DagRun:
+
+```bash
+sudo docker compose exec airflow-scheduler python -m ingestion.raw_bronze \
+  --cancel-before-merge '<run_id-da-execucao-com-falha>'
+```
+
+O comando preserva os objetos Raw e impede que a execução encerrada seja
+retomada. Quando o MERGE já tiver iniciado, retome o DagRun original.
 
 Os buckets `lake-dev` e `lake-prod` foram criados pelo console MinIO. O
 versionamento do `lake-prod` é configurado pela API S3; quando ativado,

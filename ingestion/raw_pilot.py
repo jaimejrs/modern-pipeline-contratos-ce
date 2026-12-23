@@ -254,7 +254,7 @@ def new_prefix(source: str) -> str:
     )
 
 
-def publish_raw(source, rows, stats, origin, *, prefix=None, verify=None) -> dict:
+def publish_raw(source, rows, stats, origin, *, prefix=None, verify=None, pipelines_dir=None) -> dict:
     import dlt
     from dlt.destinations import filesystem
     from dlt.extract.exceptions import ResourceExtractionError
@@ -283,7 +283,7 @@ def publish_raw(source, rows, stats, origin, *, prefix=None, verify=None) -> dic
         )
         pipeline = dlt.pipeline(
             pipeline_name=f"raw_pilot_{source}_{batch_id}", dataset_name=f"load_{batch_id}",
-            destination=destination,
+            destination=destination, pipelines_dir=pipelines_dir,
         )
         resource = dlt.resource(rows, name="raw_records", write_disposition="append")
         try:
@@ -331,6 +331,8 @@ def run(
     window: tuple[date, date] | None = PILOT_WINDOW,
     csv_object: str = S3_OBJECT,
     csv_sha256: str = S3_SHA256,
+    prefix: str | None = None,
+    pipelines_dir: str | None = None,
 ) -> dict:
     if source == "contratos" and window is None and max_pages is None:
         raise ValueError("Informe um limite de páginas para o histórico integral")
@@ -349,7 +351,10 @@ def run(
             bounds = window_params(window)
             origin.update(mode="signature_window", start=bounds["data_assinatura_inicio"],
                           end=bounds["data_assinatura_fim"])
-        return publish_raw(source, api_rows(base, stats, max_pages=max_pages, window=window), stats, origin)
+        return publish_raw(
+            source, api_rows(base, stats, max_pages=max_pages, window=window), stats, origin,
+            prefix=prefix, pipelines_dir=pipelines_dir,
+        )
     if source != "unidades":
         raise ValueError("Fonte deve ser contratos ou unidades")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*\.csv", csv_object):
@@ -363,7 +368,9 @@ def run(
             "source": "s3_publico", "object": csv_object,
             **download_csv(path, object_name=csv_object, expected_sha256=csv_sha256.lower()),
         }
-        return publish_raw(source, csv_rows(path, stats), stats, origin)
+        return publish_raw(
+            source, csv_rows(path, stats), stats, origin, prefix=prefix, pipelines_dir=pipelines_dir,
+        )
 
 
 def main() -> None:

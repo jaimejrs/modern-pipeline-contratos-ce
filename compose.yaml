@@ -1,5 +1,8 @@
 x-airflow-common: &airflow-common
-  image: apache/airflow:3.4.0
+  image: conecta-bi/airflow:3.4.0
+  build:
+    context: .
+    dockerfile: airflow/Dockerfile
   user: "${AIRFLOW_UID:-50000}:0"
   restart: unless-stopped
   environment: &airflow-environment
@@ -78,6 +81,19 @@ services:
   airflow-scheduler:
     <<: *airflow-common
     command: scheduler
+    environment:
+      <<: *airflow-environment
+      APP_ENV: ${APP_ENV:-dev}
+      MINIO_BUCKET_DEV: ${MINIO_BUCKET_DEV:-lake-dev}
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-}
+      CEARA_API_BASE_URL: ${CEARA_API_BASE_URL:-https://api-dados-abertos.cearatransparente.ce.gov.br}
+      AIRFLOW_RAW_BRONZE_STATE_DIR: /opt/airflow/raw-bronze-state
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags:ro
+      - ./airflow/logs:/opt/airflow/logs
+      - ./airflow/state:/opt/airflow/raw-bronze-state
     depends_on:
       postgres:
         condition: service_healthy

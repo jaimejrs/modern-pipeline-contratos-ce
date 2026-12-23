@@ -15,6 +15,7 @@ secrets/
 *.log
 logs/
 airflow/logs/
+airflow/state/
 lake/
 
 # Obsidian — estado local de interface (evita conflitos de merge)
