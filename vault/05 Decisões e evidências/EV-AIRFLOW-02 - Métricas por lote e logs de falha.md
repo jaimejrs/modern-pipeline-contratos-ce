@@ -1,11 +1,11 @@
 ---
 id: "EV-AIRFLOW-02"
 tipo: "evidencia"
-estado: "rascunho"
+estado: "aprovado"
 criado_em: "2026-12-23"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-23"
-ultimo_resumo: "Registrou a atualização dos serviços e a validação dos logs saneados do SCRUM-127."
+ultimo_resumo: "Registrou o aceite de DE - Jaime à implementação e à validação do SCRUM-127."
 apoio_ia: "ChatGPT"
 resumo: "DAG pausada no servidor e métricas de sucesso e falha validadas em Airflow isolado."
 tags:
@@ -46,4 +46,8 @@ A versão `564c66b` do SCRUM-127 foi executada em Airflow 3.4.0 com LocalExecuto
 
 A DAG da revisão integrada está disponível e pausada no servidor. A implementação das métricas permanece na branch de trabalho e foi validada em ambiente isolado. Ruff, build da imagem, `pip check` e 31 testes passaram. Na configuração do scheduler do servidor, as duas variáveis de credenciais do MinIO estavam sem valor válido durante a atualização. Configure o acesso antes do primeiro disparo real para medir uso de memória e swap nesse ambiente.
 
-O formato dos eventos e os passos de operação estão em [docs/infra-servidor.md](../../docs/infra-servidor.md). A evidência aguarda revisão humana.
+O formato dos eventos e os passos de operação estão em [docs/infra-servidor.md](../../docs/infra-servidor.md).
+
+## Aceite
+
+Em 2026-12-23, DE - Jaime (Jaime Teixeira) aprovou explicitamente nesta conversa a implementação e a validação do SCRUM-127, incluindo as métricas por lote, as categorias de falha e a verificação dos logs saneados no ensaio isolado.
