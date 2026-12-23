@@ -22,9 +22,12 @@ insumos_sugeridos:
 evidencias:
   - "[[EV-AIRFLOW-01 - Validação da DAG Raw Bronze]]"
   - "[[EV-AIRFLOW-02 - Métricas por lote e logs de falha]]"
+  - "[[EV-AIRFLOW-03 - Prontidão da execução até a Gold]]"
+  - "[[EV-AIRFLOW-04 - Conta de serviço do scheduler no MinIO]]"
+  - "[[EV-AIRFLOW-05 - Janela real Raw e Bronze no Airflow]]"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-23"
-ultimo_resumo: "Vinculou a atualização do Airflow e a validação das métricas do SCRUM-127."
+ultimo_resumo: "Vinculou a execução real no Airflow e a conciliação por chave até a Bronze."
 apoio_ia: "ChatGPT"
 ---
 
