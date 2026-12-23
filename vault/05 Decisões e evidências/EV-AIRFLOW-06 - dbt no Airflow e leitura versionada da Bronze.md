@@ -1,11 +1,11 @@
 ---
 id: "EV-AIRFLOW-06"
 tipo: "evidencia"
-estado: "rascunho"
+estado: "aprovado"
 criado_em: "2026-12-23"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-23"
-ultimo_resumo: "Registrou a atualização do scheduler e a conciliação da Bronze Delta real no lake-dev."
+ultimo_resumo: "Registrou o aceite de DE - Jaime à instalação do dbt/DuckDB e à leitura da Bronze real."
 apoio_ia: "ChatGPT"
 resumo: "Ambiente dbt/DuckDB no Airflow e leitura da Bronze com seleção explícita de versões."
 tags:
@@ -58,3 +58,7 @@ As contagens correspondem às de [[EV-AIRFLOW-05 - Janela real Raw e Bronze no A
 ## Conclusão
 
 O scheduler ativo confirmou dbt Core 1.12.8, dbt-duckdb 1.11.1 e DuckDB 2.0.1. Scheduler, processador de DAGs e banco de metadados responderam saudáveis. A DAG `raw_bronze_lake_dev` permaneceu pausada e com uma única execução registrada antes e depois da atualização. A conferência leu a Bronze sem gravar no MinIO. A leitura versionada está disponível para a integração com a Silver.
+
+## Aceite
+
+Em 2026-12-23, DE - Jaime (Jaime Teixeira) aprovou explicitamente nesta conversa a instalação do dbt/DuckDB no scheduler do Airflow e a validação da leitura versionada das tabelas Bronze Delta reais no lake-dev. O aceite cobre a preparação do ambiente e a conciliação registrada nesta evidência.
