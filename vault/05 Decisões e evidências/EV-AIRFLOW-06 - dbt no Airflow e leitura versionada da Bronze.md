@@ -5,7 +5,7 @@ estado: "rascunho"
 criado_em: "2026-12-23"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-23"
-ultimo_resumo: "Registrou o ensaio local de versões Delta e o bloqueio da validação no scheduler."
+ultimo_resumo: "Registrou a atualização do scheduler e a conciliação da Bronze Delta real no lake-dev."
 apoio_ia: "ChatGPT"
 resumo: "Ambiente dbt/DuckDB no Airflow e leitura da Bronze com seleção explícita de versões."
 tags:
@@ -43,6 +43,18 @@ O teste usa o adaptador dbt-duckdb e `delta_scan` com as versões fornecidas. O 
 
 A imagem final foi construída, executou o comando empacotado e passou no `pip check`. No teste isolado, a rede permitia somente o MinIO de teste. O comando de conferência usou as extensões já presentes na imagem.
 
+## Conferência no servidor
+
+Em 2026-12-23, a imagem `conecta-bi/airflow:dbt-bronze-3da2694` foi construída a partir da revisão integrada `c3a75b5` com o ambiente dbt da revisão `3da2694`. A primeira conferência rodou em um contêiner temporário na rede do Airflow, com a conta de serviço do scheduler. Após a conciliação, apenas o scheduler foi recriado e a leitura foi repetida no serviço ativo.
+
+| Tabela e versão no lake-dev | Linhas | Chaves distintas | Diferença para a referência |
+| --- | ---: | ---: | ---: |
+| `bronze/contratos` v0 | 636.943 | 636.943 | 0 |
+| `bronze/contratos` v1 | 636.943 | 636.943 | 0 |
+| `bronze/unidades` v0 | 5.023 | 5.023 | 0 |
+
+As contagens correspondem às de [[EV-AIRFLOW-05 - Janela real Raw e Bronze no Airflow]]. A v1 de contratos tem observação máxima mais recente que a v0, confirmando a leitura da versão solicitada mesmo com contagens iguais. Unidades v0 apresentou 101 linhas com código iniciado por zero. A conferência no scheduler ativo reproduziu as contagens e os agregados do contêiner temporário para contratos v1 e unidades v0.
+
 ## Conclusão
 
-O ensaio local confirmou leitura de versões Delta, preservação de zeros e falha com versão inexistente. O ensaio direto no host terminou antes de comprovar a leitura real, com erro na etapa que carrega as extensões e consulta a Bronze. A imagem candidata, com extensões já empacotadas, está pronta para a conferência no contêiner. A leitura real no scheduler e sua instalação dependem da autorização interativa do Docker. A DAG permaneceu pausada e sem novos disparos nesta sessão.
+O scheduler ativo confirmou dbt Core 1.12.8, dbt-duckdb 1.11.1 e DuckDB 2.0.1. Scheduler, processador de DAGs e banco de metadados responderam saudáveis. A DAG `raw_bronze_lake_dev` permaneceu pausada e com uma única execução registrada antes e depois da atualização. A conferência leu a Bronze sem gravar no MinIO. A leitura versionada está disponível para a integração com a Silver.
