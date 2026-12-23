@@ -1,11 +1,11 @@
 ---
 id: "EV-AIRFLOW-05"
 tipo: "evidencia"
-estado: "rascunho"
+estado: "aprovado"
 criado_em: "2026-12-23"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-23"
-ultimo_resumo: "Registrou a execução real de uma janela no Airflow e a conciliação Raw e Bronze por chave."
+ultimo_resumo: "Registrou o aceite de DE - Jaime à execução real e à conciliação até a Bronze."
 apoio_ia: "ChatGPT"
 resumo: "Primeira janela real no Airflow do servidor, validada até a Bronze no lake-dev."
 tags:
@@ -46,4 +46,8 @@ O manifesto do lote `7ca331fed36f4cf6884d992d62a7bc15` foi consultado diretament
 
 ## Conclusão
 
-A janela real foi conciliada até a Bronze e a DAG foi confirmada pausada. A execução comprova Raw e Bronze no Airflow com dados reais. O aceite ponta a ponta do SCRUM-128 depende da transformação Silver, da Gold e das verificações listadas na [[EV-AIRFLOW-03 - Prontidão da execução até a Gold]]. A evidência aguarda revisão humana.
+A janela real foi conciliada até a Bronze e a DAG foi confirmada pausada. A execução comprova Raw e Bronze no Airflow com dados reais. O aceite ponta a ponta do SCRUM-128 depende da transformação Silver, da Gold e das verificações listadas na [[EV-AIRFLOW-03 - Prontidão da execução até a Gold]].
+
+## Aceite
+
+Em 2026-12-23, DE - Jaime (Jaime Teixeira) aprovou explicitamente nesta conversa a execução da janela de 03/06/2024 no lake-dev e a conciliação dos 218 contratos da API até a Bronze. O aceite cobre esse recorte da US-09 e a conferência registrada nesta evidência.
