@@ -1,11 +1,11 @@
 ---
 id: "DEC-AIRFLOW-01"
 tipo: "decisao"
-estado: "proposto"
+estado: "aprovado"
 criado_em: "2026-12-22"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-22"
-ultimo_resumo: "Definiu a ordem da DAG e as entradas, saídas e condições de retomada de cada etapa."
+ultimo_resumo: "Registrou o aceite de DE - Jaime ao desenho do SCRUM-125."
 apoio_ia: "ChatGPT"
 resumo: "Contrato de execução serial da carga incremental até a publicação validada da Gold no lake-dev."
 tags:
@@ -70,6 +70,10 @@ Adotar a sequência abaixo para a primeira DAG no `lake-dev`. Identificar cada e
 | SCRUM-127 | Logs trazem etapa, janela, lote, tentativas, duração, contagens, versões Delta e categoria saneada da falha. Medir pico de RSS e swap no servidor. Segredos e payloads ficam fora dos logs e das mensagens entre tarefas. |
 | SCRUM-128 | Uma janela de dados reais chega à Gold validada no `lake-dev`. Reaplicar o mesmo lote deixa chaves, valores e quantidade de versões SCD2 estáveis. Interromper após o snapshot e antes da ativação da Gold e comprovar a retomada, com reconciliação e sem perda da publicação anterior. |
 
+## Aceite
+
+Em 2026-12-22, DE - Jaime (Jaime Teixeira) aprovou explicitamente nesta conversa o desenho do SCRUM-125 e autorizou a implementação Raw → Bronze do SCRUM-126.
+
 ## Notas afetadas
 
 [[US-09 - Orquestração no Airflow]] · [[US-10 - Silver e cadastro de órgãos]] · [[US-11 - Histórico e camada Gold]] · [[US-12 - Testes de qualidade dbt]] · [[Matriz de reconciliação]].
@@ -79,3 +83,4 @@ Adotar a sequência abaixo para a primeira DAG no `lake-dev`. Identificar cada e
 | Data | Papel / Autor | Apoio IA | O que mudou |
 | --- | --- | --- | --- |
 | 2026-12-22 | DE - Jaime | ChatGPT | Propôs o encadeamento, as condições de retomada e os testes por card do Airflow. |
+| 2026-12-22 | DE - Jaime | ChatGPT | Registrou o aceite explícito do SCRUM-125. |
