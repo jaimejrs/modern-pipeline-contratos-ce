@@ -1,11 +1,11 @@
 ---
 id: "EV-AIRFLOW-01"
 tipo: "evidencia"
-estado: "rascunho"
+estado: "aprovado"
 criado_em: "2026-12-22"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-22"
-ultimo_resumo: "Registrou a conferência dos parâmetros, da retentativa e da fila de execuções da DAG Raw Bronze."
+ultimo_resumo: "Registrou o aceite de DE - Jaime à implementação e à validação do SCRUM-126."
 apoio_ia: "ChatGPT"
 resumo: "Ensaio do SCRUM-126 com o scheduler do Airflow, falha HTTP controlada e Delta no MinIO isolado."
 tags:
@@ -46,4 +46,8 @@ Uma API HTTP de teste serviu as janelas de assinatura de 03 e 04/06/2024 com dua
 
 Os controles do SCRUM-126 passaram. A imagem foi construída, o `pip check` passou e a suíte executou 29 testes com sucesso. Ruff e a validação do Compose também passaram. A execução integrada reutilizou a tabela de cadastro. O ramo de CSV novo foi conferido no teste controlado de origem; a captura de um novo CSV real permanece fora deste ensaio. O agendamento, as métricas completas e a execução até a Gold seguem seus cards próprios.
 
-O código está em [airflow/dags/raw_bronze.py](../../airflow/dags/raw_bronze.py). As instruções de disparo e recuperação estão em [docs/infra-servidor.md](../../docs/infra-servidor.md). A evidência aguarda revisão humana.
+O código está em [airflow/dags/raw_bronze.py](../../airflow/dags/raw_bronze.py). As instruções de disparo e recuperação estão em [docs/infra-servidor.md](../../docs/infra-servidor.md).
+
+## Aceite
+
+Em 2026-12-22, DE - Jaime (Jaime Teixeira) aprovou explicitamente nesta conversa a implementação e a validação do SCRUM-126, incluindo os parâmetros de janela, a retentativa e o controle de concorrência da DAG Raw → Bronze.
