@@ -1,0 +1,6 @@
+**
+!airflow/
+!airflow/Dockerfile
+!ingestion/
+!ingestion/*.py
+!requirements-ingestion.txt
