@@ -1,11 +1,11 @@
 ---
 id: "EV-AIRFLOW-04"
 tipo: "evidencia"
-estado: "rascunho"
+estado: "aprovado"
 criado_em: "2026-12-23"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-23"
-ultimo_resumo: "Registrou a ativação e a verificação da conta de serviço do Airflow no lake-dev."
+ultimo_resumo: "Registrou o aceite de DE - Jaime à validação do acesso do scheduler ao lake-dev."
 apoio_ia: "ChatGPT"
 resumo: "Prova de acesso restrito do scheduler ao MinIO com leitura e escrita isoladas."
 tags:
@@ -47,4 +47,8 @@ A prova executou diretamente dentro do contêiner do scheduler, usando os mesmos
 
 ## Conclusão
 
-O acesso do scheduler ao `lake-dev` foi confirmado para o fluxo Raw e Bronze. A prova isolada fecha o bloqueio de autenticação registrado na EV-AIRFLOW-03. A execução real do SCRUM-128 ainda depende da Silver, da Gold e do encadeamento dbt no Airflow. A evidência aguarda revisão humana.
+O acesso do scheduler ao `lake-dev` foi confirmado para o fluxo Raw e Bronze. A prova isolada fecha o bloqueio de autenticação registrado na EV-AIRFLOW-03. A execução real do SCRUM-128 ainda depende da Silver, da Gold e do encadeamento dbt no Airflow.
+
+## Aceite
+
+Em 2026-12-23, DE - Jaime (Jaime Teixeira) aprovou explicitamente nesta conversa a validação da conta de serviço do scheduler, sua restrição ao lake-dev e a prova isolada de leitura e escrita.
