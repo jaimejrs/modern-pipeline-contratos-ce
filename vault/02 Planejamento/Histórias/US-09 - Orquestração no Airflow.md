@@ -19,10 +19,11 @@ responsaveis:
 insumos_sugeridos:
   - "[[US-07 - Extração para Raw]]"
   - "[[US-08 - Bronze idempotente]]"
-evidencias: []
+evidencias:
+  - "[[EV-AIRFLOW-01 - Validação da DAG Raw Bronze]]"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-22"
-ultimo_resumo: "Vinculou a proposta de ordem, controles e retomada da DAG do SCRUM-125."
+ultimo_resumo: "Vinculou a validação da DAG Raw Bronze do SCRUM-126."
 apoio_ia: "ChatGPT"
 ---
 
