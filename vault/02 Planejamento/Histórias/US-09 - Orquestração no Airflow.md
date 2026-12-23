@@ -21,9 +21,10 @@ insumos_sugeridos:
   - "[[US-08 - Bronze idempotente]]"
 evidencias:
   - "[[EV-AIRFLOW-01 - Validação da DAG Raw Bronze]]"
+  - "[[EV-AIRFLOW-02 - Métricas por lote e logs de falha]]"
 atualizado_por: "DE - Jaime"
-atualizado_em: "2026-12-22"
-ultimo_resumo: "Vinculou a validação da DAG Raw Bronze do SCRUM-126."
+atualizado_em: "2026-12-23"
+ultimo_resumo: "Vinculou a atualização do Airflow e a validação das métricas do SCRUM-127."
 apoio_ia: "ChatGPT"
 ---
 

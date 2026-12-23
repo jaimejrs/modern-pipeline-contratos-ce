@@ -13,6 +13,7 @@ from tempfile import TemporaryDirectory
 from ingestion import bronze_bootstrap as bronze
 from ingestion import bronze_merge, raw_history
 from ingestion import raw_pilot as raw
+from ingestion.airflow_metrics import measure_batch
 
 
 class RunRejected(ValueError):
@@ -120,47 +121,56 @@ def read_manifest(client, prefix, source, expected_origin):
     return manifest
 
 
-def capture(db, state, run_id, config, prefixes, *, allow_capture):
+def capture(db, state, run_id, config, prefixes, events, *, allow_capture):
     client = raw.dev_client()
     manifests = {}
     for source, prefix in prefixes.items():
-        origin = source_origin(config, source)
-        manifest = read_manifest(client, prefix, source, origin)
-        if manifest is None:
-            if not allow_capture:
-                raise RunRejected("Manifesto desapareceu após o início do MERGE")
-            if client.list_objects_v2(Bucket=raw_history.BUCKET, Prefix=prefix, MaxKeys=1).get("KeyCount", 0):
-                # Um Parquet órfão nunca é anexado à nova tentativa.
-                prefix = prefixes[source] = raw.new_prefix(source)
-                with db:
-                    db.execute("UPDATE runs SET prefixes = ? WHERE id = ?", (json.dumps(prefixes), run_id))
-            with TemporaryDirectory(prefix="dlt-", dir=state) as folder:
-                opts = {"prefix": prefix, "pipelines_dir": folder}
-                if source == "contratos":
-                    window = tuple(date.fromisoformat(config[key]) for key in ("start_date", "end_date"))
-                    raw.run(source, window=window, max_pages=config["max_pages"], **opts)
-                else:
-                    raw.run(source, csv_object=config["csv_object"], csv_sha256=config["csv_sha256"], **opts)
+        with measure_batch(events, "captura", source, prefix, config) as sample:
+            origin = source_origin(config, source)
             manifest = read_manifest(client, prefix, source, origin)
+            sample["reused"] = manifest is not None
             if manifest is None:
-                raise raw.SourceError("Manifesto ausente após a captura")
-        manifests[source] = {"manifest": prefix + "_manifest.json", "rows": manifest["extracted_rows"]}
+                if not allow_capture:
+                    raise RunRejected("Manifesto desapareceu após o início do MERGE")
+                if client.list_objects_v2(Bucket=raw_history.BUCKET, Prefix=prefix, MaxKeys=1).get("KeyCount", 0):
+                    # Um Parquet órfão nunca é anexado à nova tentativa.
+                    prefix = prefixes[source] = sample["prefix"] = raw.new_prefix(source)
+                    with db:
+                        db.execute("UPDATE runs SET prefixes = ? WHERE id = ?", (json.dumps(prefixes), run_id))
+                with TemporaryDirectory(prefix="dlt-", dir=state) as folder:
+                    opts = {"prefix": prefix, "pipelines_dir": folder}
+                    if source == "contratos":
+                        window = tuple(date.fromisoformat(config[key]) for key in ("start_date", "end_date"))
+                        raw.run(source, window=window, max_pages=config["max_pages"], **opts)
+                    else:
+                        raw.run(source, csv_object=config["csv_object"], csv_sha256=config["csv_sha256"], **opts)
+                manifest = read_manifest(client, prefix, source, origin)
+                if manifest is None:
+                    raise raw.SourceError("Manifesto ausente após a captura")
+            sample.update(rows=manifest["extracted_rows"], pages=manifest.get("pages"))
+            manifests[source] = {"manifest": prefix + "_manifest.json", "rows": manifest["extracted_rows"]}
     return manifests
 
 
-def merge(db, state, run_id, config, prefixes):
+def merge(db, state, run_id, config, prefixes, events):
     client = raw.dev_client()
     for source, prefix in prefixes.items():
-        if read_manifest(client, prefix, source, source_origin(config, source)) is None:
-            raise raw.SourceError("Manifesto reservado ausente antes do MERGE")
+        with measure_batch(events, "manifesto", source, prefix, config):
+            if read_manifest(client, prefix, source, source_origin(config, source)) is None:
+                raise raw.SourceError("Manifesto reservado ausente antes do MERGE")
     with db:
         db.execute("UPDATE runs SET stage = 'merging' WHERE id = ?", (run_id,))
-    result = {source: bronze_merge.run(prefix + "_manifest.json", state)
-              for source, prefix in prefixes.items()}
+    result = {}
+    for source, prefix in prefixes.items():
+        with measure_batch(events, "merge", source, prefix, config) as sample:
+            result[source] = bronze_merge.run(prefix + "_manifest.json", state)
+            sample.update(result[source])
     if "unidades" not in prefixes:
-        _, _, options = bronze.storage_clients()
-        table = bronze.DeltaTable(f"{bronze.BRONZE}/unidades", storage_options=options)
-        result["unidades"] = {"version_after": table.version(), "reused": True}
+        with measure_batch(events, "referencia", "unidades", "", config) as sample:
+            _, _, options = bronze.storage_clients()
+            table = bronze.DeltaTable(f"{bronze.BRONZE}/unidades", storage_options=options)
+            result["unidades"] = {"version_after": table.version(), "reused": True}
+            sample.update(result["unidades"])
     return result
 
 
@@ -171,8 +181,9 @@ def state_directory():
     return state
 
 
-def run_step(step, run_id, params):
+def run_step(step, run_id, params, *, events=None):
     config = validate_params(params)
+    events = [] if events is None else events
     state = state_directory()
     with locked_state(state) as db:
         prefixes, stage, completed = get_run(db, run_id, config, step)
@@ -181,9 +192,9 @@ def run_step(step, run_id, params):
         if step == "prepare":
             return {"sources": list(prefixes), "start_date": config["start_date"], "end_date": config["end_date"]}
         if step == "raw":
-            return capture(db, state, run_id, config, prefixes, allow_capture=stage == "reserved")
+            return capture(db, state, run_id, config, prefixes, events, allow_capture=stage == "reserved")
         if step == "bronze":
-            result = merge(db, state, run_id, config, prefixes)
+            result = merge(db, state, run_id, config, prefixes, events)
             with db:
                 db.execute("UPDATE runs SET stage = 'done', result = ? WHERE id = ?", (json.dumps(result), run_id))
             return result

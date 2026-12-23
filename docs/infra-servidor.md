@@ -92,6 +92,20 @@ sudo docker compose exec airflow-scheduler python -m ingestion.raw_bronze \
 O comando preserva os objetos Raw e impede que a execução encerrada seja
 retomada. Quando o MERGE já tiver iniciado, retome o DagRun original.
 
+Nos logs das tarefas, procure linhas com `metric` seguidas de JSON.
+`raw_bronze_batch` identifica a janela, a fonte, a etapa, a tentativa e
+o lote, quando existe. Em `phase=captura`, confira linhas e páginas.
+Em `phase=merge`, confira linhas de origem, inseridas, atualizadas,
+sem alteração e versões Delta. A fase `manifesto` registra a verificação
+anterior à escrita e a fase `referencia` registra a versão do cadastro
+reutilizado. Para somar linhas, use a fase correspondente ao dado desejado.
+
+`raw_bronze_task` traz situação, duração, pico de RSS do processo e
+swap do processo no momento da medição em Linux. Na falha, a tarefa
+registra uma categoria saneada. Os eventos usam campos definidos no
+código, sem anexar linha da fonte, mensagem original de cliente ou
+configuração de acesso.
+
 Os buckets `lake-dev` e `lake-prod` foram criados pelo console MinIO. O
 versionamento do `lake-prod` é configurado pela API S3; quando ativado,
 monitore o uso do disco porque versões antigas ocupam espaço adicional.
