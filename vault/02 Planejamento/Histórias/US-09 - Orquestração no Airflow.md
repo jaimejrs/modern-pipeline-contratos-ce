@@ -22,9 +22,10 @@ insumos_sugeridos:
 evidencias:
   - "[[EV-AIRFLOW-01 - Validação da DAG Raw Bronze]]"
   - "[[EV-AIRFLOW-02 - Métricas por lote e logs de falha]]"
+  - "[[EV-AIRFLOW-03 - Prontidão da execução até a Gold]]"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-23"
-ultimo_resumo: "Vinculou a atualização do Airflow e a validação das métricas do SCRUM-127."
+ultimo_resumo: "Vinculou a conferência de prontidão do SCRUM-128 para a execução até a Gold real."
 apoio_ia: "ChatGPT"
 ---
 
