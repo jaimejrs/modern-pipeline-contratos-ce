@@ -23,9 +23,10 @@ evidencias:
   - "[[EV-AIRFLOW-01 - Validação da DAG Raw Bronze]]"
   - "[[EV-AIRFLOW-02 - Métricas por lote e logs de falha]]"
   - "[[EV-AIRFLOW-03 - Prontidão da execução até a Gold]]"
+  - "[[EV-AIRFLOW-04 - Conta de serviço do scheduler no MinIO]]"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-23"
-ultimo_resumo: "Vinculou a conferência de prontidão do SCRUM-128 para a execução até a Gold real."
+ultimo_resumo: "Vinculou a prova de acesso da conta de serviço do scheduler ao lake-dev."
 apoio_ia: "ChatGPT"
 ---
 

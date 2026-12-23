@@ -5,7 +5,7 @@ estado: "rascunho"
 criado_em: "2026-12-23"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-23"
-ultimo_resumo: "Registrou o deploy do PR #32 e conferiu as condições de execução até a Gold real."
+ultimo_resumo: "Vinculou a validação posterior do acesso do scheduler ao MinIO."
 apoio_ia: "ChatGPT"
 resumo: "Verificação do Airflow, acesso ao lake-dev e dependências para executar o SCRUM-128."
 tags:
@@ -52,3 +52,5 @@ A conferência do SCRUM-128 começou e o ensaio ponta a ponta ainda depende das 
 3. **Engenharia e Dados:** incluir no Airflow o dbt, a publicação Delta e o bloqueio de ativação da Gold até a reconciliação. Rodar uma janela real, registrar versões e contagens por camada, conferir chaves únicas, os valores em centavos e os órfãos, e repetir o lote para verificar que a reexecução não altera os totais nem abre versões SCD2 duplicadas. Usar [[Matriz de reconciliação]] para o aceite.
 
 A nota registra a prontidão observada e aguarda revisão humana.
+
+Em 2026-12-23, o acesso do scheduler foi configurado e validado em [[EV-AIRFLOW-04 - Conta de serviço do scheduler no MinIO]].
