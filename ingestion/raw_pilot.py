@@ -40,6 +40,10 @@ class SourceError(RuntimeError):
     """Falha saneada da fonte ou de consistência do lote."""
 
 
+class SourceUnavailable(SourceError):
+    """O orçamento de retentativas da fonte foi esgotado."""
+
+
 def request(url: str, *, attempts: int = 3):
     """Repete somente erros transitórios; não registra payload ou URL."""
     for attempt in range(attempts):
@@ -55,9 +59,9 @@ def request(url: str, *, attempts: int = 3):
         except (URLError, TimeoutError) as exc:
             delay = 2**attempt
             if attempt == attempts - 1:
-                raise SourceError(f"Falha de rede: {type(exc).__name__}") from None
+                raise SourceUnavailable(f"Falha de rede: {type(exc).__name__}") from None
         if attempt == attempts - 1:
-            raise SourceError("Esgotadas tentativas para resposta transitória") from None
+            raise SourceUnavailable("Esgotadas tentativas para resposta transitória") from None
         time.sleep(delay)
     raise AssertionError("sem resposta após tentativas")
 
