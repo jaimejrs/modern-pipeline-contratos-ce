@@ -25,9 +25,10 @@ evidencias:
   - "[[EV-AIRFLOW-03 - Prontidão da execução até a Gold]]"
   - "[[EV-AIRFLOW-04 - Conta de serviço do scheduler no MinIO]]"
   - "[[EV-AIRFLOW-05 - Janela real Raw e Bronze no Airflow]]"
+  - "[[EV-AIRFLOW-06 - dbt no Airflow e leitura versionada da Bronze]]"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-23"
-ultimo_resumo: "Vinculou a execução real no Airflow e a conciliação por chave até a Bronze."
+ultimo_resumo: "Vinculou o ensaio do ambiente dbt e da leitura versionada da Bronze."
 apoio_ia: "ChatGPT"
 ---
 

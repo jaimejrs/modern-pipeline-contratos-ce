@@ -8,6 +8,7 @@
 *.json text eol=lf
 *.base text eol=lf
 *.sh text eol=lf
+airflow/dbt/bronze-check text eol=lf
 *.ps1 text eol=crlf
 *.pdf binary
 *.png binary

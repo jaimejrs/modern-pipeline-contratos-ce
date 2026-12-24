@@ -1,0 +1,27 @@
+conecta_bi_bronze_probe:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ":memory:"
+      threads: 2
+      config_options:
+        extension_directory: /opt/airflow/duckdb-extensions
+        custom_extension_repository: https://extensions.duckdb.org
+      settings:
+        TimeZone: UTC
+        memory_limit: 2GB
+      extensions:
+        - httpfs
+        - aws
+        - delta
+      secrets:
+        - name: minio_bronze
+          type: s3
+          provider: credential_chain
+          chain: env
+          region: us-east-1
+          endpoint: "{{ env_var('CONECTA_DBT_S3_ENDPOINT') }}"
+          url_style: path
+          use_ssl: "{{ env_var('CONECTA_DBT_S3_SSL') == 'true' }}"
+          scope: "s3://lake-dev/bronze/"
