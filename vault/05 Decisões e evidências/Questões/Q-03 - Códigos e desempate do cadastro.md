@@ -4,7 +4,7 @@ tipo: "questao"
 estado: "aberto"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-26"
-ultimo_resumo: "Separou a cobertura anual, a ausência de órgão e a divergência entre os códigos encontrados."
+ultimo_resumo: "Detalhou a presença dos códigos em outros anos e a concentração das divergências em 2026."
 apoio_ia: "ChatGPT"
 resumo: "Como preservar zeros, definir largura válida e obter uma descrição por código quando o S3 contém duplicatas?"
 tags:
@@ -38,6 +38,8 @@ O caso exige integridade, preservação de zeros e tratamento de órfãos. A arq
 No CSV observado em 06/12/2026, `codigo` tem seis caracteres, não se repete em `(ano,codigo)` e pode começar por zero. `codigoorgao` tem oito caracteres e se repete entre unidades: 4.353 linhas excedentes na contagem por `(ano,codigoorgao)`. Em 200 contratos de novembro de 2026, `cod_gestora` da API apareceu em `codigo` de 2026 em 200 casos; somente 146 pares `cod_gestora` + `cod_orgao` corresponderam a `codigo` + `codigoorgao`. Não foi aprovado um join: investigar os 54 desencontros, outros anos e a semântica de `ano`. [[EV-S3-01 - Perfil do cadastro de unidades gestoras]]
 
 No corte completo da [[EV-BR-07 - Associação anual da Bronze e exceções]], 165 instrumentos têm órgão válido sem UG encontrada. Em outros 35, os dois códigos existem, mas a UG aponta para outro órgão. Preservar o vínculo direto de órgão e sinalizar a divergência. O teste de cardinalidade passou. A equivalência semântica e os rótulos ainda exigem validação.
+
+[[EV-BR-08 - Diagnóstico dos vínculos e dos rateios]] separou 31 códigos ausentes em todo o CSV (10.646 instrumentos) e três encontrados somente em outros exercícios (28). Investigar primeiro os códigos de 2026 `24200184`, `24200214` e `24200204`. Preservar a referência anual até validação da semântica.
 
 ## Proposta em revisão
 
