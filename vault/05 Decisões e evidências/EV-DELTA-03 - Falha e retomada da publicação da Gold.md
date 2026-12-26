@@ -5,7 +5,7 @@ estado: "rascunho"
 criado_em: "2026-12-26"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-26"
-ultimo_resumo: "Registrou a falha simulada entre dimensão e fato e a retomada no disco e no MinIO."
+ultimo_resumo: "Distinguiu a retomada do snapshot da Silver da recuperação do publicador da Gold."
 apoio_ia: "ChatGPT"
 resumo: "O leitor manteve R$ 125,60 durante a falha simulada. A retomada publicou R$ 135,61 e a repetição preservou as versões no disco e no MinIO."
 tags:
@@ -63,4 +63,4 @@ O ensaio atende ao cenário sintético de interrupção entre dimensão e fato p
 
 A interrupção foi uma exceção controlada no mesmo processo. Cada invocação cria uma área nova. Permanecem em aberto a recuperação depois de encerrar o processo, a concorrência entre escritores, o manifesto com linhagem completa, a atualização real do Power BI e a conciliação da população de negócio conforme a [[Matriz de reconciliação]]. Revisão humana pendente.
 
-Próxima prova de engenharia para a US-11 — executar um snapshot dbt em DuckDB, interromper antes de gravar o histórico Delta, reabrir o estado persistido e repetir o lote. Conferir identidade das versões, intervalos contíguos, uma versão aberta por ISN e ausência de duplicação.
+A [[EV-DELTA-04 - Retomada do snapshot dbt na Silver Delta]] cobre outro ponto de interrupção, após o build do snapshot da Silver e antes da gravação Delta. A recuperação do publicador da Gold após encerramento do processo continua pendente.
