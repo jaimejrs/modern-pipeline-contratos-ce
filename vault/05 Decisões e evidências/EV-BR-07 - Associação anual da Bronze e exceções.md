@@ -5,7 +5,7 @@ estado: "rascunho"
 criado_em: "2026-12-26"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-26"
-ultimo_resumo: "Conciliou as associações anuais e detalhou as exceções da EV-BR-06."
+ultimo_resumo: "Vinculou a investigação dos rateios e das divergências por exercício à EV-BR-08."
 apoio_ia: "ChatGPT"
 resumo: "A junção preservou 199.791 ISNs e R$ 110.822.959.240,69. Houve 98.850 instrumentos fora da cobertura e 10.674 sem órgão em ano coberto."
 tags:
@@ -112,5 +112,7 @@ As seis categorias abaixo já compõem o total elegível. Somam 9.233 instrument
 ## Conclusão
 
 O teste satisfez o critério de ausência de multiplicação no recorte da US-10. Para a implementação dbt, repetir as verificações sobre o mesmo corte e comparar também os conjuntos de ISNs. Testar em separado a falta de cobertura, a ausência de correspondência em ano coberto e os 35 pares com ambos os códigos válidos e vínculo divergente.
+
+**Seguimento.** [[EV-BR-08 - Diagnóstico dos vínculos e dos rateios]] identificou 5.437 rateios entre os 6.397 casos de 2026 e separou o impacto financeiro por tipo sem alterar o recorte.
 
 Revisão humana pendente sobre o significado dos códigos, a classificação de subvenções e o tratamento de precisão. Manter a referência da EV-BR-06 até decisão documentada. [[Q-02 - Grão, chaves e versão da fato]] · [[IND-06 - Contratos sem órgão correspondente]]
