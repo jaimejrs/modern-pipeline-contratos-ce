@@ -3,8 +3,8 @@ id: "US-05"
 tipo: "historia"
 estado: "planejado"
 atualizado_por: "DE - Jaime"
-atualizado_em: "2026-12-13"
-ultimo_resumo: "Vinculou a proposta de modelagem e o ensaio de cardinalidade para revisão."
+atualizado_em: "2026-12-26"
+ultimo_resumo: "Vinculou a evidência de cardinalidade da Bronze histórica aos critérios de grão e chave."
 apoio_ia: "ChatGPT"
 resumo: "Desenhar modelo dimensional (Star Schema), granularidade da Fato e regras de associação (zeros à esquerda, órfãos, SCD2)"
 tags:
@@ -22,6 +22,7 @@ responsaveis:
 insumos_sugeridos:
   - "[[US-04 - Exploração da API e do S3]]"
 evidencias:
+  - "[[EV-BR-05 - Validação histórica de id e isn_sic]]"
   - "[[EV-MOD-01 - Ensaio de associação e totais]]"
 ---
 
