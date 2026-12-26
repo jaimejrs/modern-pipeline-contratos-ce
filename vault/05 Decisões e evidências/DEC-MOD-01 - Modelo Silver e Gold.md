@@ -4,8 +4,8 @@ tipo: "decisao"
 estado: "proposto"
 criado_em: "2026-12-13"
 atualizado_por: "DE - Jaime"
-atualizado_em: "2026-12-21"
-ultimo_resumo: "Incluiu o esquema lógico da Silver e a correspondência com o piloto dbt."
+atualizado_em: "2026-12-26"
+ultimo_resumo: "Corrigiu a chave do MERGE Bronze e vinculou a auditoria de id e isn_sic nas versões v0 e v1."
 apoio_ia: "ChatGPT"
 resumo: "Silver com histórico por ISN e cadastro anual. Gold com uma linha por instrumento elegível e três dimensões."
 tags:
@@ -24,6 +24,7 @@ fontes:
   - "[[DEC-US06-MOCK-01 - Contrato da Gold sintética]]"
   - "[[Regras de integração e histórico]]"
 evidencias:
+  - "[[EV-BR-05 - Validação histórica de id e isn_sic]]"
   - "[[EV-MOD-01 - Ensaio de associação e totais]]"
   - "[[EV-API-01]]"
   - "[[EV-S3-01 - Perfil do cadastro de unidades gestoras]]"
@@ -41,7 +42,7 @@ O caso, pp. 3–4, exige preservar valores, zeros, órfãos e histórico sem dup
 
 | Escolha | Motivo e consequência |
 | --- | --- |
-| ISN como chave de negócio | 600 distintos em 600 registros. O número de contrato falta nos 111 rateios da nova amostra. Preservar também o ID de origem para detectar mudanças de identidade. |
+| ISN como chave de negócio | A Bronze contém 636.943 ISNs distintos por corte em v0 e v1. Os 218 instrumentos reobservados mantiveram o vínculo com o ID de origem (EV-BR-05). O número de contrato falta nos 111 rateios da nova amostra. Preservar também o ID de origem para detectar mudanças de identidade. |
 | Órgão e unidade gestora em consultas independentes | A junção direta com o CSV gerou 129.336 linhas para 362 instrumentos. Exigir o par como condição de órgão perderia um vínculo válido em 2024. |
 | Histórico de instrumentos na Silver e posição corrente na Gold | Somar versões antigas e novas inflaria a contratação. Os cadastros anuais preservam o exercício informado sem inventar datas de mudança. |
 | Valor de contratação original e assinatura | O valor original coincidiu em 600 linhas. Em 14, o atualizado diferiu. O início mudou o mês de três elegíveis. Valores pagos exigem outra fonte conciliada. |
@@ -50,7 +51,7 @@ O caso, pp. 3–4, exige preservar valores, zeros, órfãos e histórico sem dup
 
 ### 1. Fluxo físico e ordem da carga
 
-A Raw preserva as capturas imutáveis em Parquet. A Bronze Delta mantém os campos da origem e os metadados `_loaded_at`, `_source_file`, `_batch_id` e `_record_hash`. Seu MERGE consolida por ISN e por (ano, codigo) no cadastro. Validar conflitos do mesmo lote antes do MERGE. A correspondência 1:1 de campos não implica conservar uma linha por reextração na Bronze.
+A Raw preserva as capturas imutáveis em Parquet. A Bronze Delta mantém os campos da origem e os metadados `_loaded_at`, `_source_file`, `_batch_id` e `_record_hash`. O MERGE usa `id` nos contratos e `(ano, codigo)` no cadastro. A Silver extrai `isn_sic` de `payload_json` como chave de negócio proposta e preserva `id` para rastreabilidade. [[EV-BR-05 - Validação histórica de id e isn_sic]] Validar conflitos do mesmo lote antes do MERGE. A correspondência 1:1 de campos não implica conservar uma linha por reextração na Bronze.
 
 Processar lotes completos em ordem de observação. Após cada MERGE da API, concluir o snapshot antes de avançar para outra atualização das mesmas chaves. Se falhar, retomar esse lote. Reprocessamentos antigos isolados não podem substituir o estado mais recente. Reconstruções históricas devem reproduzir os lotes em ordem a partir da Raw. Revarrer apenas uma janela não autoriza excluir registros ausentes.
 
@@ -223,7 +224,7 @@ Mapas de SK persistentes evitam renumeração entre cargas. Usar filtros unidire
 
 **Aceite antes da publicação.** Comparar Bronze elegível, Silver corrente, Gold e BI para o mesmo lote, data e filtros. Exigir igualdade de conjuntos de ISN, linhas, contagem distinta, valor em centavos e conjunto de órfãos. Reconciliar entradas com elegíveis, exclusões e rejeições. Testar integridade das FKs, uma versão aberta por ISN e nenhum intervalo sobreposto. Reexecutar um lote e alterar um instrumento em seguida. No segundo teste, só a diferença da alteração deve aparecer na soma corrente. Ensaiar D−1, D, D+30, D+31, nulo, prorrogação e rescisão. O alerta de órfãos não remove valores.
 
-O ensaio amostral valida a cardinalidade proposta. Faltam a prova entre lotes, o período completo, o mapeamento de nomes oficiais e a conciliação com o painel. Revisão de Engenharia, Dados e BI pendente. Não há aprovação registrada para Q-02 a Q-05.
+A EV-BR-05 confirma o vínculo 1:1 entre as chaves nos dois cortes completos da Bronze, com 218 reobservações sem alteração de negócio. Faltam testar uma correção com SCD2, validar as associações no período completo, mapear os nomes oficiais e conciliar os resultados com o painel. Revisão de Engenharia, Dados e BI pendente. Não há aprovação registrada para Q-02 a Q-05.
 
 ## Notas afetadas
 
@@ -236,3 +237,4 @@ O ensaio amostral valida a cardinalidade proposta. Faltam a prova entre lotes, o
 | 2026-12-13 | DE - Jaime | ChatGPT | Proposta inicial e teste de cardinalidade documentado em EV-MOD-01. |
 | 2026-12-13 | DE - Jaime | ChatGPT | Atualização da persistência para Delta na Silver e na Gold conforme DEC-DELTA-01. |
 | 2026-12-21 | DE - Jaime | ChatGPT | Inclusão do diagrama das sete estruturas da Silver e dos vínculos com o piloto dbt. |
+| 2026-12-26 | DE - Jaime | ChatGPT | Alinhamento da chave física da Bronze ao código e da chave proposta da Silver à EV-BR-05. |
