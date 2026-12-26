@@ -5,7 +5,7 @@ estado: "rascunho"
 criado_em: "2026-12-26"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-26"
-ultimo_resumo: "Registrou a primeira medição de leitura, tipagem e associação em escala no scheduler."
+ultimo_resumo: "Vinculou o ensaio de persistência local com dados reais."
 apoio_ia: "ChatGPT"
 resumo: "A leitura e a associação em DuckDB levaram 3,579 s com pico de RSS de 1.067,21 MiB. Os 199.791 ISNs elegíveis e R$ 110.822.959.240,69 foram preservados."
 tags:
@@ -72,4 +72,4 @@ O total inclui 0,025 s fora dos blocos cronometrados. A leitura e a tipagem dos 
 
 O teste reproduziu os controles de cardinalidade e valor da US-10 para este corte da Bronze. A execução isolada não mede concorrência, variação entre leituras, materialização completa da Silver, histórico dbt ou escrita Delta. O custo de rede e de processamento não foi separado. Revisão humana pendente.
 
-Próxima medição recomendada — usar o mesmo corte de contratos, cronometrar a carga inicial do snapshot, sua repetição e a transferência para Delta local em área temporária. Conferir chaves e valores após a releitura. Medir a escrita no MinIO separadamente.
+A [[EV-DELTA-05 - Snapshot e escrita local em escala]] mediu a carga do snapshot, sua repetição e a escrita local no mesmo corte de contratos. A escrita no MinIO em escala exige medição separada.
