@@ -1,8 +1,8 @@
 ---
 id: "REG"
-atualizado_por: "DA - Renan"
-atualizado_em: "2026-12-19"
-ultimo_resumo: "Vinculou o ensaio de associação anual da Silver piloto."
+atualizado_por: "DE - Jaime"
+atualizado_em: "2026-12-26"
+ultimo_resumo: "Vinculou os testes do escritor Delta para o histórico da Silver."
 apoio_ia: "ChatGPT"
 tipo: "registro"
 estado: "documentado"
@@ -24,6 +24,8 @@ fontes:
 # Registro de decisões e evidências
 
 ## Modelagem e publicação
+
+- [[EV-SILVER-01 - Persistência do histórico de contratos em Delta]] registra a carga inicial, a correção e a reaplicação do snapshot com dados sintéticos.
 
 - [[EV-MOD-02 - Associacao anual da Silver piloto]] registra as chaves, a cobertura por gestora e órgão e a conciliação dos 2.750 instrumentos do lote piloto pelo ano de assinatura.
 
