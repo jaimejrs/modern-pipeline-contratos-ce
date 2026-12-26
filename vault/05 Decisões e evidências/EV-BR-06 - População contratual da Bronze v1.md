@@ -5,7 +5,7 @@ estado: "rascunho"
 criado_em: "2026-12-26"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-26"
-ultimo_resumo: "Registrou a população provisória, os totais por exercício e as pendências de classificação e valor."
+ultimo_resumo: "Vinculou a investigação das pendências e o cruzamento anual da EV-BR-07."
 apoio_ia: "ChatGPT"
 resumo: "A Bronze v1 tem 199.791 instrumentos elegíveis e R$ 110.822.959.240,69 pelas regras atuais. A classificação de 752 registros e um valor contratual exigem revisão."
 tags:
@@ -114,5 +114,7 @@ Usar **199.791 instrumentos e R$ 110.822.959.240,69** como referência provisór
 1. Abrir as descrições que o script agrupou em `OUTROS_TIPOS`. Os R$ 3.889.294.989,99 permanecem fora do total até revisão. Desagregar também as 9.233 linhas de `OUTRAS_SITUACOES`, já incluídas nos totais.
 2. Identificar a causa do valor inválido do contrato, sem arredondar ou substituir por zero. Entre os 199.792 candidatos, nenhum apresentou assinatura ausente ou inválida, valor ausente ou negativo. Os 228 valores iguais a zero estão incluídos e requerem conferência.
 3. Testar as duas associações anuais da US-10 sem multiplicar instrumentos. Reconciliar ISNs, linhas e centavos antes e depois. Caso mude alguma regra, registrar uma nova referência versionada.
+
+**Seguimento em 26/12/2026.** [[EV-BR-07 - Associação anual da Bronze e exceções]] identificou o tipo CONTRATO.SUBVENCAO, detalhou as situações e frações de centavo e conciliou o vínculo anual na Bronze. As decisões de escopo e precisão ainda estão abertas.
 
 Revisão humana pendente. [[Q-02 - Grão, chaves e versão da fato]] · [[Matriz de reconciliação]]
