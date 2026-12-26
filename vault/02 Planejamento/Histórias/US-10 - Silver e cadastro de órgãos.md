@@ -20,10 +20,11 @@ insumos_sugeridos:
   - "[[US-04 - Exploração da API e do S3]]"
   - "[[US-08 - Bronze idempotente]]"
 evidencias:
+  - "[[EV-BR-08 - Diagnóstico dos vínculos e dos rateios]]"
   - "[[EV-BR-07 - Associação anual da Bronze e exceções]]"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-26"
-ultimo_resumo: "Vinculou a conciliação dos vínculos anuais na Bronze à validação da Silver."
+ultimo_resumo: "Vinculou a decomposição dos motivos de ausência de órgão por exercício e tipo."
 apoio_ia: "ChatGPT"
 ---
 
@@ -42,6 +43,8 @@ Zero multiplicação de contratos no join com órgãos. ^aceite
 ## Preparar a validação
 
 [[EV-BR-07 - Associação anual da Bronze e exceções]] confirmou 199.791 ISNs e R$ 110.822.959.240,69 antes e depois dos vínculos na Bronze. Repetir o teste no dbt e na saída Silver. Separar 98.850 casos sem cobertura e 10.674 sem órgão no período coberto.
+
+No mesmo recorte, reproduzir os 28 instrumentos cujo órgão existe apenas em outro ano e os 10.646 cujo código não consta do CSV. Conferir em separado os 35 vínculos divergentes com ambos os códigos encontrados. [[EV-BR-08 - Diagnóstico dos vínculos e dos rateios]]
 
 Ler a Bronze por versão e validar a saída Silver Delta. Testar os dois vínculos anuais de [[DEC-MOD-01 - Modelo Silver e Gold]] com linhas, ISNs e soma antes e depois. Confrontar com [[EV-MOD-01 - Ensaio de associação e totais]]. [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]
 
