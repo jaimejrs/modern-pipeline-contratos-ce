@@ -20,11 +20,12 @@ insumos_sugeridos:
   - "[[US-05 - Grão e modelo dimensional]]"
   - "[[US-10 - Silver e cadastro de órgãos]]"
 evidencias:
+  - "[[EV-DELTA-03 - Falha e retomada da publicação da Gold]]"
   - "[[EV-DELTA-02 - Escrita e leitura no scheduler e MinIO]]"
   - "[[EV-BR-06 - População contratual da Bronze v1]]"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-26"
-ultimo_resumo: "Vinculou o ensaio sintético no scheduler e no MinIO à validação das tabelas Delta."
+ultimo_resumo: "Vinculou o teste de publicação parcial da Gold e identificou a retomada do snapshot como próxima prova."
 apoio_ia: "ChatGPT"
 ---
 
@@ -44,7 +45,7 @@ Contratos órfãos mapeados para `sk_orgao = -1` (`"Órgão Não Encontrado"`). 
 
 Para o mesmo corte e as mesmas regras da [[EV-BR-06 - População contratual da Bronze v1]], comparar a fato com os 199.791 ISNs elegíveis e R$ 110.822.959.240,69. Revisar as pendências do perfil antes do aceite.
 
-O piloto em [[EV-DELTA-02 - Escrita e leitura no scheduler e MinIO]] conferiu a escrita e a leitura de tabelas sintéticas. O teste de snapshot dbt e a publicação real continuam pendentes.
+O piloto em [[EV-DELTA-02 - Escrita e leitura no scheduler e MinIO]] conferiu a escrita e a leitura de tabelas sintéticas. A [[EV-DELTA-03 - Falha e retomada da publicação da Gold]] preservou a publicação anterior durante uma interrupção simulada. Ainda faltam a transferência do snapshot dbt para Delta e a publicação real.
 
 Validar a transferência do snapshot dbt para o histórico Delta. Provar fechamento e abertura de versões, retomada idempotente e construção da estrela com suas quatro versões identificadas. Conferir a retirada de instrumentos reclassificados sem perder o histórico. [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]
 
