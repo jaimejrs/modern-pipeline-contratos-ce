@@ -4,8 +4,8 @@ tipo: "decisao"
 estado: "proposto"
 criado_em: "2026-12-13"
 atualizado_por: "DE - Jaime"
-atualizado_em: "2026-12-13"
-ultimo_resumo: "Registrou a escolha de Delta nas três camadas tratadas e o plano de validação em desenvolvimento."
+atualizado_em: "2026-12-26"
+ultimo_resumo: "Referenciou a leitura versionada local do piloto de Silver e Gold."
 apoio_ia: "ChatGPT"
 resumo: "Raw em Parquet imutável, tabelas Bronze, Silver e Gold em Delta Lake no MinIO e leitura de uma publicação consistente no BI."
 tags:
@@ -26,6 +26,7 @@ fontes:
   - "[[DEC-MOD-01 - Modelo Silver e Gold]]"
   - "DE - Jaime, orientação de arquitetura em 13/12/2026"
 evidencias:
+  - "[[EV-DELTA-01 - Ensaio local de versões Silver e Gold]]"
   - "[[EV-MOD-01 - Ensaio de associação e totais]]"
   - "[[EV-RAW-01 - Execução do piloto de ingestão Raw]]"
 ---
@@ -84,6 +85,8 @@ A leitura por curinga de arquivos Parquet dentro de uma tabela Delta pode somar 
 
 ### Prova de conceito em desenvolvimento
 
+[[EV-DELTA-01 - Ensaio local de versões Silver e Gold]] registra a comparação dos cortes sintéticos em disco local. Ainda falta testar a escrita dessas tabelas no MinIO.
+
 | Ensaio | Resultado esperado e evidência |
 | --- | --- |
 | Escrita e leitura no MinIO | Gravar com o escritor escolhido e ler com DuckDB uma versão específica. Registrar versões dos pacotes, protocolo e esquema, inclusive decimais e zeros iniciais. |
@@ -106,3 +109,4 @@ Registrar os ensaios executados com [[Modelo - Evidência de validação]]. A co
 | Data | Papel / Autor | Apoio IA | O que mudou |
 | --- | --- | --- | --- |
 | 2026-12-13 | DE - Jaime | ChatGPT | Escolha dos formatos, estratégia de publicação e plano de prova de conceito. |
+| 2026-12-26 | DE - Jaime | ChatGPT | Vínculo com a evidência local de leitura por versão e limites do teste. |
