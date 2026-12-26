@@ -5,7 +5,7 @@ estado: "rascunho"
 criado_em: "2026-12-26"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-26"
-ultimo_resumo: "Mediu a carga e a repetição do snapshot sobre a Bronze v1 com escrita Delta local."
+ultimo_resumo: "Vinculou a comparação com a gravação no MinIO em escala."
 apoio_ia: "ChatGPT"
 resumo: "Carga, escrita local, repetição e conferências levaram 13,968 s. O segundo build preservou as 636.943 versões abertas e os R$ 110.822.959.240,69 elegíveis."
 tags:
@@ -72,6 +72,6 @@ A tabela Delta ocupou 26,83 MiB, com um arquivo de dados. A pasta completa ocupo
 
 ## Conclusão
 
-A execução confirma a repetibilidade do snapshot reduzido sobre o corte real e a integridade da transferência para Delta local. O ensaio de alteração e retomada da EV-DELTA-04 usou dados sintéticos. Permanecem abertos a escrita no MinIO em escala, o histórico incremental do modelo completo, a recuperação do estado persistente e os critérios da Gold na US-11. Revisão humana pendente.
+A execução confirma a repetibilidade do snapshot reduzido sobre o corte real e a integridade da transferência para Delta local. O ensaio de alteração e retomada da EV-DELTA-04 usou dados sintéticos. Permanecem abertos o histórico incremental do modelo completo, a recuperação do estado persistente e os critérios da Gold na US-11. Revisão humana pendente.
 
-Próxima prova — manter a mesma projeção e controles em um prefixo exclusivo de validação no lake-dev. Medir a escrita, a releitura e a repetição separadamente. Comparar com a referência local sem extrapolar uma execução isolada para o dimensionamento de produção.
+A [[EV-DELTA-06 - Snapshot e escrita no MinIO em escala]] repetiu a medição no MinIO com a mesma projeção e os mesmos controles.
