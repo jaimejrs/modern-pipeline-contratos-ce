@@ -5,7 +5,7 @@ estado: "rascunho"
 criado_em: "2026-12-26"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-26"
-ultimo_resumo: "Comparou os controles e tempos de escrita local e no MinIO sobre a Bronze v1."
+ultimo_resumo: "Vinculou a execução incremental com alteração controlada e reaplicação."
 apoio_ia: "ChatGPT"
 resumo: "O ensaio no MinIO levou 14,437 s e preservou 636.943 versões abertas e R$ 110.822.959.240,69 elegíveis. A listagem final do prefixo de teste voltou vazia."
 tags:
@@ -82,4 +82,4 @@ Os picos são independentes e não representam o consumo simultâneo do contêin
 
 O ensaio confirmou a gravação e a leitura no MinIO de desenvolvimento com o volume da Bronze e esquema reduzido. O prefixo definitivo da Silver, o projeto completo, a concorrência, a recuperação do estado e o aceite da US-11 continuam em aberto. Revisão humana pendente.
 
-Próxima prova — em uma cópia de teste, aumentar em R$ 0,01 o valor de um único elegível. Aplicar o fechamento e a abertura em um único MERGE Delta. Exigir 636.944 linhas históricas, 636.943 versões abertas, 199.791 elegíveis, total corrente simulado de R$ 110.822.959.240,70 e leitura preservada da v0. Reaplicar a alteração e conferir se o histórico e o número da versão permanecem estáveis.
+A [[EV-DELTA-07 - MERGE incremental e reaplicação na Silver]] executou o MERGE com uma correção simulada e reaplicou a mesma alteração no MinIO.
