@@ -5,7 +5,7 @@ estado: "proposto"
 criado_em: "2026-12-13"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-26"
-ultimo_resumo: "Registrou a validação sintética no servidor e os limites do teste de persistência no MinIO."
+ultimo_resumo: "Vinculou o teste de publicação parcial da Gold e identificou a retomada do snapshot como próxima prova."
 apoio_ia: "ChatGPT"
 resumo: "Raw em Parquet imutável, tabelas Bronze, Silver e Gold em Delta Lake no MinIO e leitura de uma publicação consistente no BI."
 tags:
@@ -26,6 +26,7 @@ fontes:
   - "[[DEC-MOD-01 - Modelo Silver e Gold]]"
   - "DE - Jaime, orientação de arquitetura em 13/12/2026"
 evidencias:
+  - "[[EV-DELTA-03 - Falha e retomada da publicação da Gold]]"
   - "[[EV-DELTA-02 - Escrita e leitura no scheduler e MinIO]]"
   - "[[EV-DELTA-01 - Ensaio local de versões Silver e Gold]]"
   - "[[EV-MOD-01 - Ensaio de associação e totais]]"
@@ -86,7 +87,7 @@ A leitura por curinga de arquivos Parquet dentro de uma tabela Delta pode somar 
 
 ### Prova de conceito em desenvolvimento
 
-[[EV-DELTA-01 - Ensaio local de versões Silver e Gold]] registra a comparação dos cortes sintéticos em disco local. [[EV-DELTA-02 - Escrita e leitura no scheduler e MinIO]] confirmou a escrita e a releitura versionada no prefixo isolado do MinIO com dados sintéticos. A publicação conjunta e o processamento de dados reais continuam pendentes.
+[[EV-DELTA-01 - Ensaio local de versões Silver e Gold]] registra a comparação dos cortes sintéticos em disco local. [[EV-DELTA-02 - Escrita e leitura no scheduler e MinIO]] confirmou a escrita e a releitura versionada no prefixo isolado do MinIO com dados sintéticos. A [[EV-DELTA-03 - Falha e retomada da publicação da Gold]] demonstrou o bloqueio da publicação parcial com leitor por manifesto e um escritor. Faltam a retomada entre snapshot e Delta, o teste com dados reais e o consumo pelo Power BI.
 
 | Ensaio | Resultado esperado e evidência |
 | --- | --- |
@@ -112,3 +113,4 @@ Registrar os ensaios executados com [[Modelo - Evidência de validação]]. A co
 | 2026-12-13 | DE - Jaime | ChatGPT | Escolha dos formatos, estratégia de publicação e plano de prova de conceito. |
 | 2026-12-26 | DE - Jaime | ChatGPT | Vínculo com a evidência local de leitura por versão e limites do teste. |
 | 2026-12-26 | DE - Jaime | ChatGPT | Registro dos resultados do scheduler e do MinIO na EV-DELTA-02. |
+| 2026-12-26 | DE - Jaime | ChatGPT | Registro da retomada sintética da Gold e dos limites do ensaio na EV-DELTA-03. |
