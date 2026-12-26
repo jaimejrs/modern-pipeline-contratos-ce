@@ -19,10 +19,11 @@ responsaveis:
 insumos_sugeridos:
   - "[[US-04 - Exploração da API e do S3]]"
   - "[[US-08 - Bronze idempotente]]"
-evidencias: []
+evidencias:
+  - "[[EV-BR-07 - Associação anual da Bronze e exceções]]"
 atualizado_por: "DE - Jaime"
-atualizado_em: "2026-12-13"
-ultimo_resumo: "Detalhou a validação da US-10 para a arquitetura Delta."
+atualizado_em: "2026-12-26"
+ultimo_resumo: "Vinculou a conciliação dos vínculos anuais na Bronze à validação da Silver."
 apoio_ia: "ChatGPT"
 ---
 
@@ -39,6 +40,8 @@ Zero multiplicação de contratos no join com órgãos. ^aceite
 **Responsável no PBB** · Analista de Dados. Origem em [[product_backlog_building|Product Backlog Building]], §3, Sprint 2, US-10.
 
 ## Preparar a validação
+
+[[EV-BR-07 - Associação anual da Bronze e exceções]] confirmou 199.791 ISNs e R$ 110.822.959.240,69 antes e depois dos vínculos na Bronze. Repetir o teste no dbt e na saída Silver. Separar 98.850 casos sem cobertura e 10.674 sem órgão no período coberto.
 
 Ler a Bronze por versão e validar a saída Silver Delta. Testar os dois vínculos anuais de [[DEC-MOD-01 - Modelo Silver e Gold]] com linhas, ISNs e soma antes e depois. Confrontar com [[EV-MOD-01 - Ensaio de associação e totais]]. [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]
 
