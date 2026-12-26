@@ -5,7 +5,7 @@ estado: "proposto"
 criado_em: "2026-12-13"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-26"
-ultimo_resumo: "Referenciou a leitura versionada local do piloto de Silver e Gold."
+ultimo_resumo: "Registrou a validação sintética no servidor e os limites do teste de persistência no MinIO."
 apoio_ia: "ChatGPT"
 resumo: "Raw em Parquet imutável, tabelas Bronze, Silver e Gold em Delta Lake no MinIO e leitura de uma publicação consistente no BI."
 tags:
@@ -26,6 +26,7 @@ fontes:
   - "[[DEC-MOD-01 - Modelo Silver e Gold]]"
   - "DE - Jaime, orientação de arquitetura em 13/12/2026"
 evidencias:
+  - "[[EV-DELTA-02 - Escrita e leitura no scheduler e MinIO]]"
   - "[[EV-DELTA-01 - Ensaio local de versões Silver e Gold]]"
   - "[[EV-MOD-01 - Ensaio de associação e totais]]"
   - "[[EV-RAW-01 - Execução do piloto de ingestão Raw]]"
@@ -37,7 +38,7 @@ evidencias:
 
 Em 13/12/2026, DE - Jaime escolheu **Parquet imutável na Raw e tabelas Delta Lake na Bronze, Silver e Gold**. A escolha vale para as tabelas persistidas no MinIO. Views e consultas intermediárias não precisam de diretórios próprios. A arquitetura original, §3, admite Delta ou Parquet para a Silver. Esta decisão especifica o formato e atualiza a orientação de acesso à Gold do guia de infraestrutura, §3, passo 4. Os documentos originais continuam como referência histórica.
 
-A orientação foi confirmada nesta sessão. A nota segue proposta para revisão no PR. A implementação, os testes no servidor e a escolha do conector do Power BI estão pendentes. EV-RAW-01 trata do piloto Raw. EV-MOD-01 demonstra cardinalidade em memória. Nenhuma dessas evidências comprova gravação Delta em produção.
+A orientação foi confirmada nesta sessão. A nota segue proposta para revisão no PR. A integração definitiva, os testes de recuperação e a escolha do conector do Power BI estão pendentes. EV-RAW-01 trata do piloto Raw. EV-MOD-01 demonstra cardinalidade em memória. Nenhuma dessas evidências comprova gravação Delta em produção.
 
 ## Opções e impacto
 
@@ -85,7 +86,7 @@ A leitura por curinga de arquivos Parquet dentro de uma tabela Delta pode somar 
 
 ### Prova de conceito em desenvolvimento
 
-[[EV-DELTA-01 - Ensaio local de versões Silver e Gold]] registra a comparação dos cortes sintéticos em disco local. Ainda falta testar a escrita dessas tabelas no MinIO.
+[[EV-DELTA-01 - Ensaio local de versões Silver e Gold]] registra a comparação dos cortes sintéticos em disco local. [[EV-DELTA-02 - Escrita e leitura no scheduler e MinIO]] confirmou a escrita e a releitura versionada no prefixo isolado do MinIO com dados sintéticos. A publicação conjunta e o processamento de dados reais continuam pendentes.
 
 | Ensaio | Resultado esperado e evidência |
 | --- | --- |
@@ -110,3 +111,4 @@ Registrar os ensaios executados com [[Modelo - Evidência de validação]]. A co
 | --- | --- | --- | --- |
 | 2026-12-13 | DE - Jaime | ChatGPT | Escolha dos formatos, estratégia de publicação e plano de prova de conceito. |
 | 2026-12-26 | DE - Jaime | ChatGPT | Vínculo com a evidência local de leitura por versão e limites do teste. |
+| 2026-12-26 | DE - Jaime | ChatGPT | Registro dos resultados do scheduler e do MinIO na EV-DELTA-02. |
