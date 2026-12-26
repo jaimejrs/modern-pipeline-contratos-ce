@@ -20,13 +20,14 @@ insumos_sugeridos:
   - "[[US-05 - Grão e modelo dimensional]]"
   - "[[US-10 - Silver e cadastro de órgãos]]"
 evidencias:
+  - "[[EV-DELTA-05 - Snapshot e escrita local em escala]]"
   - "[[EV-DELTA-04 - Retomada do snapshot dbt na Silver Delta]]"
   - "[[EV-DELTA-03 - Falha e retomada da publicação da Gold]]"
   - "[[EV-DELTA-02 - Escrita e leitura no scheduler e MinIO]]"
   - "[[EV-BR-06 - População contratual da Bronze v1]]"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-26"
-ultimo_resumo: "Vinculou a retomada sintética do snapshot e delimitou os testes restantes em escala."
+ultimo_resumo: "Vinculou a medição local em escala e separou repetição do dbt e escrita incremental."
 apoio_ia: "ChatGPT"
 ---
 
@@ -47,6 +48,8 @@ Contratos órfãos mapeados para `sk_orgao = -1` (`"Órgão Não Encontrado"`). 
 Para o mesmo corte e as mesmas regras da [[EV-BR-06 - População contratual da Bronze v1]], comparar a fato com os 199.791 ISNs elegíveis e R$ 110.822.959.240,69. Revisar as pendências do perfil antes do aceite.
 
 O piloto em [[EV-DELTA-02 - Escrita e leitura no scheduler e MinIO]] conferiu a escrita e a leitura de tabelas sintéticas. A [[EV-DELTA-03 - Falha e retomada da publicação da Gold]] preservou a publicação anterior durante uma interrupção simulada. A [[EV-DELTA-04 - Retomada do snapshot dbt na Silver Delta]] demonstrou a transferência e a retomada em projeto dbt reduzido e com dados sintéticos.
+
+A [[EV-DELTA-05 - Snapshot e escrita local em escala]] mostrou que dois builds sobre a mesma projeção da Bronze v1 produziram o mesmo histórico de 636.943 ISNs. O ensaio incluiu uma escrita Delta local.
 
 Validar a transferência com o projeto completo, estado persistente recuperável e lotes reais. Provar fechamento e abertura de versões, retomada idempotente e construção da estrela com suas quatro versões identificadas. Conferir a retirada de instrumentos reclassificados sem perder o histórico. [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]
 
