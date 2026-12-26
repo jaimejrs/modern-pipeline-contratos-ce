@@ -20,11 +20,12 @@ insumos_sugeridos:
   - "[[US-04 - Exploração da API e do S3]]"
   - "[[US-08 - Bronze idempotente]]"
 evidencias:
+  - "[[EV-BR-09 - Capacidade de leitura e associação da Bronze]]"
   - "[[EV-BR-08 - Diagnóstico dos vínculos e dos rateios]]"
   - "[[EV-BR-07 - Associação anual da Bronze e exceções]]"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-26"
-ultimo_resumo: "Vinculou a decomposição dos motivos de ausência de órgão por exercício e tipo."
+ultimo_resumo: "Vinculou a medição da Bronze e manteve pendente a validação da saída Silver."
 apoio_ia: "ChatGPT"
 ---
 
@@ -41,6 +42,8 @@ Zero multiplicação de contratos no join com órgãos. ^aceite
 **Responsável no PBB** · Analista de Dados. Origem em [[product_backlog_building|Product Backlog Building]], §3, Sprint 2, US-10.
 
 ## Preparar a validação
+
+[[EV-BR-09 - Capacidade de leitura e associação da Bronze]] reproduziu o controle de cardinalidade e valor em 3,579 s com pico de RSS de 1.067,21 MiB no processo. A saída Silver ainda precisa da mesma conferência.
 
 [[EV-BR-07 - Associação anual da Bronze e exceções]] confirmou 199.791 ISNs e R$ 110.822.959.240,69 antes e depois dos vínculos na Bronze. Repetir o teste no dbt e na saída Silver. Separar 98.850 casos sem cobertura e 10.674 sem órgão no período coberto.
 
