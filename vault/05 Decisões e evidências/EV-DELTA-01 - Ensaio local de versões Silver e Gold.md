@@ -5,9 +5,9 @@ estado: "rascunho"
 criado_em: "2026-12-26"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-26"
-ultimo_resumo: "Registrou um teste local de escrita e leitura por versão com valores fictícios."
+ultimo_resumo: "Vinculou os testes posteriores do scheduler e do MinIO à prova local."
 apoio_ia: "ChatGPT"
-resumo: "O leitor recuperou as versões 0, 1 e 0 de um histórico e uma fato de teste. A execução no MinIO segue pendente."
+resumo: "O leitor recuperou as versões 0, 1 e 0 de um histórico e uma fato de teste. A execução posterior no MinIO consta na EV-DELTA-02."
 tags:
   - "projeto/conecta-bi"
   - "area/engenharia"
@@ -45,4 +45,4 @@ A checagem rejeitou um total esperado incorreto e a criação inicial de tabelas
 
 A leitura versionada local preservou a precisão da correção e o acesso ao corte anterior. A reconsulta de v0 não alterou a versão ativa. O ensaio não comprova idempotência do pipeline, execução de snapshots dbt ou ativação atômica da Gold.
 
-Revisão humana pendente. Repetir no scheduler com a opção explícita `--minio`, que cria e conserva um subdiretório exclusivo para dados sintéticos em `lake-dev/_validacao/airflow-minio/`. Conferir as versões instaladas e o resultado antes de planejar a escrita nos destinos definitivos.
+**Seguimento.** [[EV-DELTA-02 - Escrita e leitura no scheduler e MinIO]] registra as duas execuções posteriores no servidor. Revisão humana pendente.
