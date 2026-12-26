@@ -19,10 +19,11 @@ responsaveis:
 insumos_sugeridos:
   - "[[US-05 - Grão e modelo dimensional]]"
   - "[[US-10 - Silver e cadastro de órgãos]]"
-evidencias: []
+evidencias:
+  - "[[EV-BR-06 - População contratual da Bronze v1]]"
 atualizado_por: "DE - Jaime"
-atualizado_em: "2026-12-13"
-ultimo_resumo: "Detalhou a validação da US-11 para a arquitetura Delta."
+atualizado_em: "2026-12-26"
+ultimo_resumo: "Vinculou a referência provisória de quantidade e valor da Bronze v1 à validação da Gold."
 apoio_ia: "ChatGPT"
 ---
 
@@ -39,6 +40,8 @@ Contratos órfãos mapeados para `sk_orgao = -1` (`"Órgão Não Encontrado"`). 
 **Responsável no PBB** · Analista de Dados. Origem em [[product_backlog_building|Product Backlog Building]], §3, Sprint 2, US-11.
 
 ## Preparar a validação
+
+Para o mesmo corte e as mesmas regras da [[EV-BR-06 - População contratual da Bronze v1]], comparar a fato com os 199.791 ISNs elegíveis e R$ 110.822.959.240,69. Revisar as pendências do perfil antes do aceite.
 
 Validar a transferência do snapshot dbt para o histórico Delta. Provar fechamento e abertura de versões, retomada idempotente e construção da estrela com suas quatro versões identificadas. Conferir a retirada de instrumentos reclassificados sem perder o histórico. [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]
 
