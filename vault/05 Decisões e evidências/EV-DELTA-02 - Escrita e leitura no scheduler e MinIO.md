@@ -5,7 +5,7 @@ estado: "rascunho"
 criado_em: "2026-12-26"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-26"
-ultimo_resumo: "Comparou a escrita e a leitura por versão no disco do scheduler e no MinIO de desenvolvimento."
+ultimo_resumo: "Vinculou o ensaio de retomada e separou os controles pendentes da Silver."
 apoio_ia: "ChatGPT"
 resumo: "Dois ambientes reproduziram R$ 125,60 em v0, R$ 135,61 em v1 e R$ 125,60 na releitura de v0. A fato manteve dois instrumentos."
 tags:
@@ -49,6 +49,4 @@ As contagens foram idênticas nos dois ambientes. A correção aumentou o valor 
 
 ## Conclusão
 
-O ensaio demonstra interoperabilidade de escrita e leitura versionada no servidor e no prefixo de teste do MinIO. Ainda faltam a execução de snapshots dbt, a retomada após falha, a publicação conjunta da estrela, os testes em escala e a reconciliação real com a [[EV-BR-06 - População contratual da Bronze v1|EV-BR-06]]. As permissões sobre os destinos definitivos da Silver e da Gold exigem verificação específica.
-
-Para a próxima prova, interromper uma carga sintética entre dimensão e fato, ler as quatro tabelas pela publicação anterior, retomar e repetir a mesma entrada. Conferir versões, chaves, valores e órgão desconhecido em cada fase. Revisão humana pendente.
+O ensaio demonstra interoperabilidade de escrita e leitura versionada no servidor e no prefixo de teste do MinIO. A [[EV-DELTA-03 - Falha e retomada da publicação da Gold]] registra a interrupção e a retomada entre dimensão e fato. Continuam pendentes a integração dos snapshots dbt com o Delta, o teste em escala, as permissões dos destinos definitivos e a conciliação real com a [[EV-BR-06 - População contratual da Bronze v1|EV-BR-06]]. Revisão humana pendente.
