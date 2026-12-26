@@ -5,7 +5,7 @@ estado: "rascunho"
 criado_em: "2026-12-26"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-26"
-ultimo_resumo: "Registrou a retomada a partir do DuckDB e a repetição idempotente no disco e no MinIO."
+ultimo_resumo: "Vinculou a medição da Bronze e separou o custo da escrita e do histórico."
 apoio_ia: "ChatGPT"
 resumo: "No disco e no MinIO, o histórico do dbt foi recuperado do DuckDB e gravado em Delta após interrupção. A repetição manteve três versões históricas e duas abertas."
 tags:
@@ -60,4 +60,4 @@ A retomada recuperou o estado persistido do snapshot entre processos, com acrés
 
 O controlador permaneceu em execução e o arquivo DuckDB ficou em pasta temporária local, inclusive no modo MinIO. O teste não cobre perda desse arquivo, reinício do contêiner, retentativa de DAG, carga incremental em escala ou o projeto dbt completo. A sobrescrita integral ficou restrita à tabela sintética. Esta evidência isolada não conclui a US-11 nem autoriza publicação em produção. Revisão humana pendente.
 
-A próxima medição usa a Bronze de contratos v1 e unidades v0 em leitura. Cronometrar a tipagem e as junções anuais, medir memória e conferir os controles das [[EV-BR-06 - População contratual da Bronze v1]] e [[EV-BR-08 - Diagnóstico dos vínculos e dos rateios]]. Medir o custo do snapshot e da escrita Delta separadamente, conforme a [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]].
+A [[EV-BR-09 - Capacidade de leitura e associação da Bronze]] mediu a leitura e a associação em escala. O custo do snapshot e da escrita Delta com dados reais requer medição separada.
