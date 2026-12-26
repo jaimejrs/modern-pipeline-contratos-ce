@@ -5,7 +5,7 @@ estado: "proposto"
 criado_em: "2026-12-13"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-26"
-ultimo_resumo: "Vinculou a retomada sintética do snapshot e delimitou os testes restantes em escala."
+ultimo_resumo: "Vinculou a medição da Bronze e manteve pendente a validação da saída Silver."
 apoio_ia: "ChatGPT"
 resumo: "Raw em Parquet imutável, tabelas Bronze, Silver e Gold em Delta Lake no MinIO e leitura de uma publicação consistente no BI."
 tags:
@@ -26,6 +26,7 @@ fontes:
   - "[[DEC-MOD-01 - Modelo Silver e Gold]]"
   - "DE - Jaime, orientação de arquitetura em 13/12/2026"
 evidencias:
+  - "[[EV-BR-09 - Capacidade de leitura e associação da Bronze]]"
   - "[[EV-DELTA-04 - Retomada do snapshot dbt na Silver Delta]]"
   - "[[EV-DELTA-03 - Falha e retomada da publicação da Gold]]"
   - "[[EV-DELTA-02 - Escrita e leitura no scheduler e MinIO]]"
@@ -88,7 +89,7 @@ A leitura por curinga de arquivos Parquet dentro de uma tabela Delta pode somar 
 
 ### Prova de conceito em desenvolvimento
 
-[[EV-DELTA-01 - Ensaio local de versões Silver e Gold]] registra a comparação dos cortes sintéticos em disco local. [[EV-DELTA-02 - Escrita e leitura no scheduler e MinIO]] confirmou a escrita e a releitura versionada no prefixo isolado do MinIO com dados sintéticos. A [[EV-DELTA-03 - Falha e retomada da publicação da Gold]] demonstrou o bloqueio da publicação parcial com leitor por manifesto e um escritor. A [[EV-DELTA-04 - Retomada do snapshot dbt na Silver Delta]] registrou a recuperação do snapshot em DuckDB e sua publicação idempotente em Delta após interrupção controlada. Permanecem pendentes a validação em escala com dados reais, a recuperação do estado após perda do contêiner e o consumo pelo Power BI.
+[[EV-DELTA-01 - Ensaio local de versões Silver e Gold]] registra a comparação dos cortes sintéticos em disco local. [[EV-DELTA-02 - Escrita e leitura no scheduler e MinIO]] confirmou a escrita e a releitura versionada no prefixo isolado do MinIO com dados sintéticos. A [[EV-DELTA-03 - Falha e retomada da publicação da Gold]] demonstrou o bloqueio da publicação parcial com leitor por manifesto e um escritor. A [[EV-DELTA-04 - Retomada do snapshot dbt na Silver Delta]] registrou a recuperação do snapshot em DuckDB e sua publicação idempotente em Delta após interrupção controlada. A [[EV-BR-09 - Capacidade de leitura e associação da Bronze]] mediu a leitura e a associação dos dados reais em 3,579 s. Permanecem pendentes a escrita e o histórico em escala, a recuperação do estado após perda do contêiner e o consumo pelo Power BI.
 
 | Ensaio | Resultado esperado e evidência |
 | --- | --- |
@@ -116,3 +117,4 @@ Registrar os ensaios executados com [[Modelo - Evidência de validação]]. A co
 | 2026-12-26 | DE - Jaime | ChatGPT | Registro dos resultados do scheduler e do MinIO na EV-DELTA-02. |
 | 2026-12-26 | DE - Jaime | ChatGPT | Registro da retomada sintética da Gold e dos limites do ensaio na EV-DELTA-03. |
 | 2026-12-26 | DE - Jaime | ChatGPT | Vínculo com a EV-DELTA-04 e limites da retomada entre processos. |
+| 2026-12-26 | DE - Jaime | ChatGPT | Registro da primeira medição de leitura na EV-BR-09. |
