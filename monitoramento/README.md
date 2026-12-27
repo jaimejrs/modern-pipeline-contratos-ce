@@ -121,3 +121,9 @@ sudo systemctl disable --now conecta-inventario.timer conecta-monitor.service
 ## Testes e referências
 
 Na raiz do repositório no Linux, rode `python3 -m unittest discover -s tests -p test_monitoramento.py -v`. Os testes não dependem do servidor. As referências são [cgroup v2](https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v2.html), [recursos por processo](https://man7.org/linux/man-pages/man2/getrusage.2.html), [OOM no DuckDB](https://duckdb.org/docs/lts/guides/troubleshooting/oom_errors), [encaminhamento SSH](https://man.openbsd.org/ssh.1), [identidade no socket Unix](https://man7.org/linux/man-pages/man7/unix.7.html) e [provisionamento do Metabase](https://www.metabase.com/articles/set-up-metabase-from-code-with-the-api).
+
+## Captura de referência
+
+![Painel de recursos do servidor em execução, com RAM, CPU, swap, disco e serviços](imagens/painel-recursos-servidor-2026-12-27.webp)
+
+Captura fornecida pela equipe em 27/12/2026. Mostra uma leitura pontual do servidor e pode ilustrar a documentação e os slides. Para análise de tendência, utilize as séries históricas do painel.
