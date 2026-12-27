@@ -1,0 +1,1204 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Recursos do servidor · Conecta BI</title>
+    <style>
+      :root {
+        --ink: #16283e;
+        --muted: #586d83;
+        --line: #dbe4ed;
+        --blue: #175cd3;
+        --sea: #008571;
+        --amber: #b96113;
+        --paper: #f3f6fa;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          14px/1.45 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(24px, 3vw, 31px);
+        letter-spacing: -0.95px;
+        line-height: 1.2;
+      }
+      h2 {
+        font-size: 17px;
+        letter-spacing: -0.35px;
+      }
+      small,
+      .sub,
+      .foot {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .wrap {
+        width: min(1250px, 94%);
+        margin: auto;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      .flex,
+      nav,
+      .brand,
+      .account,
+      .tools,
+      .legend,
+      .seg,
+      .chip {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .between {
+        justify-content: space-between;
+      }
+      .brand {
+        font-weight: 750;
+        font-size: 18px;
+        letter-spacing: -0.65px;
+        white-space: nowrap;
+      }
+      .logo {
+        background: #112e50;
+        padding: 7px;
+        border-radius: 10px;
+        color: #6ff1cf;
+        display: flex;
+      }
+      nav {
+        gap: 24px;
+        margin: 0 auto 0 4vw;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        background: white;
+        border: 1px solid var(--line);
+        font-size: 13px;
+        font-weight: 550;
+        border-radius: 8px;
+        min-height: 36px;
+        padding: 7px 11px;
+      }
+      select {
+        max-width: 100%;
+      }
+      button:hover,
+      select:hover {
+        background: #f0f5fb;
+      }
+      button:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #83bcff;
+      }
+      nav button,
+      .link,
+      .rowbtn {
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      nav button {
+        border-radius: 0;
+        border-bottom: 3px solid transparent;
+        height: 64px;
+        padding: 4px 2px 0;
+        font-size: 14px;
+      }
+      nav .on {
+        color: var(--blue);
+        border-color: var(--blue);
+      }
+      .account,
+      .chip {
+        font-size: 12px;
+        font-weight: 600;
+        gap: 7px;
+      }
+      .avatar {
+        border-radius: 50%;
+        display: inline-grid;
+        place-items: center;
+        background: #e6eefc;
+        color: #1b529b;
+        width: 30px;
+        height: 30px;
+        text-transform: uppercase;
+        font-weight: 650;
+        font-size: 13px;
+      }
+      .tools {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      #refresh {
+        display: inline-grid;
+        place-items: center;
+        padding: 7px 9px;
+      }
+      .hd {
+        margin: 27px 0 22px;
+        align-items: end;
+        flex-wrap: wrap;
+      }
+      .hd .sub {
+        margin-top: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .chip {
+        display: inline-flex;
+        background: #e3f6ef;
+        color: #0b7259;
+        border-radius: 30px;
+        padding: 4px 9px;
+        white-space: nowrap;
+        font-size: 11.5px;
+      }
+      .chip:before,
+      .dot {
+        content: "";
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+        flex-shrink: 0;
+      }
+      .warn {
+        color: #96520f;
+        background: #fff0d6;
+      }
+      .bad {
+        color: #a53040;
+        background: #feeaec;
+      }
+      .off {
+        color: #526980;
+        background: #edf1f6;
+      }
+      .grid {
+        display: grid;
+        gap: 16px;
+        margin-bottom: 16px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .split {
+        grid-template-columns: minmax(0, 1.85fr) minmax(325px, 1fr);
+      }
+      .pair {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+      }
+      .panel {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        box-shadow: 0 2px 3px #20385904;
+        padding: 20px;
+        min-width: 0;
+      }
+      .metric {
+        padding: 18px 20px;
+      }
+      .metric .title {
+        font-size: 13px;
+        font-weight: 600;
+        color: #455c75;
+        gap: 8px;
+      }
+      .symbol {
+        color: var(--accent);
+        display: grid;
+        place-items: center;
+      }
+      .num {
+        font-size: 31px;
+        line-height: 1.25;
+        font-weight: 650;
+        letter-spacing: -1.1px;
+        margin: 9px 0;
+      }
+      .unit {
+        font-size: 16px;
+        letter-spacing: -0.2px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .bar {
+        background: #ecf1f7;
+        border-radius: 20px;
+        height: 6px;
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--accent, var(--blue));
+      }
+      .metric .sub {
+        margin-top: 9px;
+      }
+      .seg {
+        padding: 3px;
+        background: var(--paper);
+        border: 1px solid #e8edf3;
+        border-radius: 9px;
+        gap: 1px;
+      }
+      .seg button {
+        font-size: 12px;
+        border: none;
+        background: none;
+        min-height: 27px;
+        padding: 4px 10px;
+        color: var(--muted);
+        border-radius: 6px;
+      }
+      .seg .on {
+        background: white;
+        color: var(--blue);
+        box-shadow: 0 1px 4px #082b5422;
+      }
+      .legend {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 15px 0 4px;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .legend span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .link,
+      .rowbtn {
+        padding: 0;
+        min-height: auto;
+        color: var(--blue);
+        font-size: 12px;
+      }
+      .rowbtn {
+        font-size: 13px;
+        text-align: left;
+      }
+      .graph {
+        height: 208px;
+        position: relative;
+        margin-top: 6px;
+      }
+      canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        touch-action: pan-y;
+      }
+      #tip {
+        pointer-events: none;
+        position: absolute;
+        padding: 9px 11px;
+        white-space: pre-line;
+        min-width: 126px;
+        border-radius: 8px;
+        font-size: 12px;
+        line-height: 1.7;
+        background: #122b47;
+        color: white;
+        z-index: 1;
+        box-shadow: 0 4px 9px #1232;
+      }
+      .foot {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid #e9eef4;
+        display: flex;
+        gap: 12px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .foot b {
+        color: var(--ink);
+      }
+      .svc {
+        margin-top: 16px;
+      }
+      .svc .bar {
+        height: 5px;
+        margin-top: 7px;
+      }
+      .svc button {
+        font-size: 13px;
+        padding: 0;
+        border: 0;
+        min-height: 18px;
+        font-weight: 550;
+      }
+      .svc .flex {
+        gap: 7px;
+      }
+      .svc b {
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .scroll {
+        overflow-x: auto;
+        margin-top: 14px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        text-align: right;
+        white-space: nowrap;
+      }
+      th {
+        background: #f6f8fb;
+        font-size: 11.5px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      td,
+      th {
+        padding: 11px 10px;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      td {
+        border-bottom: 1px solid #edf1f5;
+      }
+      tr:last-child td {
+        border: none;
+      }
+      td .avatar {
+        width: 23px;
+        height: 23px;
+        font-size: 11px;
+        margin-right: 6px;
+      }
+      tbody tr:hover,
+      .active {
+        background: #f4f8ff;
+      }
+      .empty {
+        padding: 22px 0;
+        text-align: center;
+        color: var(--muted);
+      }
+      .note {
+        font-size: 12px;
+        line-height: 1.55;
+        color: var(--muted);
+        margin-top: 12px;
+      }
+      .notice {
+        border-radius: 10px;
+        padding: 12px 15px;
+        margin-bottom: 16px;
+        font-size: 13px;
+      }
+      #extra:empty {
+        display: none;
+      }
+      .section {
+        margin-bottom: 16px;
+      }
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        color: var(--muted);
+        margin: 22px 0 32px;
+      }
+      @media (max-width: 990px) {
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .split,
+        .pair {
+          grid-template-columns: 1fr;
+        }
+        nav {
+          gap: 14px;
+        }
+        .account span:last-child {
+          display: none;
+        }
+        .hd {
+          align-items: start;
+        }
+        .graph {
+          height: 235px;
+        }
+      }
+      @media (max-width: 740px) {
+        header .wrap {
+          flex-wrap: wrap;
+          padding-top: 12px;
+          gap: 2px;
+        }
+        nav {
+          order: 3;
+          width: 100%;
+          margin: 0;
+          justify-content: space-between;
+          gap: 11px;
+        }
+        nav button {
+          font-size: 13px;
+          height: 45px;
+        }
+        .hd {
+          margin: 18px 0;
+        }
+        .panel {
+          padding: 15px;
+        }
+        .metric {
+          padding: 13px;
+        }
+        .metric .title {
+          font-size: 12px;
+        }
+        .num {
+          font-size: 26px;
+        }
+        .unit {
+          font-size: 13px;
+        }
+        .grid {
+          gap: 10px;
+          margin-bottom: 10px;
+        }
+        .sub {
+          font-size: 11px;
+        }
+        .legend {
+          gap: 10px;
+        }
+        .seg button {
+          padding: 4px 8px;
+        }
+        .graph {
+          height: 196px;
+        }
+        .flex.between {
+          flex-wrap: wrap;
+        }
+        .svc .flex {
+          flex-wrap: nowrap;
+        }
+        .foot {
+          gap: 5px;
+        }
+        .section {
+          margin-bottom: 10px;
+        }
+        td,
+        th {
+          padding: 10px 8px;
+        }
+        .tools {
+          max-width: 100%;
+        }
+        h2 {
+          font-size: 16px;
+        }
+        .hd .tools {
+          margin-top: 5px;
+        }
+        .note {
+          font-size: 11.5px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap flex between">
+        <div class="brand">
+          <span class="logo"
+            ><svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="3.5"
+              stroke-linecap="round"
+            >
+              <path d="M4 18V12M12 18V5M20 18V9" /></svg></span
+          >Conecta BI
+        </div>
+        <nav aria-label="Seções">
+          <button data-tab="0" class="on">Visão geral</button><button data-tab="1">Serviços</button
+          ><button data-tab="2">Usuários</button><button data-tab="3">Execuções</button>
+        </nav>
+        <div id="account" class="account"></div>
+      </div>
+    </header>
+    <div class="wrap">
+      <div class="hd flex between">
+        <div>
+          <h1 id="heading">Recursos do servidor</h1>
+          <div class="sub" id="status" aria-live="polite">Conectando ao coletor…</div>
+        </div>
+        <div class="tools">
+          <select id="range" aria-label="Período">
+            <option value="15">Últimos 15 min</option>
+            <option selected value="60">Última hora</option>
+            <option value="360">Últimas 6 horas</option>
+            <option value="1440">Últimas 24 horas</option>
+            <option value="10080">Últimos 7 dias</option></select
+          ><button id="refresh" title="Atualizar" aria-label="Atualizar">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20 10a8 8 0 1 0-1 6M20 4v6h-6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="error" role="alert"></div>
+      <div id="extra"></div>
+      <main id="content"></main>
+      <footer><span id="source"></span><span>Horário de Brasília · MiB e GiB</span></footer>
+    </div>
+    <script>
+      "use strict";
+      const demo = null;
+      const $ = (id) => document.getElementById(id);
+      const blue = "#2268da",
+        sea = "#008e7c",
+        orange = "#cf751b",
+        purple = "#765ac8";
+      const heads = ["Recursos do servidor", "Serviços do projeto", "Consumo por usuário", "Execuções monitoradas"];
+      const icons = [
+        "M4 5h16v13H4z M8 9v5m4-5v5m4-5v5 M8 18v3m4-3v3m4-3v3",
+        "M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3",
+        "M3 8h17l-4-4m5 12H4l4 4",
+        "M5 4h14l3 10v6H2v-6L5 4zM2 14h20m-5 3h1m-5 0h1",
+      ];
+      let data,
+        tab = 0,
+        mode = 0,
+        service = "airflow-scheduler",
+        person = "",
+        program = "",
+        result = "",
+        chart,
+        seq = 0;
+      const esc = (x) =>
+        String(x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+      const fmt = (x, n = 1) =>
+        x == null ? "—" : x.toLocaleString("pt-BR", { minimumFractionDigits: n, maximumFractionDigits: n });
+      const mem = (x) => (x == null ? "—" : x >= 1024 ? fmt(x / 1024, 2) + " GiB" : fmt(x, 0) + " MiB");
+      const pct = (x) => (x == null ? "—" : fmt(x) + "%");
+      const num = (x) => x ?? "—";
+      const nums = (a, k) => a.map((o) => o[k]).filter((v) => v != null);
+      const max = (a, k) => (nums(a, k).length ? Math.max(...nums(a, k)) : null);
+      const sum = (a, k) => (nums(a, k).length ? nums(a, k).reduce((x, y) => x + y, 0) : null);
+      const clock = (t, dt = false, sec = false) =>
+        new Date(t * 1000).toLocaleString("pt-BR", {
+          timeZone: "America/Sao_Paulo",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: sec ? "2-digit" : undefined,
+          day: dt ? "2-digit" : undefined,
+          month: dt ? "2-digit" : undefined,
+        });
+      const chip = (s, c = "") => '<span class="chip ' + c + '">' + esc(s) + "</span>";
+      const dot = (c) => '<i class="dot" style="color:' + c + '"></i>';
+      const avatar = (s) => '<span class="avatar">' + esc(s[0]) + "</span>";
+      const tag = (s) => avatar(s) + esc(s);
+      const bar = (n, c) =>
+        '<div class="bar"><i style="width:' + Math.min(100, Math.max(0, n || 0)) + "%;--accent:" + c + '"></i></div>';
+      const title = (s, extra = "") => '<div class="flex between"><h2>' + s + "</h2>" + extra + "</div>";
+      const link = (s, n) => '<button class="link" data-tab="' + n + '">' + s + " →</button>";
+      const btn = (s, k) => '<button class="rowbtn" data-' + k + '="' + esc(s) + '">' + esc(s) + "</button>";
+      const note = (s) => '<p class="note">' + s + "</p>";
+      const box = (s) => '<section class="panel section">' + s + "</section>";
+      const list = (k) => data.recursos.filter((r) => r.tipo === k);
+      const historyOf = (r) => data.curvas.filter((x) => x.tipo === r.tipo && x.nome === r.nome);
+      const state = (s) =>
+        ["ativo", "saudável"].includes(s)
+          ? ""
+          : s === "sem sessão"
+            ? "off"
+            : ["parado", "falha"].includes(s)
+              ? "bad"
+              : "warn";
+      function table(cols, rows) {
+        if (!rows.length) return '<div class="empty">Nenhum registro neste período.</div>';
+        return (
+          '<div class="scroll"><table><thead><tr>' +
+          cols.map((h) => "<th>" + h + "</th>").join("") +
+          "</tr></thead><tbody>" +
+          rows.map((row) => "<tr>" + row.map((v) => "<td>" + v + "</td>").join("") + "</tr>").join("") +
+          "</tbody></table></div>"
+        );
+      }
+      function metric(i, l, v, unit, amount, c, sub) {
+        return (
+          '<div class="panel metric" style="--accent:' +
+          c +
+          '"><div class="flex title"><span class="symbol"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="' +
+          icons[i] +
+          '"/></svg></span>' +
+          l +
+          '</div><div class="num">' +
+          v +
+          ' <span class="unit">' +
+          unit +
+          "</span></div>" +
+          bar(amount, c) +
+          '<div class="sub">' +
+          sub +
+          "</div></div>"
+        );
+      }
+      function metrics() {
+        const a = data.atual,
+          used = a.total - a.disponivel,
+          disk = a.disco_total - a.disco_livre;
+        return (
+          '<div class="grid">' +
+          metric(
+            0,
+            "RAM disponível",
+            fmt(a.disponivel / 1024, 2),
+            "GiB",
+            (100 * a.disponivel) / a.total,
+            a.disponivel < 1024 ? orange : blue,
+            mem(used) + " em uso de " + mem(a.total),
+          ) +
+          metric(1, "CPU do servidor", fmt(a.cpu), "%", a.cpu, sea, "Pico no período · " + pct(max(data.serie, "cpu"))) +
+          metric(
+            2,
+            "Swap em uso",
+            fmt(a.swap / 1024, 2),
+            "GiB",
+            (100 * a.swap) / a.swap_total,
+            orange,
+            a.swap_total ? fmt((100 * a.swap) / a.swap_total) + "% de " + mem(a.swap_total) : "Swap desativada",
+          ) +
+          metric(
+            3,
+            "Disco em uso  /",
+            fmt(disk / 1024),
+            "GiB",
+            (100 * disk) / a.disco_total,
+            purple,
+            mem(a.disco_livre) + " livres de " + mem(a.disco_total),
+          ) +
+          "</div>"
+        );
+      }
+      function plot(rows, label, host) {
+        const opts = host ? ["Memória", "CPU", "Pressão"] : ["Memória", "CPU"];
+        if (mode >= opts.length) mode = 0;
+        const keys =
+          mode === 0
+            ? [
+                ["ram", "RAM", blue],
+                ["swap", "Swap", orange],
+              ]
+            : mode === 1
+              ? [["cpu", "CPU", sea]]
+              : [["pressao", "Espera por memória", purple]];
+        chart = { rows, keys, host };
+        const controls =
+          '<div class="seg">' +
+          opts
+            .map((s, i) => '<button data-mode="' + i + '" class="' + (i === mode ? "on" : "") + '">' + s + "</button>")
+            .join("") +
+          "</div>";
+        const minimum =
+          host && mode === 0 && nums(rows, "disponivel").length
+            ? "<span>Mín. disponível · " + mem(Math.min(...nums(rows, "disponivel"))) + "</span>"
+            : "";
+        const labels = keys
+          .map(([k, l, c]) => "<span>" + dot(c) + l + " · pico " + (mode ? pct : mem)(max(rows, k)) + "</span>")
+          .join("");
+        return (
+          '<section class="panel">' +
+          title(esc(label), controls) +
+          '<div class="legend">' +
+          labels +
+          minimum +
+          '</div><div class="graph"><canvas id="graph" role="img" aria-label="Série temporal dos picos por intervalo"></canvas><div id="tip" hidden></div></div><div class="foot"><span>Processos encerrados por OOM <b>' +
+          num(sum(rows, "oom")) +
+          "</b></span><span>" +
+          (mode === 2 ? "PSI de memória · some avg10" : "Picos a cada " + data.passo + " s") +
+          "</span></div></section>"
+        );
+      }
+      function draw() {
+        const canvas = $("graph");
+        if (!canvas || !chart) return;
+        const { rows, keys, host } = chart,
+          ctx = canvas.getContext("2d"),
+          w = canvas.clientWidth,
+          h = canvas.clientHeight,
+          dpr = window.devicePixelRatio || 1;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.scale(dpr, dpr);
+        const L = 55,
+          R = w - 9,
+          T = 12,
+          B = h - 29,
+          start = data.agora - Number($("range").value) * 60,
+          end = data.agora;
+        const peak = Math.max(...keys.map(([k]) => max(rows, k) || 0));
+        const top = mode
+          ? mode === 2
+            ? Math.min(100, Math.max(4, Math.ceil(peak / 4) * 4))
+            : 100
+          : Math.max(256, Math.ceil(Math.max(peak, host ? data.atual.total : 0) / 1024) * 1024);
+        const x = (t) => L + ((t - start) / (end - start)) * (R - L),
+          y = (v) => B - (v * (B - T)) / top;
+        ctx.font = "11px Segoe UI, Arial";
+        ctx.fillStyle = "#61738a";
+        for (let i = 0; i <= 4; i++) {
+          let v = (i * top) / 4,
+            j = y(v);
+          ctx.textAlign = "right";
+          ctx.fillText(mode ? fmt(v, 0) + "%" : fmt(v / 1024, v % 1024 ? 2 : 0) + " GiB", L - 8, j + 4);
+          ctx.strokeStyle = "#e6edf5";
+          ctx.beginPath();
+          ctx.moveTo(L, j);
+          ctx.lineTo(R, j);
+          ctx.stroke();
+        }
+        const count = w < 420 ? 3 : 5;
+        for (let i = 0; i <= count; i++) {
+          const t = start + ((end - start) * i) / count;
+          ctx.textAlign = !i ? "left" : i === count ? "right" : "center";
+          ctx.fillText(end - start > 86400 ? clock(t, true).slice(0, 5) : clock(t), x(t), B + 21);
+        }
+        if (!keys.some(([k]) => nums(rows, k).length)) {
+          ctx.textAlign = "center";
+          ctx.fillText("Sem medições neste período", w / 2, h / 2);
+          return;
+        }
+        for (const [k, , color] of keys) {
+          const segments = [];
+          let seg = [];
+          for (const r of rows) {
+            if (r[k] == null || (seg.length && r.t - seg[seg.length - 1].t > data.passo * 2.1)) {
+              if (seg.length) segments.push(seg);
+              seg = [];
+            }
+            if (r[k] != null) seg.push(r);
+          }
+          if (seg.length) segments.push(seg);
+          for (const pts of segments) {
+            ctx.beginPath();
+            ctx.lineWidth = 2;
+            ctx.lineJoin = "round";
+            ctx.strokeStyle = color;
+            pts.forEach((r, i) => (i ? ctx.lineTo(x(r.t), y(r[k])) : ctx.moveTo(x(r.t), y(r[k]))));
+            if (pts.length === 1) ctx.arc(x(pts[0].t), y(pts[0][k]), 2, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.lineTo(x(pts[pts.length - 1].t), B);
+            ctx.lineTo(x(pts[0].t), B);
+            ctx.closePath();
+            const g = ctx.createLinearGradient(0, T, 0, B);
+            g.addColorStop(0, color + "30");
+            g.addColorStop(1, color + "04");
+            ctx.fillStyle = g;
+            ctx.fill();
+          }
+        }
+        for (const r of rows.filter((r) => r.oom > 0)) {
+          ctx.fillStyle = "#bd3946";
+          ctx.fillRect(x(r.t) - 1, T, 2, B - T);
+        }
+        canvas.onpointermove = (e) => {
+          const pos = e.clientX - canvas.getBoundingClientRect().left,
+            r = rows.reduce((p, o) => (Math.abs(x(o.t) - pos) < Math.abs(x(p.t) - pos) ? o : p)),
+            tip = $("tip");
+          if (Math.abs(x(r.t) - pos) > Math.max(14, (((R - L) * data.passo) / (end - start)) * 2)) {
+            tip.hidden = true;
+            return;
+          }
+          tip.textContent = [
+            clock(r.t, true, true),
+            ...keys.map(([k, l]) => l + "  " + (mode ? pct : mem)(r[k])),
+            r.oom ? "OOM  " + r.oom : "",
+          ]
+            .filter(Boolean)
+            .join("\n");
+          tip.style.left = Math.max(0, Math.min(pos + 8, w - 164)) + "px";
+          tip.style.top = "5px";
+          tip.hidden = false;
+        };
+        canvas.onpointerleave = () => ($("tip").hidden = true);
+      }
+      function ranking() {
+        const rows = list("servico").sort((a, b) => (b.ram ?? -1) - (a.ram ?? -1));
+        const ref = max(rows, "ram") || 1;
+        return (
+          '<section class="panel">' +
+          title("RAM por serviço", link("Detalhes", 1)) +
+          rows
+            .map(
+              (r) =>
+                '<div class="svc"><div class="flex between"><div class="flex">' +
+                dot({ bad: "#bb3141", warn: orange, "": sea }[state(r.estado)]) +
+                btn(r.nome, "service") +
+                "</div><b>" +
+                (r.ram == null ? esc(r.estado) : mem(r.ram)) +
+                "</b></div>" +
+                bar((r.ram / ref) * 100, blue) +
+                "</div>",
+            )
+            .join("") +
+          note("Barras em relação ao maior consumo atual.") +
+          "</section>"
+        );
+      }
+      function users(compact) {
+        const cols = ["Conta Linux", "RAM atual", "Pico de RAM", "CPU atual", "Swap", "OOM", "Execuções"];
+        return (
+          '<section class="panel">' +
+          title("Sessões por usuário", compact ? link("Detalhes", 2) : "") +
+          table(
+            compact ? cols.slice(0, 4) : cols,
+            list("usuario").map((r) => {
+              const hist = historyOf(r);
+              return [
+                avatar(r.nome) + btn(r.nome, "person"),
+                r.ram == null ? chip(r.estado, state(r.estado)) : mem(r.ram),
+                mem(max(hist, "ram")),
+                pct(r.cpu),
+                mem(r.swap),
+                num(sum(hist, "oom")),
+                data.execucoes.filter((e) => e.usuario === r.nome).length,
+              ].slice(0, compact ? 4 : 7);
+            }),
+          ) +
+          note("Cada sessão inclui os processos da conta Linux. Os contêineres compartilhados aparecem em Serviços.") +
+          "</section>"
+        );
+      }
+      function services() {
+        const s = list("servico"),
+          r = s.find((r) => r.nome === service) || s[0];
+        return (
+          box(
+            title("Contêineres do Compose") +
+              table(
+                ["Serviço", "Estado", "RAM atual", "Pico de RAM", "Teto do grupo", "Swap", "CPU atual", "OOM"],
+                s.map((r) => {
+                  const hist = historyOf(r);
+                  return [
+                    btn(r.nome, "service"),
+                    chip(r.estado, state(r.estado)),
+                    mem(r.ram),
+                    mem(max(hist, "ram")),
+                    mem(r.limite),
+                    mem(r.swap),
+                    pct(r.cpu),
+                    num(sum(hist, "oom")),
+                  ];
+                }),
+              ) +
+              note(
+                "Selecione o serviço para ver seu histórico. Os valores incluem cache. Um teto em branco pode indicar ausência de limite local. O estado vem do Docker.",
+              ),
+          ) +
+          plot(historyOf(r), r.nome, false) +
+          note(
+            "A CPU é expressa como fração da capacidade do servidor. OOM conta processos encerrados por falta de memória desde a amostra anterior.",
+          )
+        );
+      }
+      function runs(rows, compact) {
+        let cols = compact
+          ? ["Fim", "Programa", "Conta", "Duração", "RSS máx.", "Saída"]
+          : [
+              "Fim",
+              "Programa",
+              "Conta",
+              "Carga",
+              "Ambiente",
+              "dbt",
+              "DuckDB",
+              "Limite",
+              "Duração",
+              "CPU",
+              "RSS máx.",
+              "Saída",
+            ];
+        return (
+          '<section class="panel">' +
+          title(compact ? "Últimas execuções" : "Execuções no período", compact ? link("Ver todas", 3) : "") +
+          table(
+            cols,
+            rows.map((r) => {
+              const start = [clock(r.t, !compact, true), esc(r.programa), esc(r.usuario)];
+              if (!compact) start.push(esc(r.carga), esc(r.ambiente), num(r.dbt), num(r.duckdb), mem(r.limite_mib));
+              start.push(fmt(r.duracao, 2) + " s");
+              if (!compact) start.push(fmt(r.cpu_s, 2) + " s");
+              return [...start, mem(r.rss), r.saida === 0 ? chip("OK") : chip("Erro " + r.saida, "bad")];
+            }),
+          ) +
+          note(
+            rows.length
+              ? "RSS máximo do maior processo observado por execução."
+              : "Use conecta-medir para registrar dbt, DuckDB, Delta ou ingestão.",
+          ) +
+          "</section>"
+        );
+      }
+      function choices(k, label, all, vals, value) {
+        return (
+          '<select aria-label="' +
+          label +
+          '" id="' +
+          k +
+          '"><option value="">' +
+          all +
+          "</option>" +
+          vals.map((v) => "<option " + (v === value ? "selected" : "") + ">" + esc(v) + "</option>").join("") +
+          "</select>"
+        );
+      }
+      function jobs() {
+        const opts =
+          choices(
+            "person",
+            "Usuário",
+            "Todas as contas",
+            list("usuario").map((r) => r.nome),
+            person,
+          ) +
+          choices("program", "Programa", "Todos os programas", ["dbt", "DuckDB", "Delta", "ingestão"], program) +
+          choices("result", "Resultado", "Todas as saídas", ["Sucesso", "Falha"], result);
+        const rows = data.execucoes.filter(
+          (r) =>
+            (!person || r.usuario === person) &&
+            (!program || r.programa === program) &&
+            (!result || (r.saida === 0) === (result === "Sucesso")),
+        );
+        const groups = new Map();
+        for (const r of rows) {
+          const key = [r.programa, r.carga, r.ambiente, r.dbt, r.duckdb, r.limite_mib].join("/");
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(r);
+        }
+        const summary = Array.from(groups.values(), (g) => {
+          const r = g[0],
+            ok = g.filter((e) => e.saida === 0),
+            times = nums(ok, "duracao").sort((a, b) => a - b),
+            n = times.length;
+          const mid = n ? (times[Math.floor((n - 1) / 2)] + times[Math.floor(n / 2)]) / 2 : null;
+          return [
+            esc(r.programa),
+            esc(r.carga),
+            esc(r.ambiente),
+            num(r.dbt),
+            num(r.duckdb),
+            mem(r.limite_mib),
+            g.length,
+            g.length - n,
+            n ? fmt(mid, 2) + " s" : "—",
+            mem(max(g, "rss")),
+          ];
+        });
+        return (
+          box(
+            title("Comparativo de configurações", '<div class="tools">' + opts + "</div>") +
+              table(
+                [
+                  "Programa",
+                  "Carga",
+                  "Ambiente",
+                  "Threads dbt",
+                  "Threads DuckDB",
+                  "Limite",
+                  "Total",
+                  "Falhas",
+                  "Mediana OK",
+                  "Pico RSS",
+                ],
+                summary,
+              ) +
+              note(
+                "Threads e limite são informados por quem executa. Compare a mesma carga em condições equivalentes. A duração mediana considera apenas sucessos. O RSS inclui falhas.",
+              ),
+          ) +
+          runs(rows, false) +
+          note(
+            "Uma saída 137 pode indicar SIGKILL. Confira o horário dos eventos OOM antes de concluir a causa. Uma falha interna do DuckDB pode ocorrer sem intervenção do Linux.",
+          )
+        );
+      }
+      function render() {
+        if (!data) return;
+        chart = null;
+        $("heading").textContent = heads[tab];
+        $("account").innerHTML =
+          avatar(data.usuario) + "<span>" + esc(data.usuario) + (data.admin ? " · Admin" : "") + "</span>";
+        document.querySelectorAll("nav button").forEach((b) => {
+          b.classList.toggle("on", Number(b.dataset.tab) === tab);
+          b.setAttribute("aria-pressed", Number(b.dataset.tab) === tab);
+        });
+        const a = data.atual,
+          late = data.agora - a.t > 35,
+          kills = sum(data.serie, "oom");
+        $("status").innerHTML =
+          (demo ? chip("Demonstração", "warn") : late ? chip("Coleta atrasada", "bad") : chip("Ao vivo")) +
+          "<b>conecta-bi</b> · Ubuntu · " +
+          clock(a.t, true, true);
+        $("source").textContent = demo
+          ? "Dados simulados · nenhum acesso ao servidor"
+          : "Coleta a cada 10 s · retenção de 7 dias";
+        const alerts = [];
+        if (kills > 0) alerts.push(kills + " processo(s) encerrado(s) por falta de memória no servidor durante o período.");
+        if (a.disponivel < 1024) alerts.push("Menos de 1 GiB de RAM disponível na última leitura.");
+        if (data.truncado) alerts.push("Os resumos de execuções consideram apenas as 500 mais recentes.");
+        $("extra").innerHTML = alerts.length ? '<div class="notice warn">' + alerts.join(" ") + "</div>" : "";
+        const content = $("content");
+        const scrolls = Array.from(content.querySelectorAll(".scroll"), (s) => s.scrollLeft);
+        if (tab === 0)
+          content.innerHTML =
+            metrics() +
+            '<div class="grid split">' +
+            plot(data.serie, "Servidor", true) +
+            ranking() +
+            '</div><div class="grid pair">' +
+            users(true) +
+            runs(data.execucoes.slice(0, 4), true) +
+            "</div>";
+        if (tab === 1) content.innerHTML = services();
+        if (tab === 2) {
+          const group = list("usuario").find((r) => r.nome === person) || list("usuario")[0];
+          content.innerHTML =
+            '<div class="section">' +
+            users(false) +
+            '</div><div class="section">' +
+            plot(historyOf(group), "Sessão de " + group.nome, false) +
+            "</div>" +
+            runs(
+              data.execucoes.filter((r) => r.usuario === group.nome),
+              false,
+            );
+        }
+        if (tab === 3) content.innerHTML = jobs();
+        content.querySelectorAll(".scroll").forEach((s, i) => (s.scrollLeft = scrolls[i] || 0));
+        draw();
+      }
+      async function refresh() {
+        const id = ++seq,
+          period = Number($("range").value);
+        try {
+          let incoming;
+          if (demo) incoming = demo(period);
+          else {
+            const res = await fetch("/api/" + period, { cache: "no-store", signal: AbortSignal.timeout(8000) });
+            if (!res.ok) throw Error("Sem acesso");
+            incoming = await res.json();
+          }
+          if (id !== seq) return;
+          if (!incoming.atual) throw Error("Aguardando");
+          data = incoming;
+          $("error").innerHTML = "";
+          render();
+        } catch (e) {
+          if (id !== seq) return;
+          $("status").textContent = "Coleta indisponível";
+          $("error").innerHTML =
+            '<div class="notice bad">Não foi possível atualizar as métricas. Verifique o túnel SSH e o serviço de coleta.</div>';
+          $("content").innerHTML = "";
+          $("extra").innerHTML = "";
+          data = null;
+        }
+      }
+      document.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        const d = b.dataset;
+        if (b.id === "refresh") return refresh();
+        if ("mode" in d) {
+          mode = Number(d.mode);
+          render();
+          return;
+        }
+        if ("tab" in d) {
+          tab = Number(d.tab);
+          person = "";
+          program = "";
+          result = "";
+        }
+        if (d.service) {
+          tab = 1;
+          service = d.service;
+        }
+        if (d.person) {
+          tab = 2;
+          person = d.person;
+        }
+        mode = 0;
+        render();
+      });
+      document.addEventListener("change", (e) => {
+        const t = e.target;
+        if (t.id === "range") {
+          t.blur();
+          return refresh();
+        }
+        if (t.id === "person") person = t.value;
+        if (t.id === "program") program = t.value;
+        if (t.id === "result") result = t.value;
+        render();
+      });
+      window.addEventListener("resize", draw);
+      refresh();
+      if (!demo)
+        setInterval(() => {
+          if (!document.hidden && !document.activeElement.matches("#content select")) refresh();
+        }, 10000);
+    </script>
+  </body>
+</html>

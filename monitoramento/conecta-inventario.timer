@@ -1,0 +1,10 @@
+[Unit]
+Description=Atualiza o inventário Docker do Conecta BI
+
+[Timer]
+OnBootSec=5s
+OnUnitActiveSec=45s
+AccuracySec=3s
+
+[Install]
+WantedBy=timers.target
