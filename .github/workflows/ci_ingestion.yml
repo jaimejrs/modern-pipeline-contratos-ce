@@ -6,6 +6,7 @@ on:
     paths:
       - 'airflow/dags/**'
       - 'ingestion/**'
+      - 'monitoramento/**'
       - 'tests/test_*.py'
       - 'requirements-ingestion.txt'
       - '.github/workflows/ci_ingestion.yml'
@@ -22,5 +23,6 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: python -m pip install -r requirements-ingestion.txt 'ruff>=0.6'
-      - run: ruff check airflow/dags/ ingestion/ tests/
+      - run: ruff check airflow/dags/ ingestion/ monitoramento/ tests/
+      - run: bash -n monitoramento/instalar.sh
       - run: python -m unittest discover -s tests -v
