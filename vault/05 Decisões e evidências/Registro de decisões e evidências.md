@@ -1,8 +1,8 @@
 ---
 id: "REG"
 atualizado_por: "DE - Jaime"
-atualizado_em: "2026-12-26"
-ultimo_resumo: "Vinculou os testes do escritor Delta para o histórico da Silver."
+atualizado_em: "2026-12-27"
+ultimo_resumo: "Vinculou o ensaio do monitor de recursos e as validações pendentes no servidor."
 apoio_ia: "ChatGPT"
 tipo: "registro"
 estado: "documentado"
@@ -38,6 +38,8 @@ fontes:
 [[DEC-FONTES-01 - Escopo operacional das fontes]] registra o recorte proposto para a API e o CSV. O detalhamento de endpoint, filtros, paginação, erros, limites, objeto, esquema, SHA, período e revarredura está em [docs/escopo_fontes.md](../../docs/escopo_fontes.md). A política depende de revisão interna e Q-01 permanece aberta; a carga integral ainda não foi executada.
 
 ## Operação do servidor
+
+[[EV-OPS-01 - Monitoramento do servidor por usuário]] registra o painel por SSH, a comparação de execuções e o ensaio do Metabase com dados sintéticos. A coleta em campo aguarda instalação.
 
 [[DEC-OPS-01 - Revogação manutenção e backup do servidor]] reúne os procedimentos propostos da Sprint 1, resultados relatados dos testes manuais de recuperação em 2026-12-10 e pendências de aprovação, autorização OAuth e automação. Não comprova agendamento ativo.
 

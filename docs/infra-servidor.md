@@ -7,6 +7,12 @@ interna do Compose. A imagem `conecta-bi/minio:2025-10-15` é construída
 localmente a partir do código comunitário MinIO da tag
 `RELEASE.2025-10-15T17-29-55Z`; ela não é obtida de um registro público.
 
+## Monitoramento opcional
+
+O [painel de recursos](../monitoramento/README.md) acompanha o Ubuntu, as sessões Linux e
+os serviços do Compose por SSH. O guia explica como medir dbt e DuckDB por execução,
+comparar configurações da Silver e criar uma cópia para o Metabase no computador do administrador.
+
 ## Preparação no Ubuntu
 
 No diretório do projeto, mantenha `.env` local e fora do Git. Além das variáveis
