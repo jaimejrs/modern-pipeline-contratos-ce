@@ -1,0 +1,16 @@
+[Unit]
+Description=Identifica os contêineres do projeto para leitura dos cgroups
+After=docker.service
+
+[Service]
+Type=oneshot
+Environment=PROJETO=modern-pipeline-contratos-ce
+ExecStart=/usr/bin/docker ps -a --no-trunc --filter label=com.docker.compose.project=${PROJETO} --format '{{.ID}} {{.Label "com.docker.compose.service"}} {{.State}} {{.Status}}'
+StandardOutput=truncate:/run/conecta-inventario
+TimeoutStartSec=10
+UMask=0022
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX

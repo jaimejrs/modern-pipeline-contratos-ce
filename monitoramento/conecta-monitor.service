@@ -1,0 +1,30 @@
+[Unit]
+Description=Conecta BI • recursos do servidor e das execuções
+After=conecta-inventario.service
+
+[Service]
+DynamicUser=yes
+User=conecta-monitor
+RuntimeDirectory=conecta-monitor
+RuntimeDirectoryMode=0755
+StateDirectory=conecta-monitor
+StateDirectoryMode=0700
+ExecStart=/usr/bin/python3 -EsB /usr/local/lib/conecta-monitor/painel.py jaime renan felipe
+Restart=on-failure
+RestartSec=15
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+PrivateTmp=yes
+ProtectHome=yes
+ProtectControlGroups=yes
+ProtectKernelTunables=yes
+PrivateDevices=yes
+InaccessiblePaths=-/run/docker.sock
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=128M
+CPUQuota=30%
+TasksMax=24
+
+[Install]
+WantedBy=multi-user.target
