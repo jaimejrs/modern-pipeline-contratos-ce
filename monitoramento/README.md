@@ -2,6 +2,10 @@
 
 Esta versão acompanha o Ubuntu e os cinco serviços permanentes do [Compose](../compose.yaml). A tela **Execuções** compara tempo e memória de comandos medidos no servidor. O Metabase é opcional e roda no computador de administração para preservar a RAM da modelagem.
 
+## Deploy e sincronização
+
+A quinta aba consulta o [histórico da sincronização da main](../sincronizacao/README.md). Todos os perfis veem os mesmos dados operacionais do repositório. A versão identificada é a da cópia isolada. O painel funciona mesmo sem a instalação do sincronizador.
+
 ## Instalação no servidor
 
 O instalador foi preparado para o Ubuntu do projeto, com systemd, cgroup v2, Docker em `/usr/bin/docker`, Python 3 com SQLite, curl e as três [contas Linux](../docs/acesso-servidor-guia-tecnico-jaime.md). Ele copia os arquivos para diretórios do sistema e ativa apenas os serviços do monitor. Não lê o arquivo de ambiente do projeto, não recria contêineres e mantém os limites da carga inalterados.
