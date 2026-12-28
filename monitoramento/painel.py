@@ -25,7 +25,32 @@ else:
 BASE = Path(__file__).resolve().parent
 SOCKET = Path("/run/conecta-monitor/painel.sock")
 BANCO = Path("/var/lib/conecta-monitor/metricas.sqlite")
+HISTORICO = Path("/opt/projeto-contratos-prod/historico.sqlite")
 JANELAS = {"/api/" + str(n): n for n in (15, 60, 360, 1440, 10080)}
+
+
+def sincronizacao(minutos):
+    """Consulta independente e somente leitura. O monitor também funciona sem o timer."""
+    if not HISTORICO.is_file():
+        return None
+    try:
+        with closing(sqlite3.connect(HISTORICO.as_uri() + "?mode=ro", uri=True, timeout=0.25)) as db:
+            db.row_factory = sqlite3.Row
+            db.execute("BEGIN")
+            ultimo = db.execute("SELECT * FROM eventos ORDER BY id DESC LIMIT 1").fetchone()
+            mudanca = db.execute("""SELECT t FROM eventos WHERE estado IN ('atualizado','restaurado')
+                ORDER BY id DESC LIMIT 1""").fetchone()
+            eventos = db.execute(
+                """SELECT * FROM eventos WHERE t >= ? ORDER BY id DESC""",
+                (int(time.time()) - minutos * 60,),
+            )
+            return {
+                "ultimo": dict(ultimo) if ultimo else None,
+                "mudanca": mudanca[0] if mudanca else None,
+                "eventos": [dict(e) for e in eventos],
+            }
+    except sqlite3.Error:
+        return {"erro": True}
 
 
 def registrar(db, usuario, dados):
@@ -91,6 +116,7 @@ class Pedido(BaseHTTPRequestHandler):
                 db.row_factory = sqlite3.Row
                 db.execute("BEGIN")
                 resumo = coletor.painel(db, JANELAS[self.path], self.usuario, self.admin)
+            resumo["sincronizacao"] = sincronizacao(JANELAS[self.path])
             dados, tipo = json.dumps(resumo).encode(), "application/json"
         elif self.path == "/snapshot" and self.admin:
             return self.exportar()

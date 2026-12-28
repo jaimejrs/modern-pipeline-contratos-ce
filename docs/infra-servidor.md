@@ -13,6 +13,10 @@ O [painel de recursos](../monitoramento/README.md) acompanha o Ubuntu, as sessõ
 os serviços do Compose por SSH. O guia explica como medir dbt e DuckDB por execução,
 comparar configurações da Silver e criar uma cópia para o Metabase no computador do administrador.
 
+## Cópia da main
+
+O [guia de sincronização](../sincronizacao/README.md) descreve a instalação do timer de cinco minutos, a cópia em `/opt/projeto-contratos-prod/atual`, a consulta do histórico e a restauração manual. O Compose continua usando o diretório em que foi iniciado.
+
 ## Preparação no Ubuntu
 
 No diretório do projeto, mantenha `.env` local e fora do Git. Além das variáveis

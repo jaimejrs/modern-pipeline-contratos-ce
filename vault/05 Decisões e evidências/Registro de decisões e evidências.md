@@ -1,8 +1,8 @@
 ---
 id: "REG"
 atualizado_por: "DE - Jaime"
-atualizado_em: "2026-12-27"
-ultimo_resumo: "Vinculou o ensaio do monitor de recursos e as validações pendentes no servidor."
+atualizado_em: "2026-12-28"
+ultimo_resumo: "Vinculou o ensaio da cópia isolada da main e a aba de sincronização."
 apoio_ia: "ChatGPT"
 tipo: "registro"
 estado: "documentado"
@@ -38,6 +38,8 @@ fontes:
 [[DEC-FONTES-01 - Escopo operacional das fontes]] registra o recorte proposto para a API e o CSV. O detalhamento de endpoint, filtros, paginação, erros, limites, objeto, esquema, SHA, período e revarredura está em [docs/escopo_fontes.md](../../docs/escopo_fontes.md). A política depende de revisão interna e Q-01 permanece aberta; a carga integral ainda não foi executada.
 
 ## Operação do servidor
+
+[[EV-OPS-02 - Sincronização da main no Ubuntu]] documenta a cópia isolada do código, a restauração e a validação pendente no servidor.
 
 [[EV-OPS-01 - Monitoramento do servidor por usuário]] registra o painel por SSH, a comparação de execuções e o ensaio do Metabase com dados sintéticos. A coleta em campo aguarda instalação.
 
