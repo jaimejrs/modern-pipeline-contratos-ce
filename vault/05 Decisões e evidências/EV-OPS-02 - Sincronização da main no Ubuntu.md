@@ -5,9 +5,9 @@ estado: "rascunho"
 criado_em: "2026-12-28"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2026-12-28"
-ultimo_resumo: "Documentou a sincronização isolada da main e a verificação pendente no Ubuntu."
+ultimo_resumo: "Registrou a primeira sincronização no Ubuntu e o horário previsto do primeiro ciclo automático."
 apoio_ia: "ChatGPT"
-resumo: "Ensaio do timer, da troca de versão, da restauração e do histórico no painel."
+resumo: "Primeira cópia da main no Ubuntu, agendamento e ensaios locais de atualização e restauração."
 tags:
   - "projeto/conecta-bi"
   - "area/engenharia"
@@ -42,8 +42,17 @@ O ensaio local usou uma origem Git temporária e um diretório isolado. Cada ten
 | Restauração seguida de consulta e retomada | Preservar a versão até retomada | Conforme | Duas mudanças pendentes no ensaio. |
 | Execuções sobrepostas | Recusar a segunda | Conforme | O bloqueio protegeu o diretório. |
 
-A verificação das unidades foi estática. A aba foi exercitada em navegador com dados de teste nas larguras de 390, 890 e 1.366 pixels. A primeira instalação no servidor e a comunicação real com o GitHub precisam de confirmação no Ubuntu.
+Nos ensaios locais, a verificação das unidades foi estática. A aba foi exercitada em navegador com dados de teste nas larguras de 390, 890 e 1.366 pixels.
+
+## Instalação no Ubuntu em 28/12/2026
+
+Jaime executou o [instalador](../../sincronizacao/instalar.sh) da revisão `73698ad` da [PR #38](https://github.com/jaimejrs/modern-pipeline-contratos-ce/pull/38). O terminal registrou `PAINEL_OK` e `SINCRONIZACAO_OK`. O último evento lido pela API do painel indicou a mesma revisão no servidor e no GitHub. A consulta à `main` confirmou o [commit 6461049](https://github.com/jaimejrs/modern-pipeline-contratos-ce/commit/6461049473bec47b6fc114dc76fe2e6dcfa7c64c) gerado pelo merge.
+
+O instalador iniciou o serviço antes de habilitar o [timer de cinco minutos](../../sincronizacao/conecta-sync.timer). Na saída de `systemctl list-timers conecta-sync.timer`, o primeiro disparo estava previsto para 14h19min28s UTC (11h19min28s em Brasília). O campo `LAST` ainda estava vazio. A execução inicial confirma a cópia isolada e a leitura pelo painel. A recorrência segue em validação.
 
 ## Conclusão
 
-Após instalar, conferir o SHA e o segundo ciclo no painel. Comparar a próxima atualização com um merge na main e registrar a duração e o custo do serviço. A entrega automatizada, o alvo dbt de produção e a publicação validada da Gold continuam pendentes conforme [[US-13 - Entrega contínua em produção]] e [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]. Revisão humana pendente.
+1. Conferir o horário de `LAST` e localizar a execução correspondente em `sudo journalctl -u conecta-sync.service -n 12 --no-pager`. Sem mudança na `main`, esperar `em_dia` e o mesmo SHA.
+2. Após o próximo merge, conferir `atualizado`, o novo SHA e zero pendências na aba **Deploy e sincronização**. Registrar a duração e o consumo de recursos do serviço.
+
+A entrega automatizada, o alvo dbt de produção e a publicação validada da Gold continuam pendentes conforme [[US-13 - Entrega contínua em produção]] e [[DEC-DELTA-01 - Persistência Delta e publicação da Gold]]. Revisão humana pendente.
