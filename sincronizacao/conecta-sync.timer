@@ -1,0 +1,11 @@
+[Unit]
+Description=Consulta a main do Conecta BI a cada cinco minutos
+
+[Timer]
+OnActiveSec=5min
+OnUnitActiveSec=5min
+AccuracySec=5s
+Unit=conecta-sync.service
+
+[Install]
+WantedBy=timers.target

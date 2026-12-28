@@ -1,0 +1,23 @@
+[Unit]
+Description=Atualização da cópia isolada da main do Conecta BI
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=conecta-sync
+Group=conecta-sync
+ExecStart=/usr/bin/python3 -I /usr/local/lib/conecta-sync/sincronizar.py
+TimeoutStartSec=4min
+UMask=0022
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/projeto-contratos-prod
+InaccessiblePaths=-/run/docker.sock
+CapabilityBoundingSet=
+Nice=15
+CPUQuota=30%
+MemoryMax=256M
