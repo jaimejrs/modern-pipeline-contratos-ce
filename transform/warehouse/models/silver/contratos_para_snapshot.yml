@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: contratos_para_snapshot
+    description: "Instrumentos aceitos para captura do histórico SCD2."
+
+    columns:
+      - name: isn_sic
+        description: "Identificador de negócio do instrumento."
+        data_tests:
+          - unique
+          - not_null
+            
+      - name: valor_contrato
+        data_tests:
+          - not_null
+
+      - name: data_assinatura
+        data_tests:
+          - not_null

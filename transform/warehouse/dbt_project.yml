@@ -1,0 +1,23 @@
+name: conecta_bi_warehouse
+version: '1.0.0'
+config-version: 2
+
+profile: conecta_bi_warehouse
+
+model-paths: ['models']
+snapshot-paths: ['snapshots']
+test-paths: ['tests']
+
+models:
+  conecta_bi_warehouse:
+    staging:
+      +materialized: table
+      +schema: staging
+
+    silver:
+      +materialized: view
+      +schema: silver
+
+    gold:
+      +materialized: table
+      +schema: gold
