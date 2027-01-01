@@ -1,11 +1,11 @@
 ---
 id: "EV-SILVER-03"
 tipo: "evidencia"
-estado: "rascunho"
+estado: "aprovado"
 criado_em: "2027-01-01"
 atualizado_por: "DE - Jaime"
 atualizado_em: "2027-01-01"
-ultimo_resumo: "Registrou a precisão de quatro casas, a migração do histórico e o teste de reexecução."
+ultimo_resumo: "Registrou o aceite de DE - Jaime para a implementação e a validação local da precisão monetária."
 apoio_ia: "ChatGPT"
 resumo: "O escritor Delta preservou DECIMAL(20,4) no ensaio local com dados sintéticos e aceitou o esquema anterior do piloto."
 tags:
@@ -46,4 +46,8 @@ O teste compara as versões lidas do Delta com as linhas esperadas por identific
 
 ## Conclusão
 
-A primeira mudança válida sobre uma tabela `DECIMAL(18,2)` regrava o histórico em blocos de até 32.768 linhas e aplica a alteração no mesmo commit. A migração requer espaço para a nova cópia dos arquivos. Repetir o lote sem mudanças mantém a versão anterior. Os lotes seguintes usam MERGE. A execução no MinIO e o aceite de Engenharia ficam pendentes.
+A primeira mudança válida sobre uma tabela `DECIMAL(18,2)` regrava o histórico em blocos de até 32.768 linhas e aplica a alteração no mesmo commit. A migração requer espaço para a nova cópia dos arquivos. Repetir o lote sem mudanças mantém a versão anterior. Os lotes seguintes usam MERGE. A execução no MinIO fica pendente.
+
+## Aceite de Engenharia
+
+Em 01/01/2027, Jaime (DE - Jaime) aprovou explicitamente a implementação e a validação local descritas nesta evidência e autorizou a abertura do PR com acompanhamento do CI. O aceite foi registrado nesta sessão de trabalho com ChatGPT. A validação com dados reais no MinIO continua pendente. A DAG deve permanecer pausada e o Jira somente para consulta.
