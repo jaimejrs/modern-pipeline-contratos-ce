@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_contratos
+    description: "Contratos extraídos e tipados a partir da camada Bronze."
+
+    columns:
+      - name: id_bronze
+        description: "Identificador do registro na Bronze."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: isn_sic
+        description: "Identificador de negócio do contrato."
+        data_tests:
+          - unique
+
+      - name: valor_contrato
+        description: "Valor original do contrato em DECIMAL(20,4), sem arredondamento."
+
+      - name: data_assinatura
+        description: "Data de assinatura do contrato."
+
+  - name: stg_unidades_gestoras
+    description: "Cadastro de unidades gestoras por ano, extraído da Bronze."
+
+    columns:
+      - name: ano
+        description: "Ano de referência do cadastro."
+        data_tests:
+          - not_null
+
+      - name: codigo
+        description: "Código da unidade gestora, preservando zeros à esquerda."
+        data_tests:
+          - not_null
+
+      - name: codigoorgao
+        description: "Código do órgão ao qual a unidade gestora pertence."
+        data_tests:
+          - not_null

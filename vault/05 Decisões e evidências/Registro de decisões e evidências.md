@@ -1,8 +1,8 @@
 ---
 id: "REG"
-atualizado_por: "DE - Jaime"
-atualizado_em: "2026-12-28"
-ultimo_resumo: "Vinculou o ensaio da cópia isolada da main e a aba de sincronização."
+atualizado_por: "DA - Renan"
+atualizado_em: "2026-12-31"
+ultimo_resumo: "Vinculou a validação da Silver em cópia do DuckDB (EV-SILVER-02)."
 apoio_ia: "ChatGPT"
 tipo: "registro"
 estado: "documentado"
@@ -24,6 +24,8 @@ fontes:
 # Registro de decisões e evidências
 
 ## Modelagem e publicação
+
+- [[EV-SILVER-02 - Validação da Silver em cópia do DuckDB]] registra o build da Silver após o ajuste da data de assinatura.
 
 - [[EV-SILVER-01 - Persistência do histórico de contratos em Delta]] registra a carga inicial, a correção e a reaplicação do snapshot com dados sintéticos.
 

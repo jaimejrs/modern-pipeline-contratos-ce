@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: contratos_associados
+    columns:
+      - name: isn_sic
+        data_tests:
+          - unique
+          - not_null
+
+  - name: contratos_elegiveis
+    columns:
+      - name: isn_sic
+        data_tests:
+          - unique
+          - not_null
+
+  - name: unidades_gestoras_ano
+    columns:
+      - name: ano
+        data_tests:
+          - not_null
+
+      - name: codigo
+        data_tests:
+          - not_null
+
+      - name: codigoorgao
+        data_tests:
+          - not_null
+
+  - name: orgaos_ano
+    columns:
+      - name: ano
+        data_tests:
+          - not_null
+
+      - name: codigoorgao
+        data_tests:
+          - not_null

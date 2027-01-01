@@ -39,6 +39,10 @@ transform/silver_piloto/target/
 transform/silver_piloto/dbt_packages/
 transform/dbt_packages/
 transform/logs/
+transform/warehouse/target/
+transform/warehouse/dbt_packages/
+/transform/warehouse/profiles.yml
+/.tmp/
 
 # Power BI (configurações locais de máquina)
 bi/**/.pbi/localSettings.json

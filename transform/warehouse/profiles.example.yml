@@ -1,0 +1,33 @@
+conecta_bi_warehouse:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH') }}"
+      schema: main
+      threads: 1
+
+      config_options:
+        extension_directory: "{{ env_var('CONECTA_DBT_EXTENSION_DIR') }}"
+
+      settings:
+        TimeZone: UTC
+        memory_limit: 2GB
+        threads: 1
+        preserve_insertion_order: false
+
+      extensions:
+        - httpfs
+        - aws
+        - delta
+
+      secrets:
+        - name: bronze_s3
+          type: s3
+          provider: credential_chain
+          chain: env
+          region: us-east-1
+          endpoint: "{{ env_var('CONECTA_DBT_S3_ENDPOINT') }}"
+          url_style: path
+          use_ssl: false
+          scope: "s3://lake-dev/bronze/"
