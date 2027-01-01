@@ -6,7 +6,7 @@ from datetime import datetime
 from decimal import Decimal
 
 import pyarrow as pa
-from deltalake import DeltaTable
+from deltalake import CommitProperties, DeltaTable, write_deltalake
 from deltalake.exceptions import TableNotFoundError
 
 from ingestion.silver_delta import Resultado, persistir_historico
@@ -15,7 +15,7 @@ ESQUEMA = pa.schema(
     [
         ("isn_sic", pa.string()),
         ("dbt_scd_id", pa.string()),
-        ("valor_contrato", pa.decimal128(18, 2)),
+        ("valor_contrato", pa.decimal128(20, 4)),
         ("dbt_valid_from", pa.timestamp("us")),
         ("dbt_valid_to", pa.timestamp("us")),
     ]
@@ -62,9 +62,55 @@ class TestSilverDelta(unittest.TestCase):
         tabela = DeltaTable(self.pasta, version=numero)
         dados = tabela.to_pyarrow_dataset().to_table(use_threads=False)
         self.assertEqual(
-            dados.schema.field("valor_contrato").type, pa.decimal128(18, 2)
+            dados.schema.field("valor_contrato").type, pa.decimal128(20, 4)
         )
         self.assertCountEqual(dados.to_pylist(), linhas)
+
+    def test_quatro_casas_na_criacao_correcao_e_reexecucao(self):
+        primeira = versao("0003", "X", "9999999999999999.9999", 1)
+        fechada = versao("0003", "X", "9999999999999999.9999", 1, 2)
+        corrigida = versao("0003", "Y", "9999999999999999.9998", 2)
+        negativa = versao("0004", "Z", "-0.0001", 1)
+        with tempfile.TemporaryDirectory() as pasta:
+            self.pasta = pasta
+            self.gravar(lote(primeira, negativa), 0, criar=True)
+            ajuste = lote(fechada, corrigida)
+            self.assertEqual(self.gravar(ajuste), Resultado(1, 1, 1))
+            self.assertEqual(self.gravar(ajuste), Resultado(1, 0, 0))
+            self.conferir(0, primeira, negativa)
+            self.conferir(1, fechada, corrigida, negativa)
+
+    def test_migra_duas_casas_com_correcao_sem_perder_outros_isns(self):
+        antigo = self.inicial.cast(
+            ESQUEMA.set(2, pa.field("valor_contrato", pa.decimal128(18, 2)))
+        )
+        with tempfile.TemporaryDirectory() as pasta:
+            self.pasta = pasta
+            write_deltalake(
+                pasta,
+                antigo,
+                commit_properties=CommitProperties(
+                    custom_metadata={"bronze_version": "2"}
+                ),
+            )
+            self.assertEqual(self.gravar(antigo, 2), Resultado(0, 0, 0))
+            corrigida = versao("0001", "C", "100.1001", 2)
+            ajuste = lote(self.fechada, corrigida)
+            with self.assertRaisesRegex(ValueError, "atrasado"):
+                self.gravar(ajuste, 1)
+            self.assertEqual(DeltaTable(pasta).version(), 0)
+            self.assertEqual(self.gravar(ajuste, 3), Resultado(1, 1, 1))
+            self.assertEqual(self.gravar(ajuste, 3), Resultado(1, 0, 0))
+            self.assertEqual(self.gravar(antigo, 2), Resultado(1, 0, 0))
+            self.conferir(1, self.fechada, corrigida, self.estavel)
+            self.assertEqual(DeltaTable(pasta).history(1)[0]["bronze_version"], "3")
+            anterior = DeltaTable(pasta, version=0).to_pyarrow_dataset()
+            self.assertEqual(anterior.schema, antigo.schema)
+            self.assertCountEqual(anterior.to_table().to_pylist(), antigo.to_pylist())
+            encerrada = versao("0001", "C", "100.1001", 2, 3)
+            atual = versao("0001", "D", "100.1002", 3)
+            self.assertEqual(self.gravar(lote(encerrada, atual), 4), Resultado(2, 1, 1))
+            self.conferir(2, self.fechada, encerrada, atual, self.estavel)
 
     def test_correcao_atomica_preserva_v0_e_outro_instrumento(self):
         self.assertEqual(self.gravar(self.ajuste), Resultado(1, 1, 1))
@@ -141,8 +187,18 @@ class TestSilverDelta(unittest.TestCase):
             "alteracao retroativa": lote(
                 nova, dict(self.original, valor_contrato=Decimal("11.00"))
             ),
+            "mesmo SCD com quarta casa divergente": lote(
+                dict(self.original, valor_contrato=Decimal("100.1001"))
+            ),
             "tipo monetario": self.inicial.set_column(
                 2, "valor_contrato", pa.array([100.1, 25.5])
+            ),
+            "quinta casa decimal": self.inicial.set_column(
+                2,
+                "valor_contrato",
+                pa.array(
+                    [Decimal("100.10001"), Decimal("25.50000")], pa.decimal128(21, 5)
+                ),
             ),
             "esquema divergente": self.inicial.append_column("extra", pa.array([1, 2])),
             "lote vazio": lote(),

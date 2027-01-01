@@ -7,11 +7,14 @@ import pyarrow as pa
 import pyarrow.compute as pc
 from deltalake import CommitProperties, DeltaTable, write_deltalake
 from deltalake.exceptions import TableNotFoundError
+from pyarrow.dataset import Dataset
 
 ISN = "isn_sic"
 SCD = "dbt_scd_id"
 INICIO = "dbt_valid_from"
 FIM = "dbt_valid_to"
+VALOR = "valor_contrato"
+TIPO_VALOR = pa.decimal128(20, 4)
 
 
 @dataclass(frozen=True)
@@ -19,6 +22,14 @@ class Resultado:
     versao: int
     inseridas: int
     encerradas: int
+
+
+def _esquema_silver(esquema: pa.Schema) -> pa.Schema:
+    """Amplia apenas o decimal do piloto, preservando os 16 dígitos inteiros."""
+    indice = esquema.get_field_index(VALOR)
+    if indice >= 0 and esquema.field(indice).type == pa.decimal128(18, 2):
+        return esquema.set(indice, esquema.field(indice).with_type(TIPO_VALOR))
+    return esquema
 
 
 def _validar(lote: pa.Table) -> None:
@@ -31,7 +42,7 @@ def _validar(lote: pa.Table) -> None:
         SCD: pa.string(),
         INICIO: pa.timestamp("us"),
         FIM: pa.timestamp("us"),
-        "valor_contrato": pa.decimal128(18, 2),
+        VALOR: TIPO_VALOR,
     }
     for nome, tipo in tipos.items():
         if nome not in nomes or lote[nome].type != tipo:
@@ -67,9 +78,8 @@ def _validar(lote: pa.Table) -> None:
         )
 
 
-def _mudancas(tabela: DeltaTable, lote: pa.Table) -> tuple[pa.Table, int, int]:
-    dados = tabela.to_pyarrow_dataset()
-    if not dados.schema.equals(lote.schema):
+def _mudancas(dados: Dataset, lote: pa.Table) -> tuple[pa.Table, int, int]:
+    if not _esquema_silver(dados.schema).equals(lote.schema):
         raise ValueError("Esquema diferente do histórico Delta")
 
     # Filtrar os blocos já lidos evita comparar estatísticas string_view do
@@ -83,7 +93,7 @@ def _mudancas(tabela: DeltaTable, lote: pa.Table) -> tuple[pa.Table, int, int]:
         )
         if pc.any(mascara).as_py():
             blocos.append(bloco.filter(mascara))
-    anteriores = pa.Table.from_batches(blocos, schema=dados.schema)
+    anteriores = pa.Table.from_batches(blocos, schema=dados.schema).cast(lote.schema)
     if anteriores.num_rows:
         _validar(anteriores)
     indices = pc.index_in(lote[SCD], value_set=anteriores[SCD])
@@ -112,6 +122,29 @@ def _mudancas(tabela: DeltaTable, lote: pa.Table) -> tuple[pa.Table, int, int]:
     return pa.concat_tables([fechar, novas]), novas.num_rows, fechar.num_rows
 
 
+def _migrar_historico(
+    tabela: DeltaTable, dados: Dataset, alteracoes: pa.Table, commit: CommitProperties
+) -> None:
+    """Troca o esquema e aplica a primeira mudança em um único commit Delta."""
+
+    def blocos():
+        # As alterações já incluem as linhas encerradas com o fim atualizado.
+        for bloco in dados.to_batches(batch_size=32768, use_threads=False):
+            substituidas = pc.is_in(bloco[SCD], value_set=alteracoes[SCD])
+            mantidas = bloco.filter(pc.invert(substituidas))
+            if mantidas.num_rows:
+                yield mantidas.cast(alteracoes.schema)
+        yield from alteracoes.to_batches(max_chunksize=32768)
+
+    write_deltalake(
+        tabela,
+        pa.RecordBatchReader.from_batches(alteracoes.schema, blocos()),
+        mode="overwrite",
+        schema_mode="overwrite",
+        commit_properties=commit,
+    )
+
+
 def persistir_historico(
     destino: str | Path,
     lote: pa.Table,
@@ -126,6 +159,8 @@ def persistir_historico(
     Use criar=True apenas com o histórico inicial completo. Um destino já existente
     sempre passa pela validação incremental, inclusive em uma retomada da criação.
     A orquestração deve serializar os lotes e garantir a ordem das observações.
+    O primeiro lote com mudanças em um histórico DECIMAL(18,2) regrava a tabela
+    em blocos para DECIMAL(20,4). Repetições sem mudanças preservam a versão.
     """
     if (
         not isinstance(id_lote, str)
@@ -136,6 +171,9 @@ def persistir_historico(
         raise ValueError("Lote e versão Bronze são obrigatórios")
     # DuckDB pode inferir campos NOT NULL diferentes a cada exportação Parquet.
     lote = pa.Table.from_arrays(lote.columns, names=lote.column_names)
+    esquema = _esquema_silver(lote.schema)
+    if not lote.schema.equals(esquema):
+        lote = lote.cast(esquema)
     _validar(lote)
     commit = CommitProperties(
         custom_metadata={"silver_lote": id_lote, "bronze_version": str(versao_bronze)},
@@ -155,7 +193,8 @@ def persistir_historico(
         )
         return Resultado(0, lote.num_rows, 0)
 
-    alteracoes, inseridas, encerradas = _mudancas(tabela, lote)
+    dados = tabela.to_pyarrow_dataset()
+    alteracoes, inseridas, encerradas = _mudancas(dados, lote)
     if not alteracoes.num_rows:
         return Resultado(tabela.version(), 0, 0)
 
@@ -164,6 +203,10 @@ def persistir_historico(
         raise ValueError("Último commit sem versão Bronze. Reconciliar o destino")
     if versao_bronze < int(ultimo["bronze_version"]):
         raise ValueError("Lote atrasado com mudanças inéditas")
+
+    if dados.schema.field(VALOR).type != TIPO_VALOR:
+        _migrar_historico(tabela, dados, alteracoes, commit)
+        return Resultado(tabela.version(), inseridas, encerradas)
 
     metricas = (
         tabela.merge(

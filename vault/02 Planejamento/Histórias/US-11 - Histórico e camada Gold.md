@@ -19,10 +19,11 @@ responsaveis:
 insumos_sugeridos:
   - "[[US-05 - Grão e modelo dimensional]]"
   - "[[US-10 - Silver e cadastro de órgãos]]"
-evidencias: []
+evidencias:
+  - "[[EV-SILVER-03 - Precisão monetária no histórico Delta]]"
 atualizado_por: "DE - Jaime"
-atualizado_em: "2026-12-13"
-ultimo_resumo: "Detalhou a validação da US-11 para a arquitetura Delta."
+atualizado_em: "2027-01-01"
+ultimo_resumo: "Vinculou a validação de quatro casas decimais no histórico Delta."
 apoio_ia: "ChatGPT"
 ---
 

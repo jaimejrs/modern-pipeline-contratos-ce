@@ -4,8 +4,8 @@ tipo: "evidencia"
 estado: "rascunho"
 criado_em: "2026-12-26"
 atualizado_por: "DE - Jaime"
-atualizado_em: "2026-12-26"
-ultimo_resumo: "Registrou a primeira implementação do escritor Delta da Silver e as verificações locais."
+atualizado_em: "2027-01-01"
+ultimo_resumo: "Atualizou a orientação de exportação para a precisão de quatro casas do warehouse."
 apoio_ia: "ChatGPT"
 resumo: "A carga inicial, a correção e a repetição produziram versões Delta 0, 1 e 1. O componente recebe o snapshot de contratos e preserva versões encerradas."
 tags:
@@ -54,7 +54,7 @@ python -m unittest discover -s tests -p 'test_silver_delta.py' -v
 
 ## Como integrar
 
-1. Executar os controles de qualidade e o snapshot. Exportar as versões do DuckDB em Parquet após a conclusão do lote. Manter `isn_sic` e `dbt_scd_id` em texto, `valor_contrato` em DECIMAL(18,2) e `dbt_valid_from` e `dbt_valid_to` como TIMESTAMP em UTC com precisão de microssegundos, sem sufixo de fuso. Preservar códigos e documentos como texto.
+1. Executar os controles de qualidade e o snapshot. Exportar as versões do DuckDB em Parquet após a conclusão do lote. Manter `isn_sic` e `dbt_scd_id` em texto, `valor_contrato` em DECIMAL(20,4) e `dbt_valid_from` e `dbt_valid_to` como TIMESTAMP em UTC com precisão de microssegundos, sem sufixo de fuso. Preservar códigos e documentos como texto. A compatibilidade com DECIMAL(18,2) do piloto está em [[EV-SILVER-03 - Precisão monetária no histórico Delta]].
 2. No ambiente de ingestão, enviar uma tabela Arrow com o histórico completo na primeira carga. Nas demais, enviar o snapshot ou somente os segmentos alterados. Para cada ISN corrigido incluir a versão que encerra e a que abre. Processar uma transição por ISN por vez. Ausências não excluem contratos.
 3. Usar um único escritor por destino. Informar o identificador técnico do lote sem dados pessoais e a versão de origem da Bronze. Esses campos ficam nos metadados dos commits. Em caso de interrupção, reaplicar o mesmo lote antes de avançar. Um lote sem mudança não gera commit nem avança a referência de origem.
 4. Reconciliar a quantidade de versões abertas, ISNs e valores por corte antes de liberar o consumo. Não somar versões encerradas à posição corrente.
