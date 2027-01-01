@@ -19,10 +19,11 @@ responsaveis:
 insumos_sugeridos:
   - "[[US-04 - Exploração da API e do S3]]"
   - "[[US-08 - Bronze idempotente]]"
-evidencias: []
+evidencias:
+  - "[[EV-CI-WH-01 - Validação do warehouse com Bronze sintética]]"
 atualizado_por: "DE - Jaime"
-atualizado_em: "2026-12-13"
-ultimo_resumo: "Detalhou a validação da US-10 para a arquitetura Delta."
+atualizado_em: "2027-01-01"
+ultimo_resumo: "Vinculou o ensaio de regressão do warehouse no CI."
 apoio_ia: "ChatGPT"
 ---
 

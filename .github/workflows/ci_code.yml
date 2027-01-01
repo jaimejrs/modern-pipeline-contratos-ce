@@ -46,3 +46,13 @@ jobs:
 
       - name: Verificar SCD2 do Silver piloto com dados sintéticos
         run: python transform/silver_piloto/scripts/verificar_scd2.py
+
+      - name: Validar projeto dbt e histórico do warehouse com Bronze sintética
+        if: hashFiles('transform/warehouse/**') != ''
+        run: python scripts/validar_warehouse.py
+
+      - name: Validar SQL dos modelos e testes do warehouse
+        if: ${{ !cancelled() && hashFiles('transform/warehouse/**') != '' }}
+        run: |
+          sqlfluff lint --config transform/silver_piloto/.sqlfluff \
+            transform/warehouse/models transform/warehouse/tests
